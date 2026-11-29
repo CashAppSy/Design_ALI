@@ -1831,7 +1831,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 :is(#scr-login,#scr-auth-changenum,#scr-auth-remember,#scr-auth-otp.signin-otp) h1.title{
   margin:20px 0 0;
   /* Keep the fields within thumb reach and reduce the offset on short viewports. */
-  margin-block-start:clamp(20px,calc(100dvh - 600px),170px);
+  margin-block-start:clamp(88px,calc(100dvh - 600px),170px);
   font-size:var(--f-title);
   line-height:1.15;
 }
@@ -1845,7 +1845,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 :is(#scr-login,#scr-auth-changenum).auth form{margin:0}
 #scr-auth-changenum .fld{margin:0}
 #scr-auth-changenum .phone-row{margin:0}
-:is(#a-num,#a-cn-num)::placeholder{color:var(--ink);opacity:.48}
+:is(#a-num,#a-cn-num)::placeholder{color:var(--ink);opacity:.4}
 :is(#scr-login,#scr-auth-changenum) .fld label{min-height:var(--signin-label-space);margin:0;line-height:1.4}
 :is(#scr-login,#scr-auth-changenum) .phone-row :is(.cc,input),
 #scr-auth-otp.signin-otp .otp6 .otp{height:var(--signin-field-height)}
@@ -1869,22 +1869,31 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 .signin-progress{
   position:absolute;
   left:50%;
+  top:calc(100% + 16px);
   transform:translateX(-50%);
   display:flex;
   align-items:center;
-  gap:8px;
+  gap:36px;
   list-style:none;
+}
+.signin-progress::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:25px;border-top:3px dotted var(--ink-soft);
 }
 .signin-progress[hidden]{display:none}
 #stage[dir="rtl"] .signin-progress{direction:rtl}
 .signin-progress li{
-  width:27px;height:27px;display:grid;place-items:center;
+  position:relative;width:33px;height:33px;display:grid;place-items:center;
   border:1px solid var(--glass-brd);border-radius:50%;
   background:var(--glass);color:var(--ink);font-weight:800;
 }
 .signin-progress [aria-current="step"]{background:var(--btn-bg);color:var(--btn-ink);border-color:transparent}
 .signin-progress .complete{background:#70dcb8;color:#16444b;border-color:transparent}
-.signin-progress svg{width:15px;height:15px}
+.signin-progress svg{width:17px;height:17px}
+.signin-progress .step-hint{
+  position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);
+  color:var(--ink);font-size:var(--f-cap);font-weight:700;line-height:1.4;white-space:nowrap;
+}
 
 </style>
 </head>
@@ -1933,7 +1942,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 
 <!-- MVP LOGIN — number + OTP prototype; no backend SMS, header enrichment, or secure device registration -->
 <section id="scr-login" class="screen auth" aria-label="Sign in">
-  <div class="auth-top" dir="ltr"><div class="langpill" role="group" aria-label="Language"><button data-langpick="en" lang="en">EN</button><button data-langpick="ar" lang="ar">عربي</button></div><span class="sp"></span><ol class="signin-progress"><li aria-current="step"><span aria-hidden="true">1</span><span class="sr" data-k="mvp_signin_number_step">Enter your number</span></li><li><span aria-hidden="true">2</span><span class="sr" data-k="a_otp_t">Verify your number</span></li></ol></div>
+  <div class="auth-top" dir="ltr"><div class="langpill" role="group" aria-label="Language"><button data-langpick="en" lang="en">EN</button><button data-langpick="ar" lang="ar">عربي</button></div><span class="sp"></span><ol class="signin-progress"><li aria-current="step"><span aria-hidden="true">1</span><span class="step-hint" data-k="mvp_signin_number_step">Enter your number</span></li><li><span aria-hidden="true">2</span><span class="sr" data-k="a_otp_t">Verify your number</span></li></ol></div>
   <h1 class="title" data-k="a_signin_t">Sign in</h1>
   <div class="signin-description">
     <p class="body sub" data-k="mvp_signin_sub">Enter a Zain mobile or ADSL number to continue.</p>
@@ -2091,7 +2100,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 
 <!-- VERIFY YOUR NUMBER — OTP (12 / 12a / 12b states) -->
 <section id="scr-auth-otp" class="screen auth" aria-label="Verify your number">
-  <div class="auth-top" dir="ltr"><div class="langpill" role="group" aria-label="Language"><button data-langpick="en" lang="en">EN</button><button data-langpick="ar" lang="ar">عربي</button></div><span class="sp"></span><button class="auth-back" id="a-otp-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><ol class="signin-progress" id="signin-otp-progress" hidden><li class="complete"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span class="sr" data-k="mvp_signin_number_done">Number entered</span></li><li aria-current="step"><span aria-hidden="true">2</span><span class="sr" data-k="a_otp_t">Verify your number</span></li></ol></div>
+  <div class="auth-top" dir="ltr"><div class="langpill" role="group" aria-label="Language"><button data-langpick="en" lang="en">EN</button><button data-langpick="ar" lang="ar">عربي</button></div><span class="sp"></span><button class="auth-back" id="a-otp-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><ol class="signin-progress" id="signin-otp-progress" hidden><li class="complete"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg><span class="sr" data-k="mvp_signin_number_done">Number entered</span></li><li aria-current="step"><span aria-hidden="true">2</span><span class="step-hint" data-k="a_otp_t">Verify your number</span></li></ol></div>
   <h1 class="title st" id="a-otp-title" data-k="a_otp_t">Verify your number</h1>
   <div class="signin-description">
     <p class="body sub"><span id="a-otp-sent-label" data-k="a_otp_s">Enter the 6-digit code sent to</span> <span class="masked-num num" id="a-otp-num" dir="ltr"></span></p>
