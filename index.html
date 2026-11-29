@@ -8621,7 +8621,7 @@ function openService(svc) {
 /* v106: validity dimension replaced by Search (same bar, same panel) */
 /* v188: roaming dimension replaced by Minutes (slider over voice minutes) */
 /* v189: Finder slider gap 14->24px + live value pill (Budget SYP / Data GB / Minutes min) */
-const NF = { active: null, stop: null, search: '' };
+const NF = { active: null, position: 100, search: '' };
 let fRAF = 0;
 const FICONS = {
   budget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>',
@@ -8632,15 +8632,20 @@ const FICONS = {
 function fWorldList() { return BUNDLES[S.world] || []; }
 function fEffData(bd) { return (bd.unlim === 'data' || bd.unlim === 'all') ? Infinity : (bd.dataGB || 0); }
 function fEffMin(bd) { return (bd.unlim === 'minutes' || bd.unlim === 'all') ? Infinity : (bd.m || 0); }
-// Each range uses equally spaced indices so its designated midpoint is exact.
+// The midpoint is fixed, and position 100 is reserved for the uncapped option.
 const F_LIMITS = {
-  budget: { stops:[0, 25, 50, 100, 150, 200, 500, 1000, 2500, 4999, null], measure:bPrice, label:'f_upto_budget', maxLabel:'f_max_price' },
-  data: { stops:[1, 2, 3, 5, 8, 10, 20, 50, 100, 999, null], measure:fEffData, label:'f_data_limit', maxLabel:'f_unlimited' },
-  minutes: { stops:[30, 60, 100, 200, 300, 500, 750, 1000, 2500, 4999, null], measure:fEffMin, label:'f_upto_min', maxLabel:'f_unlimited' },
+  budget: { min:0, middle:200, max:4999, measure:bPrice, label:'f_upto_budget', maxLabel:'f_max_price' },
+  data: { min:1, middle:10, max:999, measure:fEffData, label:'f_data_limit', maxLabel:'f_unlimited' },
+  minutes: { min:30, middle:500, max:4999, measure:fEffMin, label:'f_upto_min', maxLabel:'f_unlimited' },
 };
+function fCap({min, middle, max}, position) {
+  if (position === 100) return null;
+  if (position <= 50) return Math.round(min + (middle - min) * position / 50);
+  return Math.round(middle + (max - middle) * Math.min(position - 50, 49) / 49);
+}
 function fSelect(dim) {
   NF.active = NF.active === dim ? null : dim;
-  NF.stop = null;
+  NF.position = 100;
   NF.search = '';
   renderFinderBar(); renderFinderResults();
 }
@@ -8673,22 +8678,33 @@ function renderFinderBar() {
       clr.onclick = () => { NF.search = ''; inp.value = ''; syncClear(); renderFinderResults(); inp.focus(); };
       requestAnimationFrame(() => inp.focus());
     } else {
-      const {stops, label, maxLabel} = F_LIMITS[NF.active];
-      const last = stops.length - 1;
-      inner.innerHTML = `<input class="fslider2" id="f-r2" type="range" dir="ltr" min="0" max="${last}" step="1" value="${NF.stop ?? last}" aria-label="${labels[NF.active]}"><div class="fval"><span class="fval-pill" id="f-val"></span></div>`;
+      const filter = F_LIMITS[NF.active];
+      inner.innerHTML = `<input class="fslider2" id="f-r2" type="range" dir="ltr" min="0" max="100" step="any" value="${NF.position}" aria-label="${labels[NF.active]}"><div class="fval"><span class="fval-pill" id="f-val"></span></div>`;
       const inp = $('f-r2');
       const valEl = $('f-val');
       const syncVal = () => {
-        const cap = stops[Number(inp.value)];
-        valEl.textContent = cap === null ? T(maxLabel) : T(label).replace('{n}', fmtN(cap));
+        const cap = fCap(filter, Number(inp.value));
+        valEl.textContent = cap === null ? T(filter.maxLabel) : T(filter.label).replace('{n}', fmtN(cap));
         inp.setAttribute('aria-valuetext', valEl.textContent);
         fPaintSlider(inp);
       };
       syncVal();
       inp.addEventListener('input', () => {
-        NF.stop = Number(inp.value);
+        NF.position = Number(inp.value);
         syncVal();
         if (!fRAF) fRAF = requestAnimationFrame(() => { fRAF = 0; renderFinderResults(); });
+      });
+      inp.addEventListener('keydown', event => {
+        const direction = {ArrowLeft:-1, ArrowDown:-1, ArrowRight:1, ArrowUp:1}[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        const {min, middle, max} = filter;
+        const cap = fCap(filter, Number(inp.value));
+        const next = cap === null ? max + 1 + direction : Math.max(min, cap + direction);
+        inp.value = next > max ? 100 : next <= middle
+          ? (next - min) / (middle - min) * 50
+          : 50 + (next - middle) / (max - middle) * 49;
+        inp.dispatchEvent(new Event('input', {bubbles:true}));
       });
     }
     panel.classList.add('on');
@@ -8708,8 +8724,8 @@ function fResults() {
   if (!NF.active) return { list: [...list].sort(bySeg), bestId: null };
   const filter = F_LIMITS[NF.active];
   if (filter) {
-    const {stops, measure} = filter;
-    const cap = stops[NF.stop ?? stops.length - 1];
+    const {measure} = filter;
+    const cap = fCap(filter, NF.position);
     const matches = cap === null ? [...list] : list.filter(bd => measure(bd) <= cap);
     matches.sort((a, b) => {
       const first = measure(a), second = measure(b);
