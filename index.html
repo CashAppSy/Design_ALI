@@ -274,6 +274,10 @@ input{caret-color:var(--btn-bg)}
 .linklike{min-height:44px;padding:0 12px;font-size:var(--f-cap);font-weight:700;color:var(--ink-soft);text-decoration:underline}
 /* ============ app shell ============ */
 #appbar{padding:calc(14px + env(safe-area-inset-top)) var(--gut) 8px;padding-top:calc(14px + max(env(safe-area-inset-top),28px));display:flex;align-items:center;gap:8px;z-index:5}
+#app:not(:has(#tab-home:not([hidden]),#tab-more:not([hidden]))) #appbar{display:none}
+#app:not(:has(#tab-home:not([hidden]),#tab-more:not([hidden]))) #tabs>.scroll:not(#tab-bundles){
+  padding-block-start:max(env(safe-area-inset-top),28px);
+}
 #appbar .logo{width:74px;flex:none}
 #appbar .sp{flex:1}
 #btn-num{width:auto;padding-inline:12px;gap:7px;border-radius:var(--r-pill);font-weight:800;white-space:nowrap}
@@ -398,6 +402,13 @@ input{caret-color:var(--btn-bg)}
 .bsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 10px}
 .bsec .micro{font-weight:800;color:var(--ink)}
 .bsec .bcount{font-size:var(--f-cap);color:var(--ink);font-weight:800;white-space:nowrap;background:var(--glass-deep);border:1px solid var(--glass-brd);padding:2px 10px;border-radius:99px}
+#bundle-catalog-header{
+  position:sticky;top:0;z-index:3;
+  margin-inline:calc(-1 * var(--gut));
+  padding:max(env(safe-area-inset-top),28px) var(--gut) 8px;
+  background:var(--hero) top center / 100% 874px no-repeat;
+}
+#bundle-catalog-header .tabhead{align-items:center}
 #b-chips .chip{flex:none;white-space:nowrap}
 .bundle .bp .p{font-size:23px;line-height:1.1}
 .bundle .bp .u{font-size:12px}
@@ -2321,9 +2332,9 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
       <span class="bdg num">3</span>
     </button>
-    <button class="icobtn" id="btn-theme" aria-label="Toggle theme">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" id="ic-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" id="ic-moon" style="display:none"><path d="M20 13.2A8 8 0 0 1 10.8 4 8 8 0 1 0 20 13.2z"/></svg>
+    <button class="icobtn" id="btn-header-support" type="button" aria-labelledby="header-support-label">
+      <span class="sr" id="header-support-label" data-k="sup_t">Support</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2m-18 0a2 2 0 0 1 2-2h1v6H5a2 2 0 0 1-2-2v-2Zm18 0a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2v-2Zm-3 4a3 3 0 0 1-3 3h-3"/></svg>
     </button>
   </header>
 
@@ -2363,8 +2374,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
     </section>
 
     <section id="tab-bundles" class="scroll" data-tab="bundles" aria-label="Bundles" hidden>
-      <div class="tabhead"><div><h1 class="title" data-k="bundles_t">Bundles</h1></div><div class="tabhead-actions"><button class="icobtn" id="btn-history" type="button" aria-label="Bundle History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button><button class="tabhead-btn" id="btn-finder" type="button" aria-label="Find my bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span data-k="b_finder">Find my bundle</span></button></div></div>
-      <div class="chips" id="b-chips" role="tablist"></div>
+      <header id="bundle-catalog-header">
+        <div class="tabhead"><div><h1 class="title" data-k="bundles_t">Bundles</h1></div><div class="tabhead-actions"><button class="icobtn" id="btn-history" type="button" aria-label="Bundle History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button><button class="tabhead-btn" id="btn-finder" type="button" aria-label="Find my bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span data-k="b_finder">Find my bundle</span></button></div></div>
+        <div class="chips" id="b-chips" role="tablist"></div>
+      </header>
       <div id="b-list"></div>
     </section>
 
@@ -2486,7 +2499,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
     </section>
     <section class="scroll view" id="view-finder" data-view="finder" hidden aria-label="Find my bundle">
       <div class="viewhead"><button class="scr-back" data-vback aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div><p class="micro" data-k="shop_k">Shop</p><h1 class="title" data-k="b_finder">Find my bundle</h1></div></div>
+        <div><h1 class="title" data-k="b_finder">Find my bundle</h1></div></div>
       <div class="scrbody">
         <p class="cap" data-k="b_finder_s" style="color:var(--ink-soft);margin-bottom:18px">Tell us what you need, see bundles that fit.</p>
         <div class="fbar" id="f-bar"><div class="fbar-row" role="group"></div><div class="fpanel2" id="f-panel"><div class="fpanel2-in" id="f-panel-in"></div></div></div>
@@ -2959,7 +2972,7 @@ next:"Next",skip:"Skip",lin_t:"Welcome back",lin_s:"Sign in with your Zain numbe
 send_code:"Send code",skip_login:"Skip — explore the demo",otp_s:"Enter the 4-digit code we sent you. Demo: any 4 digits work.",
 verify:"Verify",back:"Back",hello:"Your wonderful world",hello_a:"Your wonderful world",hello_e:"Your wonderful world",prepaid:"Prepaid",u_data:"Data",u_min:"Minutes",u_sms:"SMS",
 usage_d:"Usage details",usage_t:"Usage details",home_top_up:"Top up",recharge:"Recharge",quick:"Shortcuts",foryou:"For you",world_extra:"In your world",
-shop_k:"Shop",bundles_t:"Bundles",rew_k:"Zain Rewards",rewards_t:"Rewards",pts_l:"points available",tier:"Gold tier",redeem:"Redeem points",
+bundles_t:"Bundles",rew_k:"Zain Rewards",rewards_t:"Rewards",pts_l:"points available",tier:"Gold tier",redeem:"Redeem points",
 pay_k:"Recharge",pay_t:"Pay & Recharge",amount:"Amount",syp:"SYP",custom_ph:"Custom amount",method:"Payment method",pay_now:"Pay now",
 more_k:"Account",more_t:"More",edit:"Edit",world_t:"Your world",
 confirm:"Confirm",close:"Close",cancel:"Cancel",redeem_btn:"Redeem",prof_t:"Edit profile",prof_name:"Name",save:"Save",
@@ -2987,7 +3000,7 @@ next:"التالي",skip:"تخطي",lin_t:"مرحباً بعودتك",lin_s:"س�
 send_code:"أرسل الرمز",skip_login:"تخطَّ — استكشف العرض التجريبي",otp_s:"أدخل الرمز المكوّن من ٤ أرقام. للتجربة: أي ٤ أرقام تعمل.",
 verify:"تحقق",back:"رجوع",hello:"عالمك الجميل",hello_a:"عالمك الجميل",hello_e:"عالمك الجميل",prepaid:"مسبق الدفع",u_data:"إنترنت",u_min:"الدقائق",u_sms:"الرسائل",
 usage_d:"تفاصيل الاستخدام",usage_t:"تفاصيل الاستخدام",home_top_up:"تعبئة الرصيد",recharge:"اشحن",quick:"اختصارات",foryou:"العروض المخصصة لأجلك",world_extra:"في عالمك",
-shop_k:"تسوّق",bundles_t:"الباقات",rew_k:"مكافآت زين",rewards_t:"المكافآت",pts_l:"نقطة متاحة",tier:"الفئة الذهبية",redeem:"استبدال النقاط",
+bundles_t:"الباقات",rew_k:"مكافآت زين",rewards_t:"المكافآت",pts_l:"نقطة متاحة",tier:"الفئة الذهبية",redeem:"استبدال النقاط",
 pay_k:"اشحن",pay_t:"الدفع والشحن",amount:"المبلغ",syp:"ل.س",custom_ph:"مبلغ مخصص",method:"طريقة الدفع",pay_now:"ادفع الآن",
 more_k:"الحساب",more_t:"المزيد",edit:"تعديل",world_t:"عالمك",
 confirm:"تأكيد",close:"إغلاق",cancel:"إلغاء",redeem_btn:"استبدال",prof_t:"تعديل الملف الشخصي",prof_name:"الاسم",save:"حفظ",
@@ -9161,9 +9174,6 @@ function endMvpSession() {
 }
 function setTheme(t) {
   S.theme = t; stage().dataset.theme = t;
-  /* r5: `hidden` does not apply to SVG elements (UA rule is XHTML-namespaced) — use display */
-  $('ic-sun').style.display = t === 'dark' ? 'none' : '';
-  $('ic-moon').style.display = t === 'light' ? 'none' : '';
   syncLogos(); renderMore(); renderQuick(); renderBundles(); renderRewards();
   renderMethods(); renderNum(); renderWorldStrip(); syncZmojiTones();
   syncStatusBar(t === 'light');
@@ -9353,8 +9363,7 @@ function bindHeader() {
     $('btn-bell').setAttribute('aria-expanded', 'true');
     openSheet(dd, $('btn-bell'));
   };
-  /* r4: language moved to More only — appbar de-crowded (3 icon buttons) */
-  $('btn-theme').onclick = () => moreGo('theme');
+  $('btn-header-support').onclick = () => openSupport();
   $('btn-num').onclick = () => {
     const dd = $('dd-num');
     if (openEl === dd) { closeOverlays(); return; }
@@ -9419,7 +9428,7 @@ function boot() {
   bindRedeem(); bindPay(); bindProfile(); bindHeader(); bindObScroll(); syncZmojiTones();
   $('ob-next').onclick = () => { if (obI < 2) obGo(obI + 1); else showScreen('scr-login'); };
   $('ob-skip').onclick = () => showScreen('scr-login');
-  $('btn-theme') && setTheme('light');
+  setTheme('light');
   if (demo) { showScreen('app'); enterApp(); }
   else { showScreen('scr-splash'); armSplash(); }
   applyLang();
