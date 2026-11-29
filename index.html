@@ -275,7 +275,7 @@ input{caret-color:var(--btn-bg)}
 /* ============ app shell ============ */
 #appbar{padding:calc(14px + env(safe-area-inset-top)) var(--gut) 8px;padding-top:calc(14px + max(env(safe-area-inset-top),28px));display:flex;align-items:center;gap:8px;z-index:5}
 #app:not(:has(#tab-home:not([hidden]),#tab-more:not([hidden]))) #appbar{display:none}
-#app:not(:has(#tab-home:not([hidden]),#tab-more:not([hidden]))) #tabs>.scroll:not(#tab-bundles){
+#app:not(:has(#tab-home:not([hidden]),#tab-more:not([hidden]))) #tabs>.scroll:not(.fixed-toolbar-view){
   padding-block-start:max(env(safe-area-inset-top),28px);
 }
 #appbar .logo{width:74px;flex:none}
@@ -402,9 +402,9 @@ input{caret-color:var(--btn-bg)}
 .bsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 10px}
 .bsec .micro{font-weight:800;color:var(--ink)}
 .bsec .bcount{font-size:var(--f-cap);color:var(--ink);font-weight:800;white-space:nowrap;background:var(--glass-deep);border:1px solid var(--glass-brd);padding:2px 10px;border-radius:99px}
-#tab-bundles:not([hidden]){display:flex;flex-direction:column;overflow:hidden;padding:0}
-#bundle-catalog-header{flex:none;padding:max(env(safe-area-inset-top),28px) var(--gut) 8px}
-#b-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--gut) 130px}
+.fixed-toolbar-view:not([hidden]){display:flex;flex-direction:column;overflow:hidden;padding:0}
+.fixed-view-toolbar{flex:none;padding:max(env(safe-area-inset-top),28px) var(--gut) 8px}
+.view-results-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--gut) 130px}
 #bundle-catalog-header .tabhead{align-items:center}
 #b-chips .chip{flex:none;white-space:nowrap}
 .bundle .bp .p{font-size:23px;line-height:1.1}
@@ -2370,12 +2370,12 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
       <div class="home-sec" id="world-strip-wrap"><span class="micro" data-k="world_extra">In your world</span><div class="card" id="world-strip" style="padding:16px"></div></div>
     </section>
 
-    <section id="tab-bundles" class="scroll" data-tab="bundles" aria-label="Bundles" hidden>
-      <header id="bundle-catalog-header">
+    <section id="tab-bundles" class="scroll fixed-toolbar-view" data-tab="bundles" aria-label="Bundles" hidden>
+      <header id="bundle-catalog-header" class="fixed-view-toolbar">
         <div class="tabhead"><div><h1 class="title" data-k="bundles_t">Bundles</h1></div><div class="tabhead-actions"><button class="icobtn" id="btn-history" type="button" aria-label="Bundle History"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></button><button class="tabhead-btn" id="btn-finder" type="button" aria-label="Find my bundle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span data-k="b_finder">Find my bundle</span></button></div></div>
         <div class="chips" id="b-chips" role="tablist"></div>
       </header>
-      <div id="b-list"></div>
+      <div id="b-list" class="view-results-scroll"></div>
     </section>
 
     <section id="tab-rewards" class="scroll" data-tab="rewards" aria-label="Rewards" hidden>
@@ -2494,22 +2494,26 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
       <p class="fy-body" id="fy-body"></p>
       <button class="btn block" id="fy-cta" style="margin-top:22px"></button>
     </section>
-    <section class="scroll view" id="view-finder" data-view="finder" hidden aria-label="Find my bundle">
-      <div class="viewhead"><button class="scr-back" data-vback aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div><h1 class="title" data-k="b_finder">Find my bundle</h1></div></div>
-      <div class="scrbody">
+    <section class="scroll view fixed-toolbar-view" id="view-finder" data-view="finder" hidden aria-label="Find my bundle">
+      <header class="fixed-view-toolbar">
+        <div class="viewhead"><button class="scr-back" data-vback aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div><h1 class="title" data-k="b_finder">Find my bundle</h1></div></div>
         <p class="cap" data-k="b_finder_s" style="color:var(--ink-soft);margin-bottom:18px">Tell us what you need, see bundles that fit.</p>
         <div class="fbar" id="f-bar"><div class="fbar-row" role="group"></div><div class="fpanel2" id="f-panel"><div class="fpanel2-in" id="f-panel-in"></div></div></div>
+      </header>
+      <div class="scrbody view-results-scroll">
         <div id="f-results"></div>
         <div class="fbtnrow"><button class="btn ghost" id="f-showall" type="button" data-k="b_show_all">Show all bundles</button></div>
       </div>
     </section>
-    <section class="scroll view" id="view-history" data-view="history" hidden aria-label="Bundle History">
-      <div class="viewhead"><button class="scr-back" data-vback aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div><p class="micro" data-k="bundles_t">Bundles</p><h1 class="title" data-k="h_title">Bundle History</h1></div></div>
-      <div class="scrbody">
+    <section class="scroll view fixed-toolbar-view" id="view-history" data-view="history" hidden aria-label="Bundle History">
+      <header class="fixed-view-toolbar">
+        <div class="viewhead"><button class="scr-back" data-vback aria-label="Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div><p class="micro" data-k="bundles_t">Bundles</p><h1 class="title" data-k="h_title">Bundle History</h1></div></div>
         <input class="hsearch" id="h-search" type="search" placeholder="Search" aria-label="Search purchase history">
         <div class="chips" id="h-chips" role="group" aria-label="Filter by status"></div>
+      </header>
+      <div class="scrbody view-results-scroll">
         <div id="h-list"></div>
       </div>
     </section>
@@ -10712,7 +10716,7 @@ function showAppView(name) {
   });
   if (name) {
     const v = $('view-' + name);
-    if (v) { v.scrollTop = 0; if (!RM.on) { v.style.opacity = 0; springTo(v, { o: 1 }, { damping: 1, response: 0.26 }); } }
+    if (v) { (v.querySelector(".view-results-scroll") || v).scrollTop = 0; if (!RM.on) { v.style.opacity = 0; springTo(v, { o: 1 }, { damping: 1, response: 0.26 }); } }
   }
 }
 const _v4GoTab = goTab;
