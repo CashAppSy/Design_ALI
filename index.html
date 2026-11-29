@@ -531,8 +531,7 @@ input{caret-color:var(--btn-bg)}
 .fsearch-clear:active{transform:translateY(-50%) scale(.9)}
 .fslider2{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;outline:none;cursor:pointer;background:linear-gradient(to right,var(--btn-bg) var(--fill,100%),rgba(0,0,0,.28) var(--fill,100%))}
 #stage[data-theme="dark"] .fslider2{background:linear-gradient(to right,var(--btn-bg) var(--fill,100%),rgba(255,255,255,.35) var(--fill,100%))}
-#stage[dir="rtl"] .fslider2{background:linear-gradient(to left,var(--btn-bg) var(--fill,100%),rgba(0,0,0,.28) var(--fill,100%))}
-#stage[dir="rtl"][data-theme="dark"] .fslider2{background:linear-gradient(to left,var(--btn-bg) var(--fill,100%),rgba(255,255,255,.35) var(--fill,100%))}
+.fslider2:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 .fslider2::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;background:var(--btn-bg);border:2px solid #fff;cursor:pointer}
 .fslider2::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--btn-bg);border:2px solid #fff;cursor:pointer}
 .fslider2::-moz-range-track{height:8px;border-radius:99px;background:rgba(0,0,0,.28)}
@@ -2536,7 +2535,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 <dialog id="mvp-consent-card" aria-labelledby="mvp-consent-title" aria-describedby="mvp-consent-text">
   <p id="mvp-consent-title" class="st title" data-k="mvp_consent_title">Terms and privacy notice</p>
   <p id="mvp-consent-text" class="sd body" data-k="mvp_consent_text">By using the app you agree to our terms and privacy notice.</p>
-  <a id="mvp-consent-read" href="#mvp-consent-terms" aria-controls="mvp-consent-terms" aria-expanded="false" data-k="mvp_consent_view">View terms and privacy</a>
+  <a id="mvp-consent-read" href="#mvp-consent-terms" aria-controls="mvp-consent-terms" data-k="mvp_consent_view">View terms and privacy</a>
   <iframe id="mvp-consent-terms" title="Sample terms and privacy notice" sandbox hidden></iframe>
   <button class="btn block" id="mvp-consent-yes" type="button" data-k="mvp_consent_agree">Agree</button>
   <p class="mvp-consent-proto" data-k="mvp_consent_demo">Prototype only: final legal links and server consent records are pending.</p>
@@ -6346,7 +6345,7 @@ b_general:"Available to everyone",b_offers_count:"{n} offers",
 f_q_budget:"How much are you happy to spend?",f_q_data:"How much data do you need?",
 f_q_min:"How many minutes do you need?",f_q_sms:"How many SMS do you need?",
 f_q_valid:"How long should it last?",f_any:"Any",f_any_budget:"Any budget",f_upto_budget:"Up to {n} SYP",f_budget:"Price",f_data:"Data",f_minutes:"Minutes",f_validity:"Validity",f_search:"Search",f_search_ph:"Search bundles (E.g. Data...etc)",f_search_clear:"Clear search",f_no_results:"No bundles found",f_no_results_hint:"Try a different search, or clear the search box to start again.",
-f_atleast_data:"At least {n} GB",f_atleast_min:"At least {n} min",
+f_data_limit:"{n} GB",f_upto_min:"Up to {n} min",f_max_price:"Max SYP",
 f_atleast_sms:"At least {n} SMS",f_unlimited:"Unlimited",
 f_daily_note:"Daily (incl. hourly)",f_no_fit:"No bundles fit yet — try loosening a slider",
 f_try_band:"Try {band} ({n})",f_from_usage:"Start from my current usage",f_empty_hint:"Try another validity, or tap Clear to start again.",h_title:"Bundle History",h_search_ph:"Search",h_all:"All",h_active:"Active",h_expired:"Expired",h_failed:"Failed",h_refunded:"Refunded",h_expiring:"Expiring soon",h_purchased:"Purchased",h_valid:"Validity",h_paid_with:"Paid with",h_txn:"Transaction ID",h_copy:"Copy",h_copied:"Transaction ID copied",h_buy_again:"Buy again",h_renew:"Renew",h_retry:"Retry",h_cancel_renew:"Turn off auto-renew",h_keep_renew:"Keep auto-renew",h_confirm_off:"Yes, turn off",h_cancel_copy:"You keep {name} until {date}. You will not be charged on {next}.",h_support:"Get support about this purchase",h_refund:"Refund",h_refunded_to:"Refunded to {method}",h_no_charge:"No charge was taken.",h_empty:"No purchases yet",h_empty_sub:"Your bundles will appear here.",h_browse:"Browse bundles",h_no_match:"No purchases match this filter.",h_clear:"Clear filters",h_range:"{n} purchases · {a} – {b}",h_expires:"Expires {date}",h_expired_on:"Expired {date}",h_left:"{x} left",h_auto_on:"Auto-renew on — next renewal {date}",h_auto_off:"Auto-renew off",h_bal:"Balance",h_card:"Card •••• 4521"
@@ -6371,7 +6370,7 @@ b_general:"متاحة للجميع",b_offers_count:"عدد العروض: {n}",
 f_q_budget:"كم ترغب أن تدفع؟",f_q_data:"كم بيانات تحتاج؟",
 f_q_min:"كم دقيقة تحتاج؟",f_q_sms:"كم رسالة تحتاج؟",
 f_q_valid:"كم يجب أن تدوم؟",f_any:"أيّ",f_any_budget:"أي ميزانية",f_upto_budget:"حتى {n} ل.س",f_budget:"السعر",f_data:"البيانات",f_minutes:"دقائق",f_validity:"الصلاحية",f_search:"ابحث",f_search_ph:"ابحث في الباقات (مثال: بيانات...)",f_search_clear:"مسح البحث",f_no_results:"لا توجد باقات مطابقة",f_no_results_hint:"جرّب بحثاً آخر، أو امسح مربع البحث للبدء من جديد.",
-f_atleast_data:"على الأقل {n} غيغا",f_atleast_min:"على الأقل {n} دقيقة",
+f_data_limit:"{n} غيغا",f_upto_min:"حتى {n} دقيقة",f_max_price:"أقصى سعر (ل.س)",
 f_atleast_sms:"على الأقل {n} رسالة",f_unlimited:"غير محدود",
 f_daily_note:"يومي (يشمل الساعي)",f_no_fit:"لا توجد باقات مناسبة بعد — جرّب تخفيف أحد المؤشرات",
 f_try_band:"جرّب {band} ({n})",f_from_usage:"ابدأ من استخدامي الحالي",f_empty_hint:"جرّب صلاحية أخرى، أو اضغط مسح للبدء من جديد.",h_title:"الباقات المفعّلة سابقاً",h_search_ph:"بحث",h_all:"الكل",h_active:"النشطة",h_expired:"المنتهية",h_failed:"الفاشلة",h_refunded:"المستردة",h_expiring:"تنتهي قريباً",h_purchased:"تاريخ الشراء",h_valid:"الصلاحية",h_paid_with:"طريقة الدفع",h_txn:"رقم العملية",h_copy:"نسخ",h_copied:"تم نسخ رقم العملية",h_buy_again:"شراء مجدداً",h_renew:"تجديد",h_retry:"إعادة المحاولة",h_cancel_renew:"إيقاف التجديد التلقائي",h_keep_renew:"إبقاء التجديد",h_confirm_off:"نعم، أوقف التجديد",h_cancel_copy:"ستحتفظ بـ {name} حتى {date}. ولن يتم خصم أي مبلغ في {next}.",h_support:"الدعم حول هذه العملية",h_refund:"المبلغ المسترد",h_refunded_to:"تم الاسترداد إلى {method}",h_no_charge:"لم يتم خصم أي مبلغ.",h_empty:"لا توجد مشتريات بعد",h_empty_sub:"ستظهر باقاتك هنا.",h_browse:"استكشف الباقات",h_no_match:"لا توجد مشتريات مطابقة لهذا الفلتر.",h_clear:"مسح الفلاتر",h_range:"{n} عملية شراء · {a} – {b}",h_expires:"تنتهي في {date}",h_expired_on:"انتهت في {date}",h_left:"متبقٍ {x}",h_auto_on:"التجديد التلقائي مفعّل — التجديد القادم {date}",h_auto_off:"التجديد التلقائي متوقف",h_bal:"الرصيد",h_card:"بطاقة •••• 4521"
@@ -8622,7 +8621,7 @@ function openService(svc) {
 /* v106: validity dimension replaced by Search (same bar, same panel) */
 /* v188: roaming dimension replaced by Minutes (slider over voice minutes) */
 /* v189: Finder slider gap 14->24px + live value pill (Budget SYP / Data GB / Minutes min) */
-const NF = { active: null, budget: null, data: null, minutes: null, search: '' };
+const NF = { active: null, stop: null, search: '' };
 let fRAF = 0;
 const FICONS = {
   budget: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>',
@@ -8633,40 +8632,21 @@ const FICONS = {
 function fWorldList() { return BUNDLES[S.world] || []; }
 function fEffData(bd) { return (bd.unlim === 'data' || bd.unlim === 'all') ? Infinity : (bd.dataGB || 0); }
 function fEffMin(bd) { return (bd.unlim === 'minutes' || bd.unlim === 'all') ? Infinity : (bd.m || 0); }
-function fRanges() {
-  const list = fWorldList();
-  let maxPrice = 0, maxData = 0, maxMin = 0;
-  let minData = Infinity, minMin = Infinity; /* v196: floors = lowest bundle available */
-  list.forEach(bd => {
-    maxPrice = Math.max(maxPrice, bPrice(bd));
-    const d = fEffData(bd); if (d !== Infinity) { maxData = Math.max(maxData, d); if (d > 0) minData = Math.min(minData, d); }
-    const mn = fEffMin(bd); if (mn !== Infinity) { maxMin = Math.max(maxMin, mn); if (mn > 0) minMin = Math.min(minMin, mn); }
-  });
-  if (minData === Infinity) minData = 0;
-  if (minMin === Infinity) minMin = 0;
-  return { maxPrice, maxData, maxMin, minData, minMin };
-}
-function fResetDim(dim) {
-  const r = fRanges();
-  if (dim === 'budget') NF.budget = r.maxPrice;
-  else if (dim === 'data') NF.data = r.maxData;
-  else if (dim === 'minutes') NF.minutes = r.maxMin;
-  else if (dim === 'search') NF.search = '';
-}
+// Each range uses equally spaced indices so its designated midpoint is exact.
+const F_LIMITS = {
+  budget: { stops:[0, 25, 50, 100, 150, 200, 500, 1000, 2500, 4999, null], measure:bPrice, label:'f_upto_budget', maxLabel:'f_max_price' },
+  data: { stops:[1, 2, 3, 5, 8, 10, 20, 50, 100, 999, null], measure:fEffData, label:'f_data_limit', maxLabel:'f_unlimited' },
+  minutes: { stops:[30, 60, 100, 200, 300, 500, 750, 1000, 2500, 4999, null], measure:fEffMin, label:'f_upto_min', maxLabel:'f_unlimited' },
+};
 function fSelect(dim) {
-  if (NF.active === dim) { fResetDim(dim); NF.active = null; }
-  else { if (NF.active) fResetDim(NF.active); NF.active = dim; fResetDim(dim); }
+  NF.active = NF.active === dim ? null : dim;
+  NF.stop = null;
+  NF.search = '';
   renderFinderBar(); renderFinderResults();
 }
 function fPaintSlider(inp) {
   const min = parseFloat(inp.min), max = parseFloat(inp.max), v = parseFloat(inp.value);
   inp.style.setProperty('--fill', (max > min ? ((v - min) / (max - min)) * 100 : 100) + '%');
-}
-function fValText(v) {
-  const n = '<b>' + fmtN(v) + '</b>';
-  if (NF.active === 'budget') return T('f_upto_budget').replace('{n}', n);
-  if (NF.active === 'data') return T('f_atleast_data').replace('{n}', n);
-  return T('f_atleast_min').replace('{n}', n);
 }
 function renderFinderBar() {
   const bar = $('f-bar'); if (!bar) return;
@@ -8680,10 +8660,6 @@ function renderFinderBar() {
   const panel = $('f-panel'), inner = $('f-panel-in');
   if (!NF.active) { panel.classList.remove('on'); setTimeout(() => { if (!NF.active) inner.innerHTML = ''; }, 480); }
   else {
-    const r = fRanges();
-    if (NF.active === 'budget') NF.budget = Math.min(NF.budget === null ? r.maxPrice : NF.budget, r.maxPrice);
-    if (NF.active === 'data') NF.data = Math.max(r.minData, Math.min(NF.data === null ? r.maxData : NF.data, r.maxData));
-    if (NF.active === 'minutes') NF.minutes = Math.max(r.minMin, Math.min(NF.minutes === null ? r.maxMin : NF.minutes, r.maxMin));
     if (NF.active === 'search') {
       inner.innerHTML = `<div class="fsearch"><input class="hsearch" id="f-q" type="search" placeholder="${T('f_search_ph')}" aria-label="${T('f_search')}"><button class="fsearch-clear" id="f-qx" type="button" aria-label="${T('f_search_clear')}">\u00d7</button></div>`;
       const inp = $('f-q'), clr = $('f-qx');
@@ -8697,21 +8673,20 @@ function renderFinderBar() {
       clr.onclick = () => { NF.search = ''; inp.value = ''; syncClear(); renderFinderResults(); inp.focus(); };
       requestAnimationFrame(() => inp.focus());
     } else {
-      const cfg = NF.active === 'budget' ? { min: 0, max: r.maxPrice, val: NF.budget }
-        : NF.active === 'data' ? { min: r.minData, max: r.maxData, val: NF.data }
-        : { min: r.minMin, max: r.maxMin, val: NF.minutes }; /* v196: floors = lowest bundle available */
-      inner.innerHTML = `<input class="fslider2" id="f-r2" type="range" min="${cfg.min}" max="${cfg.max}" step="1" value="${cfg.val}" aria-label="${labels[NF.active]}"><div class="fval"><span class="fval-pill" id="f-val"></span></div>`;
+      const {stops, label, maxLabel} = F_LIMITS[NF.active];
+      const last = stops.length - 1;
+      inner.innerHTML = `<input class="fslider2" id="f-r2" type="range" dir="ltr" min="0" max="${last}" step="1" value="${NF.stop ?? last}" aria-label="${labels[NF.active]}"><div class="fval"><span class="fval-pill" id="f-val"></span></div>`;
       const inp = $('f-r2');
       const valEl = $('f-val');
-      const syncVal = () => { valEl.innerHTML = fValText(parseFloat(inp.value)); };
-      fPaintSlider(inp);
+      const syncVal = () => {
+        const cap = stops[Number(inp.value)];
+        valEl.textContent = cap === null ? T(maxLabel) : T(label).replace('{n}', fmtN(cap));
+        inp.setAttribute('aria-valuetext', valEl.textContent);
+        fPaintSlider(inp);
+      };
       syncVal();
       inp.addEventListener('input', () => {
-        const v = parseFloat(inp.value);
-        if (NF.active === 'budget') NF.budget = v;
-        else if (NF.active === 'data') NF.data = v;
-        else if (NF.active === 'minutes') NF.minutes = v;
-        fPaintSlider(inp);
+        NF.stop = Number(inp.value);
         syncVal();
         if (!fRAF) fRAF = requestAnimationFrame(() => { fRAF = 0; renderFinderResults(); });
       });
@@ -8731,31 +8706,16 @@ function fResults() {
   const segOrder = ['btl', 'foryou', 'atl', 'plan', 'addon'];
   const bySeg = (a, b) => segOrder.indexOf(a.segment) - segOrder.indexOf(b.segment) || bPrice(a) - bPrice(b);
   if (!NF.active) return { list: [...list].sort(bySeg), bestId: null };
-  if (NF.active === 'budget') {
-    const v = NF.budget;
-    let c = list.filter(bd => bPrice(bd) <= v).sort((a, b) => bPrice(b) - bPrice(a) || bySeg(a, b));
-    if (!c.length && list.length) { const cheapest = Math.min(...list.map(bd => bPrice(bd))); c = list.filter(bd => bPrice(bd) === cheapest).sort(bySeg).slice(0, 1); }
-    return { list: c, bestId: c.length ? c[0].id : null };
-  }
-  if (NF.active === 'data') {
-    const v = NF.data;
-    let c = list.filter(bd => fEffData(bd) >= v).sort((a, b) => (fEffData(a) - fEffData(b)) || bySeg(a, b));
-    if (!c.length && list.length) {
-      let largest = -1; list.forEach(bd => { const e = fEffData(bd); if (e !== Infinity && e > largest) largest = e; });
-      c = list.filter(bd => fEffData(bd) === largest).sort(bySeg).slice(0, 1);
-      if (!c.length) c = list.filter(bd => fEffData(bd) === Infinity).sort(bySeg).slice(0, 1);
-    }
-    return { list: c, bestId: c.length ? c[0].id : null };
-  }
-  if (NF.active === 'minutes') {
-    const v = NF.minutes;
-    let c = list.filter(bd => fEffMin(bd) >= v).sort((a, b) => (fEffMin(a) - fEffMin(b)) || bySeg(a, b));
-    if (!c.length && list.length) {
-      let largest = -1; list.forEach(bd => { const e = fEffMin(bd); if (e !== Infinity && e > largest) largest = e; });
-      c = list.filter(bd => fEffMin(bd) === largest).sort(bySeg).slice(0, 1);
-      if (!c.length) c = list.filter(bd => fEffMin(bd) === Infinity).sort(bySeg).slice(0, 1);
-    }
-    return { list: c, bestId: c.length ? c[0].id : null };
+  const filter = F_LIMITS[NF.active];
+  if (filter) {
+    const {stops, measure} = filter;
+    const cap = stops[NF.stop ?? stops.length - 1];
+    const matches = cap === null ? [...list] : list.filter(bd => measure(bd) <= cap);
+    matches.sort((a, b) => {
+      const first = measure(a), second = measure(b);
+      return first === second ? bySeg(a, b) : second - first;
+    });
+    return { list: matches, bestId: matches[0]?.id ?? null };
   }
   const q = normSearch(NF.search || '');
   if (!q) return { list: [...list].sort(bySeg), bestId: null };
@@ -8771,7 +8731,9 @@ function renderFinderResults() {
   list.forEach(bd => res.appendChild(bCardElement(bd, bd.id === bestId)));
   if (!list.length) {
     const emp = document.createElement('div'); emp.className = 'fempty';
-    emp.innerHTML = `<p class="ftitle">${T('f_no_results')}</p><p class="fdesc">${T('f_no_results_hint')}</p>`;
+    emp.innerHTML = F_LIMITS[NF.active]
+      ? `<p class="ftitle">${T('f_no_fit')}</p>`
+      : `<p class="ftitle">${T('f_no_results')}</p><p class="fdesc">${T('f_no_results_hint')}</p>`;
     res.appendChild(emp);
   }
   syncFinderCardSize();
@@ -11817,18 +11779,16 @@ renderUCard();
   const termsFrame = $m('mvp-consent-terms');
   termsLink.addEventListener('click', event => {
     event.preventDefault();
-    const show = termsFrame.hidden;
-    if (show) {
-      const title = T('mvp_sample_terms_title');
-      termsFrame.title = title;
-      termsFrame.srcdoc = `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${title}</title><style>body{font:15px/1.5 system-ui,sans-serif;color:#0d2b31;margin:12px}h1{font-size:17px}</style></head><body><h1>${title}</h1><p>${T('mvp_sample_terms')}</p><p>${T('mvp_sample_privacy')}</p></body></html>`;
-    }
-    termsFrame.hidden = !show;
-    termsLink.setAttribute('aria-expanded', String(show));
+    const title = T('mvp_sample_terms_title');
+    termsFrame.title = title;
+    termsFrame.srcdoc = `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><title>${title}</title><style>body{font:15px/1.5 system-ui,sans-serif;color:#0d2b31;margin:12px}h1{font-size:17px}</style></head><body><h1>${title}</h1><p>${T('mvp_sample_terms')}</p><p>${T('mvp_sample_privacy')}</p></body></html>`;
+    termsFrame.hidden = false;
+    termsLink.hidden = true;
+    termsFrame.focus();
   });
   $m('mvp-consent-card').addEventListener('close', () => {
     termsFrame.hidden = true;
-    termsLink.setAttribute('aria-expanded', 'false');
+    termsLink.hidden = false;
   });
   $m('mvp-consent-yes').addEventListener('click',function(){
     agreedLoginAt = mvpSessionLoginAt;
