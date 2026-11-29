@@ -6344,7 +6344,7 @@ b_act_once:"will not renew automatically.",b_terms:"Terms apply — see zain.sy"
 b_general:"Available to everyone",b_offers_count:"{n} offers",
 f_q_budget:"How much are you happy to spend?",f_q_data:"How much data do you need?",
 f_q_min:"How many minutes do you need?",f_q_sms:"How many SMS do you need?",
-f_q_valid:"How long should it last?",f_any:"Any",f_any_budget:"Any budget",f_upto_budget:"Up to {n} SYP",f_budget:"Price",f_data:"Data",f_minutes:"Minutes",f_validity:"Validity",f_search:"Search",f_search_ph:"Search bundles (E.g. Data...etc)",f_search_clear:"Clear search",f_no_results:"No bundles found",f_no_results_hint:"Try a different search, or clear the search box to start again.",
+f_q_valid:"How long should it last?",f_any:"Any",f_any_budget:"Any budget",f_upto_budget:"Up to {n} SYP",f_budget:"Price",f_data:"Data",f_minutes:"Minutes",f_validity:"Validity",f_search:"Search",f_search_ph:"Search by name, e.g. 20 GB or 500 min",f_search_clear:"Clear search",f_no_results:"No matching bundles",f_suggestions:"Suggested bundles",f_no_results_hint:"Try a different search, or clear the search box to start again.",
 f_data_limit:"{n} GB",f_upto_min:"Up to {n} min",f_max_price:"Max SYP",
 f_atleast_sms:"At least {n} SMS",f_unlimited:"Unlimited",
 f_daily_note:"Daily (incl. hourly)",f_no_fit:"No bundles fit yet — try loosening a slider",
@@ -6369,7 +6369,7 @@ b_act_once:"لن تتجدد تلقائياً.",b_terms:"تطبق الشروط و
 b_general:"متاحة للجميع",b_offers_count:"عدد العروض: {n}",
 f_q_budget:"كم ترغب أن تدفع؟",f_q_data:"كم بيانات تحتاج؟",
 f_q_min:"كم دقيقة تحتاج؟",f_q_sms:"كم رسالة تحتاج؟",
-f_q_valid:"كم يجب أن تدوم؟",f_any:"أيّ",f_any_budget:"أي ميزانية",f_upto_budget:"حتى {n} ل.س",f_budget:"السعر",f_data:"البيانات",f_minutes:"دقائق",f_validity:"الصلاحية",f_search:"ابحث",f_search_ph:"ابحث في الباقات (مثال: بيانات...)",f_search_clear:"مسح البحث",f_no_results:"لا توجد باقات مطابقة",f_no_results_hint:"جرّب بحثاً آخر، أو امسح مربع البحث للبدء من جديد.",
+f_q_valid:"كم يجب أن تدوم؟",f_any:"أيّ",f_any_budget:"أي ميزانية",f_upto_budget:"حتى {n} ل.س",f_budget:"السعر",f_data:"البيانات",f_minutes:"دقائق",f_validity:"الصلاحية",f_search:"ابحث",f_search_ph:"ابحث بالاسم، أو مثلاً: ٢٠ غيغا أو ٥٠٠ دقيقة",f_search_clear:"مسح البحث",f_no_results:"لا توجد نتائج مطابقة",f_suggestions:"باقات مقترحة",f_no_results_hint:"جرّب بحثاً آخر، أو امسح مربع البحث للبدء من جديد.",
 f_data_limit:"{n} غيغا",f_upto_min:"حتى {n} دقيقة",f_max_price:"أقصى سعر (ل.س)",
 f_atleast_sms:"على الأقل {n} رسالة",f_unlimited:"غير محدود",
 f_daily_note:"يومي (يشمل الساعي)",f_no_fit:"لا توجد باقات مناسبة بعد — جرّب تخفيف أحد المؤشرات",
@@ -8712,10 +8712,106 @@ function renderFinderBar() {
   const fa = $('f-showall');
   if (fa) fa.onclick = () => { S.bFilter = 'all'; S.bOffers = false; renderBundles(); showAppView(null); goTab('bundles'); };
 }
-function fMatches(bd, q) {
-  const hay = [bd.n && bd.n.en, bd.n && bd.n.ar, bd.d && bd.d.en, bd.d && bd.d.ar,
-    bd.cat, bd.p, bd.tag && bd.tag.en, bd.tag && bd.tag.ar].filter(Boolean).join(' ');
-  return normSearch(hay).includes(q);
+function fSearchText(text) {
+  return arToLatin(text).toLowerCase().normalize('NFKC')
+    .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/[\p{M}ـ]/gu, '');
+}
+const F_SEARCH_WORDS = {
+  internet:'data', انترنت:'data', الانترنت:'data', نت:'data', بيانات:'data', البيانات:'data',
+  minutes:'minutes', minute:'minutes', min:'minutes', دقائق:'minutes', دقيقة:'minutes', الدقائق:'minutes',
+  price:'price', سعر:'price', السعر:'price',
+  roaming:'roaming', roam:'roaming', تجوال:'roaming', التجوال:'roaming',
+  free:'free', مجاني:'free', مجانية:'free',
+  يومي:'daily', يومية:'daily', اسبوعي:'weekly', اسبوعية:'weekly', شهري:'monthly', شهرية:'monthly',
+};
+function fSearchWords(text) {
+  return (fSearchText(text).match(/[\p{L}\p{N}]+/gu) || [])
+    .map(word => Object.hasOwn(F_SEARCH_WORDS, word) ? F_SEARCH_WORDS[word] : word);
+}
+function fSearchQuery(query) {
+  const text = fSearchText(query)
+    .replace(/(\d)[,٬](?=\d{3}(?:\D|$))/g, '$1')
+    .replace(/(\d)[٫,](?=\d)/g, '$1.')
+    .replace(/(^|\s)و(?=\d)/g, '$1 ');
+  const limits = [];
+  const words = fSearchWords(text.replace(
+    /(?<![\p{L}\p{N}.])(?:(up to|at most|at least|حتي|بحد اقصي|على الاقل|علي الاقل)\s+)?(\d+(?:\.\d+)?)\s*(gb|mb|(?:غيغا|جيغا|جيجا|ميغا|ميجا)(?:\s?بايت)?|minutes?|min|دقيقة|دقائق|syp|ل\s*\.?\s*س|ليرة(?:\s+سورية)?)(?![\p{L}\p{N}])/gu,
+    (match, operator, amount, unit) => {
+      const metric = /^(gb|mb|غي|جي|مي)/.test(unit) ? 'data' : /^(min|دق)/.test(unit) ? 'minutes' : 'price';
+      const goal = /^(at least|عل[ىي] الاقل)$/.test(operator || '') ? 'min' : operator ? 'max' : 'exact';
+      const value = Number(amount) / (/^(mb|مي)/.test(unit) ? 1024 : 1);
+      if (!Number.isFinite(value)) return match;
+      limits.push({metric, goal, value});
+      return ' ';
+    }
+  ));
+  const connectors = ['and', 'with', 'و', 'مع'];
+  const qualifiers = limits.length
+    ? words.filter(word => !connectors.includes(word) && !limits.some(limit => limit.metric === word))
+    : words;
+  return {words:[...new Set(qualifiers)], limits};
+}
+function fOneTypo(word, term) {
+  if (word.length < 4 || Math.abs(word.length - term.length) > 1 || /\d/.test(word + term)) return false;
+  let index = 0;
+  while (index < word.length && word[index] === term[index]) index++;
+  if (word.length === term.length) {
+    return word.slice(index + 1) === term.slice(index + 1)
+      || (word[index] === term[index + 1] && word[index + 1] === term[index] && word.slice(index + 2) === term.slice(index + 2));
+  }
+  return word.length > term.length
+    ? word.slice(index + 1) === term.slice(index)
+    : word.slice(index) === term.slice(index + 1);
+}
+function fSearchBundles(list, query, bySeg) {
+  const {words, limits} = fSearchQuery(query);
+  if (!words.length && !limits.length) return {list:[...list].sort(bySeg)};
+  const phrase = words.join('');
+  const candidates = list.map(bundle => {
+    const names = [bundle.n?.en, bundle.n?.ar].filter(Boolean).map(name => fSearchWords(name));
+    const kinds = (bundle.kinds || []).map(benefit => benefit.kind);
+    const category = bundle.cat;
+    const price = bPrice(bundle);
+    const measures = {data:fEffData(bundle), minutes:fEffMin(bundle), price};
+    const fields = [bundle.d?.en, bundle.d?.ar, category, bundle.p, bundle.tag?.en, bundle.tag?.ar,
+      bundle.note?.en, bundle.note?.ar, ...kinds, ...(bundle.countries || []).flatMap(country => [country.name, country.nameAr]),
+      ...(bundle.kinds || []).flatMap(benefit => benefit.apps || [])].filter(Boolean);
+    const terms = new Set([...names.flat(), ...fSearchWords(fields.join(' '))]);
+    if (measures.data > 0) terms.add('data');
+    if (measures.minutes > 0) terms.add('minutes');
+    if (bundle.roaming) terms.add('roaming');
+    if (price === 0) terms.add('free');
+    if (category) terms.add(bBand(bundle));
+    const compactName = phrase && names.some(name => name.join('').startsWith(phrase));
+    const vocabulary = [...terms];
+    let direct = 0, related = 0, rank = 0;
+    for (const word of words) {
+      if (terms.has(word)) { direct++; related++; rank += 3; }
+      else if (vocabulary.some(term => term.startsWith(word))) { direct++; related++; rank += 2; }
+      else if (vocabulary.some(term => fOneTypo(word, term))) { related++; rank++; }
+    }
+    if (compactName) { direct = words.length; related = words.length; rank += 5; }
+    let numericMatch = true, numericSuggestion = true, distance = 0;
+    for (const {metric, goal, value} of limits) {
+      const actual = measures[metric];
+      // Data and minutes of zero represent an absent allowance.
+      const available = Number.isFinite(actual) && (metric === 'price' || actual > 0);
+      const fits = available && (goal === 'max' ? actual <= value : goal === 'min' ? actual >= value : actual === value);
+      numericMatch &&= fits;
+      numericSuggestion &&= fits || (goal === 'exact' && available && actual < value);
+      if (goal === 'exact') distance += Math.abs(actual - value) / Math.max(value, 1);
+    }
+    return {bundle, direct, related, rank, numericMatch, numericSuggestion, distance};
+  });
+  const rankMatches = (a, b) => b.rank - a.rank || bySeg(a.bundle, b.bundle);
+  const exact = candidates.filter(candidate => candidate.direct === words.length && candidate.numericMatch);
+  if (exact.length) return {list:exact.sort(rankMatches).map(candidate => candidate.bundle)};
+  const suggestions = candidates.filter(candidate => limits.length
+    ? candidate.related === words.length && candidate.numericSuggestion
+    : candidate.related > 0)
+    .sort((a, b) => b.related - a.related || a.distance - b.distance || rankMatches(a, b))
+    .slice(0, 6).map(candidate => candidate.bundle);
+  return {list:[], suggestions};
 }
 function fResults() {
   const list = fWorldList();
@@ -8733,13 +8829,11 @@ function fResults() {
     });
     return { list: matches, bestId: matches[0]?.id ?? null };
   }
-  const q = normSearch(NF.search || '');
-  if (!q) return { list: [...list].sort(bySeg), bestId: null };
-  return { list: list.filter(bd => fMatches(bd, q)).sort(bySeg), bestId: null };
+  return fSearchBundles(list, NF.search, bySeg);
 }
 function renderFinderResults() {
   const res = $('f-results'); if (!res) return;
-  const { list, bestId } = fResults();
+  const { list, bestId, suggestions = [] } = fResults();
   res.innerHTML = '';
   const head = document.createElement('div'); head.className = 'fres-head';
   head.innerHTML = `<span class="micro">${T('b_results')}</span>${bestId ? `<span class="fres-sub">${T('b_best_first')}</span>` : ''}`;
@@ -8749,8 +8843,15 @@ function renderFinderResults() {
     const emp = document.createElement('div'); emp.className = 'fempty';
     emp.innerHTML = F_LIMITS[NF.active]
       ? `<p class="ftitle">${T('f_no_fit')}</p>`
-      : `<p class="ftitle">${T('f_no_results')}</p><p class="fdesc">${T('f_no_results_hint')}</p>`;
+      : `<p class="ftitle">${T('f_no_results')}</p>${suggestions.length ? '' : `<p class="fdesc">${T('f_no_results_hint')}</p>`}`;
     res.appendChild(emp);
+  }
+  if (suggestions.length) {
+    const heading = document.createElement('h2');
+    heading.className = 'micro fres-head';
+    heading.textContent = T('f_suggestions');
+    res.appendChild(heading);
+    suggestions.forEach(bundle => res.appendChild(bCardElement(bundle, false)));
   }
   syncFinderCardSize();
 }
