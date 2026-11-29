@@ -402,12 +402,9 @@ input{caret-color:var(--btn-bg)}
 .bsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:12px 0 10px}
 .bsec .micro{font-weight:800;color:var(--ink)}
 .bsec .bcount{font-size:var(--f-cap);color:var(--ink);font-weight:800;white-space:nowrap;background:var(--glass-deep);border:1px solid var(--glass-brd);padding:2px 10px;border-radius:99px}
-#bundle-catalog-header{
-  position:sticky;top:0;z-index:3;
-  margin-inline:calc(-1 * var(--gut));
-  padding:max(env(safe-area-inset-top),28px) var(--gut) 8px;
-  background:var(--hero) top center / 100% 874px no-repeat;
-}
+#tab-bundles:not([hidden]){display:flex;flex-direction:column;overflow:hidden;padding:0}
+#bundle-catalog-header{flex:none;padding:max(env(safe-area-inset-top),28px) var(--gut) 8px}
+#b-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--gut) 130px}
 #bundle-catalog-header .tabhead{align-items:center}
 #b-chips .chip{flex:none;white-space:nowrap}
 .bundle .bp .p{font-size:23px;line-height:1.1}
