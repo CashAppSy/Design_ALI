@@ -517,7 +517,8 @@ input{caret-color:var(--btn-bg)}
 .ficon svg{width:22px;height:22px}
 .ficon span{font-size:var(--f-cap);font-weight:700;line-height:1.2}
 .ficon.on{background:var(--btn-bg);color:var(--btn-fg);border-color:transparent;box-shadow:0 6px 16px rgba(0,0,0,.22);transform:scale(1.02)}
-.ficon:active{transform:scale(.92)}
+.ficon:not(:disabled):active{transform:scale(.92)}
+.ficon:disabled{opacity:.45;box-shadow:none;cursor:default}
 .fpanel2{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 .fpanel2.on{grid-template-rows:1fr;opacity:1}
 .fpanel2-in{overflow:hidden;min-height:0;transform:translateY(6px);transition:transform .4s cubic-bezier(.22,1,.36,1)}
@@ -8682,6 +8683,7 @@ function fCap(range, position) {
   return Math.round(middle + (max - middle) * Math.min(position - 50, 49) / 49);
 }
 function fSelect(dim) {
+  if (dim !== 'search' && !F_LINE_RANGES[b4LineType()][dim]) return;
   NF.active = NF.active === dim ? null : dim;
   NF.position = 100;
   NF.search = '';
@@ -8696,9 +8698,14 @@ function renderFinderBar() {
   const row = bar.querySelector('.fbar-row');
   $('view-finder').setAttribute('aria-label', T('b_finder'));
   row.setAttribute('aria-label', T('b_finder'));
+  const lineRanges = F_LINE_RANGES[b4LineType()];
+  if (NF.active && NF.active !== 'search' && !lineRanges[NF.active]) {
+    NF.active = null;
+    NF.position = 100;
+  }
   const dims = ['budget', 'data', 'minutes', 'search'];
   const labels = { budget: T('f_budget'), data: T('f_data'), minutes: T('f_minutes'), search: T('f_search') };
-  row.innerHTML = dims.map(dim => `<button class="ficon${NF.active === dim ? ' on' : ''}" type="button" data-fdim="${dim}" aria-label="${labels[dim]}" aria-pressed="${NF.active === dim}">${FICONS[dim]}<span>${labels[dim]}</span></button>`).join('');
+  row.innerHTML = dims.map(dim => `<button class="ficon${NF.active === dim ? ' on' : ''}" type="button" data-fdim="${dim}" aria-label="${labels[dim]}" aria-pressed="${NF.active === dim}"${dim !== 'search' && !lineRanges[dim] ? ' disabled' : ''}>${FICONS[dim]}<span>${labels[dim]}</span></button>`).join('');
   row.querySelectorAll('.ficon').forEach(b => { b.onclick = () => fSelect(b.dataset.fdim); });
   const panel = $('f-panel'), inner = $('f-panel-in');
   if (!NF.active) { panel.classList.remove('on'); setTimeout(() => { if (!NF.active) inner.innerHTML = ''; }, 480); }
@@ -8717,7 +8724,7 @@ function renderFinderBar() {
       requestAnimationFrame(() => inp.focus());
     } else {
       const filter = F_LIMITS[NF.active];
-      const range = F_LINE_RANGES[b4LineType()][NF.active];
+      const range = lineRanges[NF.active];
       const slider = range ? `<input class="fslider2" id="f-r2" type="range" dir="ltr" min="0" max="100" step="any" value="${NF.position}" aria-label="${labels[NF.active]}">` : '';
       inner.innerHTML = `${slider}<div class="fval"><span class="fval-pill" id="f-val"></span></div>`;
       const inp = $('f-r2');
