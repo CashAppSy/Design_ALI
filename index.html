@@ -2695,7 +2695,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 <div class="sheet" id="sh-mvp-devices" role="dialog" aria-modal="true" aria-labelledby="mvp-devices-title">
   <div class="grab" aria-hidden="true"></div>
   <p class="st" id="mvp-devices-title" data-k="mvp_devices">Sessions and devices</p>
-  <p class="sd" id="mvp-device-limit" hidden data-k="mvp_device_limit">Remove a remembered device before remembering this one.</p>
+  <p class="sd" id="mvp-device-limit" hidden data-k="mvp_device_limit">You can’t sign in on a fourth device. Remove one of your three remembered devices to continue.</p>
   <p class="micro" id="mvp-current-session-title" data-k="mvp_current_session">Current session</p>
   <div class="mvp-device-row" id="mvp-current-session"></div>
   <p class="micro" data-k="mvp_remembered_devices">Remembered devices</p>
@@ -6657,7 +6657,8 @@ Object.assign(I18N.en, {
   mvp_email_demo:"Prototype only: enter 123456. No email is sent.",
   mvp_email_locked:"For your security, email verification is locked. Try again when the timer ends.",
   mvp_devices:"Sessions and devices",
-  mvp_device_limit:"Remove a remembered device before remembering this one.",
+  mvp_debug_device_limit:"Sign in on a fourth device",
+  mvp_device_limit:"You can’t sign in on a fourth device. Remove one of your three remembered devices to continue.",
   mvp_current_session:"Current session",
   mvp_remembered_devices:"Remembered devices",
   mvp_devices_demo:"Device and session management is simulated in this browser.",
@@ -6739,7 +6740,8 @@ Object.assign(I18N.ar, {
   mvp_email_demo:"للتجربة فقط: أدخل 123456. لن تُرسل رسالة بريد إلكتروني.",
   mvp_email_locked:"حفاظاً على أمانك، تم قفل التحقق من البريد. حاول مجدداً عند انتهاء المؤقّت.",
   mvp_devices:"الجلسات والأجهزة",
-  mvp_device_limit:"أزل جهازاً متذكّراً قبل تذكّر هذا الجهاز.",
+  mvp_debug_device_limit:"تسجيل الدخول من جهاز رابع",
+  mvp_device_limit:"لا يمكنك تسجيل الدخول من جهاز رابع. أزل أحد أجهزتك الثلاثة المتذكّرة للمتابعة.",
   mvp_current_session:"الجلسة الحالية",
   mvp_remembered_devices:"الأجهزة المتذكّرة",
   mvp_devices_demo:"إدارة الأجهزة والجلسات محاكاة في هذا المتصفح.",
@@ -6867,8 +6869,10 @@ const MVP_AUTH_KEY = 'zain_mvp_remembered_demo_v1';
 const MVP_PROFILE_KEY = 'zain_mvp_profile_demo_v1';
 const MVP_DEVICE_LIMIT = 3;
 const mvpProfiles = Object.create(null);
+let mvpDebugDeviceCase;
 function mvpProfile() {
   const number = AUTH.number || 'demo';
+  if (mvpDebugDeviceCase?.number === number) return mvpDebugDeviceCase.profile;
   if (!mvpProfiles[number]) {
     let saved;
     try { saved = JSON.parse(localStorage.getItem(MVP_PROFILE_KEY + ':' + number)); } catch (e) {}
@@ -6891,6 +6895,7 @@ function mvpProfile() {
   return mvpProfiles[number];
 }
 function saveMvpProfile(profile = mvpProfile()) {
+  if (profile === mvpDebugDeviceCase?.profile) return;
   try { localStorage.setItem(MVP_PROFILE_KEY + ':' + (AUTH.number || 'demo'), JSON.stringify(profile)); } catch (e) {}
 }
 let mvpDeviceId;
@@ -6906,12 +6911,15 @@ function forgetCurrentDevice() {
   profile.devices = profile.devices.filter(device => device.id !== mvpDeviceId);
   saveMvpProfile();
   mvpSessionRemembered = false;
-  try { localStorage.removeItem(MVP_AUTH_KEY); } catch (e) {}
+  if (!mvpDebugDeviceCase) {
+    try { localStorage.removeItem(MVP_AUTH_KEY); } catch (e) {}
+  }
 }
 let mvpSessionRemembered = false;
 let mvpSessionActivityAt = Date.now();
 let mvpSessionLoginAt;
 function mvpRemembered() {
+  if (mvpDebugDeviceCase) return null;
   try { const x = JSON.parse(localStorage.getItem(MVP_AUTH_KEY) || 'null'); return x && MVP_SIGNIN_NUMBERS.has(x.number) ? x : null; }
   catch (e) { return null; }
 }
@@ -7017,23 +7025,34 @@ Object.entries({'a-num': 'a-signin-err', 'a-cn-num': 'a-cn-err', 'addline-num': 
     updatePhone(ev.clipboardData.getData('text'));
   });
 });
+function mvpBlockNewDevice() {
+  const profile = mvpProfile();
+  if (profile.devices.length < MVP_DEVICE_LIMIT || profile.devices.some(device => device.id === mvpDeviceId)) return false;
+  _showScreenAuth('scr-login');
+  openMvpDevices(true);
+  return true;
+}
 function mvpAfterOtp() {
+  if (mvpBlockNewDevice()) return;
   // Profile creation is implicit; this UI never requests a separate sign-up.
   showScreen('scr-auth-remember');
 }
 $('mvp-remember-yes').onclick = function () {
+  if (mvpBlockNewDevice()) return;
   const profile = mvpProfile();
   if (!profile.devices.some(device => device.id === mvpDeviceId)) {
-    if (profile.devices.length >= MVP_DEVICE_LIMIT) { openMvpDevices(true); return; }
     profile.devices.push({id:mvpDeviceId, rememberedAt:Date.now()});
     saveMvpProfile();
   }
   if (openEl === $('sh-mvp-devices')) closeOverlays(true);
   mvpSessionRemembered = true;
-  try { localStorage.setItem(MVP_AUTH_KEY, JSON.stringify({ number: AUTH.number })); } catch (e) {}
+  if (!mvpDebugDeviceCase) {
+    try { localStorage.setItem(MVP_AUTH_KEY, JSON.stringify({ number: AUTH.number })); } catch (e) {}
+  }
   signInSuccess();
 };
 $('mvp-remember-no').onclick = function () {
+  if (mvpBlockNewDevice()) return;
   forgetCurrentDevice();
   signInSuccess();
 };
@@ -7382,7 +7401,9 @@ showScreen = function (id) {
   _showScreenAuth(id);
   if (id === 'scr-login') {
     var remembered = mvpRemembered();
-    if (remembered) { AUTH.number = remembered.number; mvpSessionRemembered = true;
+    if (remembered) { AUTH.number = remembered.number;
+      if (mvpBlockNewDevice()) return;
+      mvpSessionRemembered = true;
       const profile = mvpProfile();
       if (!profile.devices.some(device => device.id === mvpDeviceId) && profile.devices.length < MVP_DEVICE_LIMIT) {
         profile.devices.push({id:mvpDeviceId, rememberedAt:Date.now()});
@@ -7415,6 +7436,7 @@ applyLang = function () {
 syncLangPills();
 
 function enterApp() {
+  if (AUTH.number && mvpBlockNewDevice()) return;
   // Keep the prototype's first displayed line consistent with the verified sign-in number.
   // Other seeded lines remain available as demonstration data, not real linked accounts.
   if (AUTH.number && /^0[1-9]\d{8}$/.test(AUTH.number) && Array.isArray(S.lines)) {
@@ -9329,7 +9351,10 @@ function returnToMvpDevices() {
   AUTH.otpAction = '';
   AUTH.otpReturn = 'scr-login';
   const atLimit = !S.authed;
-  showScreen(atLimit ? 'scr-auth-remember' : 'app');
+  if (atLimit) {
+    closeOverlays(true);
+    _showScreenAuth('scr-login');
+  } else showScreen('app');
   openMvpDevices(atLimit);
 }
 function openMvpDevices(atLimit = false) {
@@ -11869,6 +11894,26 @@ function ucReset() {
 function ucOnLineChange() {
   ucApplyLineDefault();
 }
+function startMvpDebugDeviceLimit() {
+  AUTH.number = MVP_SIGNIN_NUMBERS.has(AUTH.number) ? AUTH.number : '0944222111';
+  const devices = ['Samsung Galaxy A54', 'iPhone 14', 'Google Pixel 7'].map((name, index) => {
+    const date = new Date();
+    date.setDate(date.getDate() - index - 1);
+    return {id:'debug-remembered-' + index, name, lastLoginAt:date.getTime()};
+  });
+  mvpDebugDeviceCase = {number:AUTH.number, profile:{...mvpProfile(), devices}};
+  S.authed = false;
+  mvpSessionRemembered = false;
+  AUTH.otpLive = false;
+  AUTH.otpAfter = null;
+  AUTH.otpReturn = 'scr-login';
+  AUTH.lockUntil = 0;
+  AUTH.otpWrongTotal = 0;
+  closeOverlays(true);
+  mvpSanitizePhone($('a-num'), AUTH.number);
+  clearErr('a-signin-err');
+  showScreen('scr-login');
+}
 function ucOpenMenu() {
   var lt = ucLineType();
   var list = UCASE_META.filter(function (m) { return m.lineTypes.indexOf(lt) >= 0; });
@@ -11877,7 +11922,8 @@ function ucOpenMenu() {
   var cur = S.ucCase;
   var html = '<p class="micro">' + T('uc_line') + ': ' + (S.lines[S.curLine] || '') + ' · ' + lt + '</p>' +
     '<p class="sd">' + T('uc_menu_sub') + ' ' + list.length + ' ' + (LANG === 'ar' ? 'حالة لهذا الخط.' : 'cases for this line.') + '</p>' +
-    '<div class="srow"><button class="btn ghost" id="uc-reset-btn" type="button">' + T('uc_reset') + '</button></div>';
+    '<div class="srow"><button class="btn ghost" id="uc-reset-btn" type="button">' + T('uc_reset') + '</button></div>' +
+    '<div class="srow"><button class="btn ghost" id="uc-device-limit-btn" type="button">' + T('mvp_debug_device_limit') + '</button></div>';
   groups.forEach(function (g) {
     html += '<p class="micro" style="margin-top:8px;position:sticky;top:0;background:var(--glass);z-index:1;padding:6px 0">' + g + '</p>';
     list.filter(function (m) { return m.feature === g; }).forEach(function (m) {
@@ -11894,6 +11940,7 @@ function ucOpenMenu() {
   body.querySelectorAll('[data-uc]').forEach(function (b) {
     b.onclick = function () { var id = b.getAttribute('data-uc'); closeOverlays().then(function () { ucApply(id); }); };
   });
+  $('uc-device-limit-btn').onclick = startMvpDebugDeviceLimit;
   var rb = $('uc-reset-btn');
   if (rb) rb.onclick = function () { closeOverlays().then(function () { ucReset(); }); };
   openSheet($('sh-usecases'));
@@ -12015,7 +12062,7 @@ renderUCard();
     if(typeof S==='undefined'||!S.authed || mvpSessionRemembered || Date.now()-mvpSessionActivityAt<15*60*1000)return;
     S.authed=false;AUTH.otpLive=false;AUTH.otpAfter=null;
     if ($m('mvp-consent-card').open) $m('mvp-consent-card').close();
-    try{localStorage.removeItem(MVP_AUTH_KEY);}catch(e){}
+    if (!mvpDebugDeviceCase) { try{localStorage.removeItem(MVP_AUTH_KEY);}catch(e){} }
     mvpSanitizePhone($m('a-num'), AUTH.number || '');
     showScreen('scr-login');toast(T('mvp_idle_end'));
   },5000);
