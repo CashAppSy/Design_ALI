@@ -2699,6 +2699,13 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <p class="micro" id="mvp-current-session-title" data-k="mvp_current_session">Current session</p>
   <div class="mvp-device-row" id="mvp-current-session"></div>
   <p class="micro" data-k="mvp_remembered_devices">Remembered devices</p>
+  <div id="mvp-device-confirm" role="group" aria-labelledby="mvp-device-confirm-text" hidden>
+    <p class="sd" id="mvp-device-confirm-text" aria-live="polite"></p>
+    <div class="srow">
+      <button class="btn ghost" id="mvp-device-confirm-cancel" type="button" data-k="cancel">Cancel</button>
+      <button class="btn" id="mvp-device-confirm-remove" type="button" data-k="mvp_remove_device">Remove device</button>
+    </div>
+  </div>
   <div class="mvp-device-list" id="mvp-device-list"></div>
   <p class="sd" data-k="mvp_devices_demo">Device and session management is simulated in this browser.</p>
   <button class="btn block" id="mvp-remember-after-removal" type="button" hidden data-k="mvp_remember_yes">Remember this phone</button>
@@ -6668,6 +6675,7 @@ Object.assign(I18N.en, {
   mvp_no_devices:"No remembered devices",
   mvp_remove_device:"Remove device",
   mvp_remove_verify:"Enter the code to confirm device removal.",
+  mvp_remove_confirm:"Remove {device} from your remembered devices?",
   mvp_remove_locked:"Device removal is locked. Try again when the timer ends.",
   mvp_end_session:"End session",
   mvp_notifications:"Notification settings",
@@ -6751,6 +6759,7 @@ Object.assign(I18N.ar, {
   mvp_no_devices:"لا توجد أجهزة متذكّرة",
   mvp_remove_device:"إزالة الجهاز",
   mvp_remove_verify:"أدخل الرمز لتأكيد إزالة الجهاز.",
+  mvp_remove_confirm:"هل تريد إزالة {device} من أجهزتك المتذكّرة؟",
   mvp_remove_locked:"تم قفل إزالة الجهاز. حاول مجدداً عند انتهاء المؤقّت.",
   mvp_end_session:"إنهاء الجلسة",
   mvp_notifications:"إعدادات الإشعارات",
@@ -7025,15 +7034,15 @@ Object.entries({'a-num': 'a-signin-err', 'a-cn-num': 'a-cn-err', 'addline-num': 
     updatePhone(ev.clipboardData.getData('text'));
   });
 });
-function mvpBlockNewDevice() {
+function mvpBlockNewDevice(verified = false) {
   const profile = mvpProfile();
   if (profile.devices.length < MVP_DEVICE_LIMIT || profile.devices.some(device => device.id === mvpDeviceId)) return false;
   _showScreenAuth('scr-login');
-  openMvpDevices(true);
+  openMvpDevices(true, verified);
   return true;
 }
 function mvpAfterOtp() {
-  if (mvpBlockNewDevice()) return;
+  if (mvpBlockNewDevice(true)) return;
   // Profile creation is implicit; this UI never requests a separate sign-up.
   showScreen('scr-auth-remember');
 }
@@ -9357,10 +9366,12 @@ function returnToMvpDevices() {
   } else showScreen('app');
   openMvpDevices(atLimit);
 }
-function openMvpDevices(atLimit = false) {
+function openMvpDevices(atLimit = false, verified = false) {
   const profile = mvpProfile();
   const list = $('mvp-device-list');
   const session = $('mvp-current-session');
+  const confirmation = $('mvp-device-confirm');
+  confirmation.hidden = true;
   const full = profile.devices.length >= MVP_DEVICE_LIMIT;
   $('mvp-device-limit').hidden = !atLimit || !full;
   $('mvp-remember-after-removal').hidden = !atLimit || full;
@@ -9392,16 +9403,35 @@ function openMvpDevices(atLimit = false) {
   for (const device of rememberedDevices) {
     const row = document.createElement('div');
     row.className = 'mvp-device-row';
-    addDeviceAction(row, device.name || T('mvp_other_device'), device.lastLoginAt ?? device.rememberedAt, T('mvp_remove_device'), () => {
+    const name = device.name || T('mvp_other_device');
+    addDeviceAction(row, name, device.lastLoginAt ?? device.rememberedAt, T('mvp_remove_device'), event => {
       const number = AUTH.number;
       if (!validNum(number) || (!S.authed && !atLimit)) return;
+      const remove = () => {
+        if (AUTH.number !== number || (!S.authed && !atLimit)) return false;
+        profile.devices = profile.devices.filter(item => item.id !== device.id);
+        saveMvpProfile();
+        return true;
+      };
+      if (atLimit && verified) {
+        const trigger = event.currentTarget;
+        const cancel = $('mvp-device-confirm-cancel');
+        $('mvp-device-confirm-text').textContent = T('mvp_remove_confirm').replace('{device}', '\u2068' + name + '\u2069');
+        confirmation.hidden = false;
+        cancel.onclick = () => { confirmation.hidden = true; trigger.focus(); };
+        $('mvp-device-confirm-remove').onclick = () => {
+          if (openEl !== $('sh-mvp-devices') || !remove()) return;
+          openMvpDevices(true, true);
+          const remember = $('mvp-remember-after-removal');
+          (remember.hidden ? list.querySelector('button') : remember)?.focus();
+        };
+        cancel.focus();
+        return;
+      }
       closeOverlays(true);
       AUTH.otpAction = T('mvp_remove_verify');
       startOtp(number, () => {
-        if (AUTH.number !== number || (!S.authed && !atLimit)) return;
-        profile.devices = profile.devices.filter(item => item.id !== device.id);
-        saveMvpProfile();
-        returnToMvpDevices();
+        if (remove()) returnToMvpDevices();
       }, 'sh-mvp-devices');
     });
     list.appendChild(row);
