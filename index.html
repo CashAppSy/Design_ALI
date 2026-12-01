@@ -406,6 +406,7 @@ input{caret-color:var(--btn-bg)}
 .fixed-view-toolbar{flex:none;padding:max(env(safe-area-inset-top),28px) var(--gut) 8px}
 .view-results-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 var(--gut) 130px}
 #bundle-catalog-header .tabhead{align-items:center}
+#tab-more .fixed-view-toolbar{padding-block-start:0}
 #b-chips .chip{flex:none;white-space:nowrap}
 .bundle .bp .p{font-size:23px;line-height:1.1}
 .bundle .bp .u{font-size:12px}
@@ -2391,72 +2392,78 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
       <div class="home-sec"><span class="micro" data-k="redeem">Redeem points</span><div id="r-list"></div></div>
     </section>
 
-    <section id="tab-pay" class="scroll" data-tab="pay" aria-label="Pay" hidden>
-      <div class="tabhead"><div><p class="micro" data-k="pay_k">Top up</p><h1 class="title" data-k="pay_t">Pay &amp; Recharge</h1></div></div>
-      <div class="impseg" id="pay-seg" style="display:none"><span class="segpill" id="pay-segpill"></span><button id="seg-recharge" data-k="pay_seg_re">Recharge</button><button id="seg-bill" data-k="pay_seg_bill">Bill</button><button id="seg-cards" data-k="seg_cards">Cards</button></div>
-      <div class="card" id="pay-pending" hidden style="padding:14px 16px;margin-bottom:12px"><p id="pay-pending-text" style="margin:0 0 10px"></p><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="pay-pending-topup" type="button"></button><button class="linklike" id="pay-pending-dismiss" type="button"></button></div></div>
-      <div class="card" id="pay-hero">
-        <img decoding="async" class="zm" src="data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20width%3D%221000%22%20height%3D%221000%22%20viewBox%3D%220%200%201000%201000%22%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip_1%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C0%2C1000%29%22%20d%3D%22M0%201000H1000V0H0Z%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Cg%3E%0A%3Cg%20clip-path%3D%22url%28%23clip_1%29%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C694.5372%2C506.0624%29%22%20d%3D%22M0%200V-84.881H-114.637C-138.076-84.881-157.079-65.88-157.079-42.441-157.079-19-138.076%200-114.637%200ZM-1.227-187.553C-2.046-188.29-3.11-188.781-4.256-188.781H-384.738C-385.883-188.781-387.029-188.29-387.847-187.553-388.667-186.734-389.075-185.588-389.075-184.443V126.868C-389.075%20128.014-388.667%20129.078-387.847%20129.896-387.029%20130.715-385.883%20131.206-384.738%20131.206H-4.256C-3.11%20131.206-2.046%20130.715-1.227%20129.896-.409%20129.078%200%20128.014%200%20126.868V32.197H-114.637C-155.86%2032.197-189.275-1.219-189.275-42.441-189.275-83.661-155.86-117.077-114.637-117.077H0V-184.443C0-185.588-.409-186.734-1.227-187.553M-318.961%20198.428C-299.086%20200.673-273.414%20200.716-237.522%20200.716-219.03%20200.716-206.821%20200.676-197.763%20199.406-189.214%20198.208-185.889%20196.2-183.723%20193.942-181.719%20191.853-179.911%20188.699-178.694%20181.719-177.85%20176.878-177.406%20170.908-177.178%20163.213H-379.825C-379.252%20164.277-378.516%20165.342-377.861%20166.324L-377.895%20166.348C-372.925%20173.478-366.929%20179.721-360.142%20184.862-350.746%20191.978-338.665%20196.202-318.961%20198.428M24.067%20154.045C18.173%20159.939%2010.232%20163.213%201.965%20163.213H-144.972C-145.215%20172.154-145.749%20180.203-146.976%20187.248-148.867%20198.092-152.602%20208.009-160.486%20216.229-169.57%20225.699-180.924%20229.557-193.294%20231.291-205.132%20232.95-220.043%20232.913-237.678%20232.913-272.793%20232.913-300.531%20232.911-322.574%20230.421-345.19%20227.867-363.734%20222.531-379.582%20210.527-389.097%20203.32-397.438%20194.616-404.314%20184.75L-404.302%20184.741C-413.388%20171.808-418.463%20157.073-421.246%20139.802-421.574%20138.082-421.819%20136.363-422.065%20134.562-422.147%20134.481-422.147%20134.317-422.147%20134.235-422.228%20133.498-422.228%20132.68-422.228%20131.943V36.577-189.518C-422.228-197.867-418.954-205.808-413.061-211.619-407.249-217.513-399.308-220.788-390.959-220.788H1.965C10.232-220.788%2018.173-217.513%2024.067-211.619%2029.88-205.808%2033.153-197.867%2033.153-189.518V131.943C33.153%20140.211%2029.88%20148.151%2024.067%20154.045%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C568.5062%2C559.9171%29%22%20d%3D%22M0%200V-2.443H80.06C90.277-2.443%2097.164%20.222%20102.272%205.332%20107.603%2010.663%20110.488%2018.659%20110.488%2027.987V30.432H30.428C20.433%2030.432%2013.546%2027.765%208.438%2022.657%203.107%2017.326%200%209.552%200%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="" width="64" height="64" id="pay-zmoji" style="margin:0 auto 6px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
-        <p class="micro" data-k="amount">Amount</p>
-        <p class="amt num"><span id="pay-amt">10,000</span> <span style="font-size:18px" data-k="syp">SYP</span></p>
-        <div class="amtchips" id="amt-chips"></div>
-        <input id="custom-amt" class="num" inputmode="numeric" data-k-ph="custom_ph" placeholder="Custom amount" aria-label="Custom amount" dir="ltr">
-      </div>
-      <div class="home-sec" id="pay-method-sec"><span class="micro" data-k="method">Payment method</span><div id="methods"></div></div>
-      <div style="height:14px"></div>
-      <button class="btn block" id="btn-pay" data-k="pay_now">Pay now</button>
-      <div id="pane-bill" hidden>
-        <span class="micro" data-k="bill_plan" style="display:block;margin-bottom:8px">Billed plan</span>
-        <button class="card planrow" id="bill-plan-pick" style="width:100%">
-          <span class="pt3"><span class="pn" id="bill-plan-n"></span><span class="pb" id="bill-plan-b" style="display:block"></span></span>
-          <span class="pp"><span class="p num" id="bill-plan-p"></span><span class="u" style="display:block" data-k="syp">SYP</span></span>
-        </button>
-        <span class="micro" data-k="bill_lines" style="display:block;margin-bottom:8px">Lines on this bill</span>
-        <div id="bill-lines"></div>
-        <div style="height:6px"></div>
-        <button class="linklike" id="btn-partial" data-k="bill_partial">Pay another amount</button>
-        <div id="partial-wrap" hidden>
-          <input id="partial-amt" class="imp-field num" inputmode="numeric" data-k-ph="bill_partial_ph" placeholder="Enter amount" dir="ltr">
-          <div class="login-err" id="partial-err" role="alert"></div>
+    <section id="tab-pay" class="scroll fixed-toolbar-view" data-tab="pay" aria-label="Pay" hidden>
+      <header class="fixed-view-toolbar">
+        <div class="tabhead"><div><p class="micro" data-k="pay_k">Top up</p><h1 class="title" data-k="pay_t">Pay &amp; Recharge</h1></div></div>
+        <div class="impseg" id="pay-seg" style="display:none"><span class="segpill" id="pay-segpill"></span><button id="seg-recharge" data-k="pay_seg_re">Recharge</button><button id="seg-bill" data-k="pay_seg_bill">Bill</button><button id="seg-cards" data-k="seg_cards">Cards</button></div>
+      </header>
+      <div class="view-results-scroll">
+        <div class="card" id="pay-pending" hidden style="padding:14px 16px;margin-bottom:12px"><p id="pay-pending-text" style="margin:0 0 10px"></p><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="pay-pending-topup" type="button"></button><button class="linklike" id="pay-pending-dismiss" type="button"></button></div></div>
+        <div class="card" id="pay-hero">
+          <img decoding="async" class="zm" src="data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20width%3D%221000%22%20height%3D%221000%22%20viewBox%3D%220%200%201000%201000%22%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip_1%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C0%2C1000%29%22%20d%3D%22M0%201000H1000V0H0Z%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Cg%3E%0A%3Cg%20clip-path%3D%22url%28%23clip_1%29%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C694.5372%2C506.0624%29%22%20d%3D%22M0%200V-84.881H-114.637C-138.076-84.881-157.079-65.88-157.079-42.441-157.079-19-138.076%200-114.637%200ZM-1.227-187.553C-2.046-188.29-3.11-188.781-4.256-188.781H-384.738C-385.883-188.781-387.029-188.29-387.847-187.553-388.667-186.734-389.075-185.588-389.075-184.443V126.868C-389.075%20128.014-388.667%20129.078-387.847%20129.896-387.029%20130.715-385.883%20131.206-384.738%20131.206H-4.256C-3.11%20131.206-2.046%20130.715-1.227%20129.896-.409%20129.078%200%20128.014%200%20126.868V32.197H-114.637C-155.86%2032.197-189.275-1.219-189.275-42.441-189.275-83.661-155.86-117.077-114.637-117.077H0V-184.443C0-185.588-.409-186.734-1.227-187.553M-318.961%20198.428C-299.086%20200.673-273.414%20200.716-237.522%20200.716-219.03%20200.716-206.821%20200.676-197.763%20199.406-189.214%20198.208-185.889%20196.2-183.723%20193.942-181.719%20191.853-179.911%20188.699-178.694%20181.719-177.85%20176.878-177.406%20170.908-177.178%20163.213H-379.825C-379.252%20164.277-378.516%20165.342-377.861%20166.324L-377.895%20166.348C-372.925%20173.478-366.929%20179.721-360.142%20184.862-350.746%20191.978-338.665%20196.202-318.961%20198.428M24.067%20154.045C18.173%20159.939%2010.232%20163.213%201.965%20163.213H-144.972C-145.215%20172.154-145.749%20180.203-146.976%20187.248-148.867%20198.092-152.602%20208.009-160.486%20216.229-169.57%20225.699-180.924%20229.557-193.294%20231.291-205.132%20232.95-220.043%20232.913-237.678%20232.913-272.793%20232.913-300.531%20232.911-322.574%20230.421-345.19%20227.867-363.734%20222.531-379.582%20210.527-389.097%20203.32-397.438%20194.616-404.314%20184.75L-404.302%20184.741C-413.388%20171.808-418.463%20157.073-421.246%20139.802-421.574%20138.082-421.819%20136.363-422.065%20134.562-422.147%20134.481-422.147%20134.317-422.147%20134.235-422.228%20133.498-422.228%20132.68-422.228%20131.943V36.577-189.518C-422.228-197.867-418.954-205.808-413.061-211.619-407.249-217.513-399.308-220.788-390.959-220.788H1.965C10.232-220.788%2018.173-217.513%2024.067-211.619%2029.88-205.808%2033.153-197.867%2033.153-189.518V131.943C33.153%20140.211%2029.88%20148.151%2024.067%20154.045%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C568.5062%2C559.9171%29%22%20d%3D%22M0%200V-2.443H80.06C90.277-2.443%2097.164%20.222%20102.272%205.332%20107.603%2010.663%20110.488%2018.659%20110.488%2027.987V30.432H30.428C20.433%2030.432%2013.546%2027.765%208.438%2022.657%203.107%2017.326%200%209.552%200%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="" width="64" height="64" id="pay-zmoji" style="margin:0 auto 6px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
+          <p class="micro" data-k="amount">Amount</p>
+          <p class="amt num"><span id="pay-amt">10,000</span> <span style="font-size:18px" data-k="syp">SYP</span></p>
+          <div class="amtchips" id="amt-chips"></div>
+          <input id="custom-amt" class="num" inputmode="numeric" data-k-ph="custom_ph" placeholder="Custom amount" aria-label="Custom amount" dir="ltr">
         </div>
-        <div style="height:10px"></div>
-        <div class="rcard">
-          <div class="kv total"><span class="k" data-k="bill_due">Amount due</span><span class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></span></div>
+        <div class="home-sec" id="pay-method-sec"><span class="micro" data-k="method">Payment method</span><div id="methods"></div></div>
+        <div style="height:14px"></div>
+        <button class="btn block" id="btn-pay" data-k="pay_now">Pay now</button>
+        <div id="pane-bill" hidden>
+          <span class="micro" data-k="bill_plan" style="display:block;margin-bottom:8px">Billed plan</span>
+          <button class="card planrow" id="bill-plan-pick" style="width:100%">
+            <span class="pt3"><span class="pn" id="bill-plan-n"></span><span class="pb" id="bill-plan-b" style="display:block"></span></span>
+            <span class="pp"><span class="p num" id="bill-plan-p"></span><span class="u" style="display:block" data-k="syp">SYP</span></span>
+          </button>
+          <span class="micro" data-k="bill_lines" style="display:block;margin-bottom:8px">Lines on this bill</span>
+          <div id="bill-lines"></div>
+          <div style="height:6px"></div>
+          <button class="linklike" id="btn-partial" data-k="bill_partial">Pay another amount</button>
+          <div id="partial-wrap" hidden>
+            <input id="partial-amt" class="imp-field num" inputmode="numeric" data-k-ph="bill_partial_ph" placeholder="Enter amount" dir="ltr">
+            <div class="login-err" id="partial-err" role="alert"></div>
+          </div>
+          <div style="height:10px"></div>
+          <div class="rcard">
+            <div class="kv total"><span class="k" data-k="bill_due">Amount due</span><span class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></span></div>
+          </div>
+          <div class="home-sec"><span class="micro" data-k="method">Payment method</span><div id="bill-methods"></div></div>
+          <button class="btn block" id="btn-paybill" data-k="bill_pay">Pay bill</button>
         </div>
-        <div class="home-sec"><span class="micro" data-k="method">Payment method</span><div id="bill-methods"></div></div>
-        <button class="btn block" id="btn-paybill" data-k="bill_pay">Pay bill</button>
-      </div>
-      <div id="pane-cards" hidden>
-  <span class="micro" data-k="cards_t" style="display:block;margin-bottom:8px">Your cards</span>
+        <div id="pane-cards" hidden>
+    <span class="micro" data-k="cards_t" style="display:block;margin-bottom:8px">Your cards</span>
 
   
   
-  <div id="cards-list"></div>
-  <p class="micro" data-k="cards_add">Add a card</p>
-  <div class="imp-fld"><label class="imp-flab" for="card-num" data-k="cards_num">Card number</label>
-    <input id="card-num" class="imp-field num" inputmode="numeric" maxlength="19" dir="ltr" placeholder="4111 1111 1111 1111"></div>
-  <div class="imp-row2">
-    <div class="imp-fld"><label class="imp-flab" for="card-exp" data-k="cards_exp">Expiry (MM/YY)</label>
-      <input id="card-exp" class="imp-field num" inputmode="numeric" maxlength="5" dir="ltr" placeholder="08/28"></div>
-    <div class="imp-fld"><label class="imp-flab" for="card-name" data-k="cards_name">Name on card</label>
-      <input id="card-name" class="imp-field"></div>
-  </div>
-  <div class="login-err" id="cards-err" role="alert"></div>
-  <div class="srow">
+    <div id="cards-list"></div>
+    <p class="micro" data-k="cards_add">Add a card</p>
+    <div class="imp-fld"><label class="imp-flab" for="card-num" data-k="cards_num">Card number</label>
+      <input id="card-num" class="imp-field num" inputmode="numeric" maxlength="19" dir="ltr" placeholder="4111 1111 1111 1111"></div>
+    <div class="imp-row2">
+      <div class="imp-fld"><label class="imp-flab" for="card-exp" data-k="cards_exp">Expiry (MM/YY)</label>
+        <input id="card-exp" class="imp-field num" inputmode="numeric" maxlength="5" dir="ltr" placeholder="08/28"></div>
+      <div class="imp-fld"><label class="imp-flab" for="card-name" data-k="cards_name">Name on card</label>
+        <input id="card-name" class="imp-field"></div>
+    </div>
+    <div class="login-err" id="cards-err" role="alert"></div>
+    <div class="srow">
     
-    <button class="btn" id="btn-card-save" data-k="cards_save">Save card</button>
-  </div>
+      <button class="btn" id="btn-card-save" data-k="cards_save">Save card</button>
+    </div>
 
-</div>
-      <div class="card" id="imp-auto-card" style="padding:10px 16px;margin-top:14px">
-        <button class="imp-autorow" id="row-autore"><span class="at"><span class="head" data-k="auto_re_t">AutoRecharge</span><span class="cap" data-k="auto_re_s2">Top up automatically when balance runs low.</span></span><span class="tgl" id="tgl-autore" role="switch" aria-checked="false"></span></button>
-        <button class="imp-autorow" id="row-autop"><span class="at"><span class="head" data-k="auto_pay_t">AutoPay</span><span class="cap" data-k="auto_pay_s2">Pay your bill automatically, on time, every time.</span></span><span class="tgl" id="tgl-autop" role="switch" aria-checked="false"></span></button>
+  </div>
+        <div class="card" id="imp-auto-card" style="padding:10px 16px;margin-top:14px">
+          <button class="imp-autorow" id="row-autore"><span class="at"><span class="head" data-k="auto_re_t">AutoRecharge</span><span class="cap" data-k="auto_re_s2">Top up automatically when balance runs low.</span></span><span class="tgl" id="tgl-autore" role="switch" aria-checked="false"></span></button>
+          <button class="imp-autorow" id="row-autop"><span class="at"><span class="head" data-k="auto_pay_t">AutoPay</span><span class="cap" data-k="auto_pay_s2">Pay your bill automatically, on time, every time.</span></span><span class="tgl" id="tgl-autop" role="switch" aria-checked="false"></span></button>
+        </div>
       </div>
     </section>
 
-    <section id="tab-more" class="scroll" data-tab="more" aria-label="More" hidden>
-      <div class="tabhead"><div><p class="micro" data-k="more_k">Account</p><h1 class="title" data-k="more_t">More settings</h1></div></div>
-      <div id="m-rows"></div>
+    <section id="tab-more" class="scroll fixed-toolbar-view" data-tab="more" aria-label="More" hidden>
+      <header class="fixed-view-toolbar">
+        <div class="tabhead"><div><p class="micro" data-k="more_k">Account</p><h1 class="title" data-k="more_t">More settings</h1></div></div>
+      </header>
+      <div id="m-rows" class="view-results-scroll"></div>
     </section>
 
     <!-- THEME SETTINGS (v236) -->
@@ -2687,7 +2694,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 
 <div class="sheet" id="sh-mvp-devices" role="dialog" aria-modal="true" aria-labelledby="mvp-devices-title">
   <div class="grab" aria-hidden="true"></div>
-  <p class="st" id="mvp-devices-title" data-k="mvp_devices">Sessions and logged in devices</p>
+  <p class="st" id="mvp-devices-title" data-k="mvp_devices">Sessions and devices</p>
   <p class="sd" id="mvp-device-limit" hidden data-k="mvp_device_limit">Remove a remembered device before remembering this one.</p>
   <p class="micro" id="mvp-current-session-title" data-k="mvp_current_session">Current session</p>
   <div class="mvp-device-row" id="mvp-current-session"></div>
@@ -6649,7 +6656,7 @@ Object.assign(I18N.en, {
   mvp_email_sent:"Enter the 6-digit confirmation code for",
   mvp_email_demo:"Prototype only: enter 123456. No email is sent.",
   mvp_email_locked:"For your security, email verification is locked. Try again when the timer ends.",
-  mvp_devices:"Sessions and logged in devices",
+  mvp_devices:"Sessions and devices",
   mvp_device_limit:"Remove a remembered device before remembering this one.",
   mvp_current_session:"Current session",
   mvp_remembered_devices:"Remembered devices",
@@ -6731,7 +6738,7 @@ Object.assign(I18N.ar, {
   mvp_email_sent:"أدخل رمز التأكيد المؤلف من 6 أرقام للبريد",
   mvp_email_demo:"للتجربة فقط: أدخل 123456. لن تُرسل رسالة بريد إلكتروني.",
   mvp_email_locked:"حفاظاً على أمانك، تم قفل التحقق من البريد. حاول مجدداً عند انتهاء المؤقّت.",
-  mvp_devices:"الجلسات والأجهزة المسجّل دخولها",
+  mvp_devices:"الجلسات والأجهزة",
   mvp_device_limit:"أزل جهازاً متذكّراً قبل تذكّر هذا الجهاز.",
   mvp_current_session:"الجلسة الحالية",
   mvp_remembered_devices:"الأجهزة المتذكّرة",
@@ -10222,6 +10229,8 @@ function bindAddLine() {
       $('addline-num').value = '';
       closeOverlays(true);
       showScreen('app');
+      goTab('home');
+      $('tab-home').scrollTop = 0;
       toast(T('lines_added').replace('{number}', '\u2066' + line + '\u2069'));
     }, 'sh-addline');
   });
@@ -10339,7 +10348,7 @@ renderNum = function () {
       document.querySelectorAll('.num').forEach(el => {
         if (el.textContent.includes(prev)) el.textContent = el.textContent.replace(prev, ln);
       });
-      closeOverlays(); renderNum(); VIB(6);
+      closeOverlays(); renderNum(); goTab('home'); $('tab-home').scrollTop = 0; VIB(6);
     };
   });
   btns[btns.length - 1].onclick = () => { closeOverlays(); setTimeout(openAddLine, 60); };
