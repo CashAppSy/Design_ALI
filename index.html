@@ -1799,6 +1799,12 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #sh-mvp-devices [hidden],#sh-mvp-notifications [hidden]{display:none}
 .mvp-device-list{display:grid;gap:8px}
 .mvp-device-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-radius:var(--r-md);background:var(--glass-deep)}
+.mvp-device-info{display:grid;min-width:0;gap:3px}
+.mvp-device-name,.mvp-device-last-login{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mvp-device-name{font-weight:700}
+.mvp-device-last-login{font-size:var(--f-cap);color:var(--ink-soft)}
+#sh-mvp-devices .mvp-device-row .linklike{flex:none;white-space:nowrap}
+#mvp-device-list .linklike{border:1px solid currentColor;border-radius:var(--r-pill);text-decoration:none}
 .mvp-settings-control{display:flex;align-items:center;gap:10px;min-height:44px}
 .mvp-settings-control input{accent-color:var(--btn-bg)}
 
@@ -6675,7 +6681,8 @@ Object.assign(I18N.en, {
   mvp_devices_demo:"Device and session management is simulated in this browser.",
   mvp_this_device:"This device",
   mvp_other_device:"Remembered device",
-  mvp_last_login_unavailable:"Last sign-in unavailable",
+  mvp_last_login:"Last login: {date}",
+  mvp_last_login_unavailable:"Not available",
   mvp_no_devices:"No remembered devices",
   mvp_remove_device:"Remove device",
   mvp_remove_verify:"Enter the code to confirm device removal.",
@@ -6760,7 +6767,8 @@ Object.assign(I18N.ar, {
   mvp_devices_demo:"إدارة الأجهزة والجلسات محاكاة في هذا المتصفح.",
   mvp_this_device:"هذا الجهاز",
   mvp_other_device:"جهاز متذكّر",
-  mvp_last_login_unavailable:"تاريخ آخر تسجيل دخول غير متاح",
+  mvp_last_login:"آخر تسجيل دخول: {date}",
+  mvp_last_login_unavailable:"غير متاح",
   mvp_no_devices:"لا توجد أجهزة متذكّرة",
   mvp_remove_device:"إزالة الجهاز",
   mvp_remove_verify:"أدخل الرمز لتأكيد إزالة الجهاز.",
@@ -9384,12 +9392,21 @@ function openMvpDevices(atLimit = false, verified = false) {
   session.replaceChildren();
   function addDeviceAction(row, name, lastLoginAt, action, handler) {
     const label = document.createElement('span');
+    label.className = 'mvp-device-info';
     const deviceName = document.createElement('bdi');
-    deviceName.textContent = name;
+    deviceName.className = 'mvp-device-name';
+    const characters = typeof Intl.Segmenter === 'function'
+      ? Array.from(new Intl.Segmenter().segment(name), part => part.segment)
+      : Array.from(name);
+    deviceName.textContent = characters.length > 20 ? characters.slice(0, 19).join('') + '…' : name;
+    deviceName.title = name;
     const date = Number.isFinite(lastLoginAt)
       ? new Date(lastLoginAt).toLocaleDateString(LANG === 'ar' ? 'ar-SY' : 'en-GB')
       : T('mvp_last_login_unavailable');
-    label.append(deviceName, ' · ', date);
+    const lastLogin = document.createElement('span');
+    lastLogin.className = 'mvp-device-last-login';
+    lastLogin.textContent = T('mvp_last_login').replace('{date}', date);
+    label.append(deviceName, lastLogin);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'linklike';
