@@ -1892,18 +1892,18 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   list-style:none;
 }
 .signin-progress::before{
-  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  width:50px;height:3px;
-  background:radial-gradient(circle,var(--ink-soft) 1.25px,transparent 1.5px) left center / 5px 3px repeat-x;
+  content:"";position:absolute;left:calc(50% - 24px);top:calc(50% - 1.5px);
+  width:3px;height:3px;border-radius:50%;background:var(--ink-soft);color:var(--ink-soft);
+  box-shadow:5px -2px,10px -4px,15px -6px,20px -7px,25px -7px,30px -6px,35px -4px,40px -2px,45px 0;
 }
 .signin-progress[hidden]{display:none}
 #stage[dir="rtl"] .signin-progress{direction:rtl}
 .signin-progress li{
   position:relative;width:44px;height:44px;display:grid;place-items:center;
-  border:1px solid #fff;border-radius:50%;
+  border:1px solid transparent;border-radius:50%;
   background:#70dcb8;color:#16444b;font-weight:800;
 }
-.signin-progress .complete{border-color:transparent}
+.signin-progress [aria-current="step"]{border-color:#fff}
 .signin-progress svg{width:17px;height:17px}
 .signin-progress .step-hint{
   position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);
