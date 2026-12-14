@@ -1916,6 +1916,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 .activation-result .icobtn{position:absolute;top:19px;inset-inline-end:19px;width:48px;height:48px}
 .activation-result .icobtn svg{width:24px;height:24px}
 .activation-result .alert-ic svg{width:36px;height:36px}
+.activation-result.is-funding-error .sd{white-space:pre-line;margin-bottom:16px}
 #activation-review[hidden]{display:none}
 .btn.activation-pending{position:relative;overflow:hidden;opacity:1}
 .activation-pending::after{
@@ -2700,6 +2701,8 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <p class="st" id="activation-errors-title" data-k="activation_errors">Error message</p>
   <button class="btn ghost" type="button" data-activation-preview="timeout" data-k="activation_timeout">Request Timeout</button>
   <button class="btn ghost" type="button" data-activation-preview="active" data-k="activation_active">Already active</button>
+  <button class="btn ghost" type="button" data-funding-preview="balance" data-k="activation_balance">Not enough balance</button>
+  <button class="btn ghost" type="button" data-funding-preview="credit" data-k="activation_credit">Credit Limit Reached</button>
   <button class="btn block" type="button" data-close data-k="close">Close</button>
 </div>
 
@@ -2712,7 +2715,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   </span>
   <p class="st title" id="activation-error-title"></p>
   <p class="sd body" id="activation-error-description"></p>
-  <button class="btn block" id="activation-review" type="button" data-k="activation_review">Check my bundles</button>
+  <button class="btn block" id="activation-review" type="button">Check my bundles</button>
 </div>
 
 <div class="sheet" id="sh-redeem" role="dialog" aria-modal="true" aria-labelledby="sh-redeem-t">
@@ -3079,6 +3082,9 @@ notif_t:"Notifications",debug_menu:"Debug menu",line_t:"Your lines",add_line:"Ad
 activation_errors:"Error message",activation_loading:"Activating bundle",
 activation_timeout:"Request Timeout",activation_timeout_body:"We couldn’t confirm activation within a minute. Check your bundles before trying again.",
 activation_active:"Already active",activation_active_body:"Sorry, you can’t activate {name} again.",activation_review:"Check my bundles",
+activation_balance:"Not enough balance",activation_balance_body:"Sorry, you can’t complete this action.\nPlease top up your balance and try again.",
+activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can’t complete this action.\nPlease make a payment on your account and try again.",
+activation_topup:"Top up",activation_pay_advance:"Pay in advance",
 lang_r:"Language",theme_r:"Theme",theme_l:"Light",theme_d:"Dark",theme_mode:"Mode",theme_dark:"Dark mode",theme_dark_s:"Easier on the eyes at night",notif_r:"Notifications",notif_v:"On",
 help_r:"Help & support",about_r:"About Zain Syria",out_r:"Sign out",
 bal_l:"Current balance",valid_l:"Valid for",renews_l:"Renews",
@@ -3110,6 +3116,9 @@ notif_t:"الإشعارات",debug_menu:"قائمة التصحيح",line_t:"خط
 activation_errors:"رسائل الخطأ",activation_loading:"جارٍ تفعيل الباقة",
 activation_timeout:"انتهت مهلة الطلب",activation_timeout_body:"تعذّر تأكيد التفعيل خلال دقيقة. تحقّق من باقاتك قبل المحاولة مجدداً.",
 activation_active:"مفعّلة بالفعل",activation_active_body:"عذراً، لا يمكنك تفعيل {name} مجدداً.",activation_review:"تحقّق من باقاتي",
+activation_balance:"الرصيد غير كافٍ",activation_balance_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى شحن رصيدك والمحاولة مجدداً.",
+activation_credit:"تم بلوغ الحد الائتماني",activation_credit_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى تسديد دفعة على حسابك والمحاولة مجدداً.",
+activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
 lang_r:"اللغة",theme_r:"المظهر",theme_l:"فاتح",theme_d:"داكن",theme_mode:"الوضع",theme_dark:"الوضع الداكن",theme_dark_s:"أسهل على العينين ليلاً",notif_r:"الإشعارات",notif_v:"مفعّلة",
 help_r:"المساعدة والدعم",about_r:"عن زين سوريا",out_r:"تسجيل الخروج",
 bal_l:"الرصيد الحالي",valid_l:"الصلاحية",renews_l:"يتجدد",
@@ -8552,13 +8561,34 @@ function runBundleActivation(button, complete) {
   }
   pendingBundleActivation = { sheet, cancel };
 }
-function openBundleActivationError(outcome, name) {
-  const timeout = outcome === 'timeout';
-  $('activation-error-title').textContent = T(timeout ? 'activation_timeout' : 'activation_active');
-  $('activation-error-description').textContent = timeout ? T('activation_timeout_body') : T('activation_active_body').replace('{name}', () => name);
+function showActivationError(title, description, actionLabel, action) {
+  const dialog = $('dlg-activation-error');
+  const button = $('activation-review');
+  dialog.classList.toggle('is-funding-error', title === 'activation_balance' || title === 'activation_credit');
+  $('activation-error-title').textContent = T(title);
+  $('activation-error-description').textContent = description;
   $('activation-error-close').setAttribute('aria-label', T('close'));
-  $('activation-review').hidden = !timeout;
-  openSheet($('dlg-activation-error'));
+  button.hidden = !action;
+  button.textContent = action ? T(actionLabel) : '';
+  button.onclick = action && (() => {
+    if (openEl !== dialog) return;
+    if (!S.authed) { openSheet($('sh-activation-errors')); return; }
+    closeOverlays().then(() => { if (!openEl && S.authed) action(); });
+  });
+  openSheet(dialog);
+}
+function openBundleActivationError(outcome, name) {
+  if (outcome === 'active') {
+    showActivationError('activation_active', T('activation_active_body').replace('{name}', () => name));
+    return;
+  }
+  showActivationError('activation_timeout', T('activation_timeout_body'), 'activation_review', () => {
+    goTab('bundles');
+    S.hFilter = 'active';
+    S.hQuery = '';
+    $('h-search').value = '';
+    openHistory();
+  });
 }
 function openBundleActivationSuccess(name) {
   $('subok-d').textContent = T('subok_body').replace('{name}', () => name);
@@ -8739,9 +8769,7 @@ function openBundle(bd, onActivated) {
     runBundleActivation(subscribe, () => {
       if (bd.activated) { openBundleActivationError('active', B(bd.n)); return; }
       if (cta.pay === 'balance' && method === 'balance' && S.balance < price) {
-        S.pendingTopup = { n: bd.n, price: price };
-        toast(ar ? 'الرصيد غير كافٍ' : 'Insufficient balance');
-        closeOverlays().then(function () { goTab('pay'); syncPayPending(); });
+        openInsuf(price, bd.n);
         return;
       }
       if (cta.pay === 'balance' && method === 'balance') S.balance -= price;
@@ -8822,8 +8850,7 @@ function openService(svc) {
     VIB(15);
     runBundleActivation(subscribe, () => {
       if (lt !== 'Postpaid' && S.balance < price) {
-        toast(ar ? 'الرصيد غير كافٍ' : 'Insufficient balance');
-        closeOverlays().then(function () { goTab('pay'); });
+        openInsuf(price);
         return;
       }
       if (lt !== 'Postpaid') S.balance -= price;
@@ -9648,17 +9675,9 @@ function bindHeader() {
   $('sh-activation-errors').querySelectorAll('[data-activation-preview]').forEach(button => {
     button.onclick = () => previewBundleActivationError(button.dataset.activationPreview);
   });
-  $('activation-review').onclick = () => {
-    if (!S.authed) { openSheet($('sh-activation-errors')); return; }
-    closeOverlays().then(() => {
-      if (openEl || !S.authed) return;
-      goTab('bundles');
-      S.hFilter = 'active';
-      S.hQuery = '';
-      $('h-search').value = '';
-      openHistory();
-    });
-  };
+  $('sh-activation-errors').querySelectorAll('[data-funding-preview]').forEach(button => {
+    button.onclick = () => showFundingError(button.dataset.fundingPreview);
+  });
   { const _bu = $('btn-usage'); if (_bu) _bu.onclick = openUsage; }
   /* ---- recharge sheet: amount + Charge collapsed; payment methods on expand ----
    Shares state (S.payAmt / S.method) and the success flow with the Pay tab. */
@@ -9855,7 +9874,7 @@ Object.assign(S, {
   planId: "p783", planDaysLeft: 18, activeBundle: null,
   auto: { pay: false, recharge: false }, lines: ["0933 000 000", "0965 000 00", "0964 000 000", "011 444 4444"], curLine: 0,
   paySeg: "recharge", billPlanId: "p792", billSel: [0], partial: null,
-  giftPick: null, lineExpired: false, billDue: 0, _afterRecharge: null,
+  giftPick: null, lineExpired: false, billDue: 0,
 });
 try {
   const saved = JSON.parse(localStorage.getItem("zs_state_v1") || "{}");
@@ -9972,7 +9991,7 @@ function bindGift() {
       S.balance -= bd.price;
       openSuccess(T('b_gift_ok_t'), `${B(bd.n)} → ${num}. ${T('b_gift_ok_s')}`);
     };
-    if (S.balance < bd.price) { closeOverlays().then(() => openInsuf(bd.price, giftDone)); return; }
+    if (S.balance < bd.price) { openInsuf(bd.price); return; }
     VIB(15);
     // MVP D51: verification each time for a bundle sent to another number from own balance.
     // This is only a visual prototype; a real code must be tied server-side to this amount and recipient.
@@ -10057,7 +10076,7 @@ function openChangePlan(preselect) {
         renderQuick(); impRenderPaySeg(); renderZhub(); /* plan-type gates */
         openSuccess(T('cp_ok_t'), T('cp_ok_s'));
       };
-      if (total > S.balance) { closeOverlays().then(() => openInsuf(total, cpDone)); return; }
+      if (total > S.balance) { openInsuf(total); return; }
       VIB(15);
       closeOverlays().then(cpDone);
     };
@@ -10337,21 +10356,22 @@ function openSuccess(title, sub) {
   $('alert-go').onclick = () => { $('alert-later').style.display = ''; closeOverlays(); };
   $('alert-later').onclick = () => closeOverlays();
 }
-function openInsuf(price, after) {
-  const gap = price - S.balance;
-  setAlertIcon(false);
-  $('alert-t').textContent = T('b_insuf_t');
-  $('alert-s').innerHTML = `${T('b_insuf_s')} ${T('insuf_auto')}<div class="rcard" style="margin-top:10px">
-    <div class="kv"><span class="k">${T('b_have')}</span><span class="v num">${fmtN(S.balance)} ${T('syp')}</span></div>
-    <div class="kv total"><span class="k">${T('b_need')}</span><span class="v num">${fmtN(gap)} ${T('syp')}</span></div></div>`;
-  $('alert-go').textContent = T('b_rech_sub');
-  $('alert-later').style.display = '';
-  openSheet($('sh-alert'));
-  $('alert-go').onclick = () => {
-    S._afterRecharge = after || null;
-    closeOverlays().then(() => { S.payAmt = gap; window.openRecharge(); });
-  };
-  $('alert-later').onclick = () => closeOverlays();
+function showFundingError(kind, price, bundleName) {
+  const credit = kind === 'credit';
+  const title = credit ? 'activation_credit' : 'activation_balance';
+  showActivationError(title, T(title + '_body'), credit ? 'activation_pay_advance' : 'activation_topup', () => {
+    if (credit && b4LineType() === 'Postpaid') S.billSel = [S.curLine];
+    if (!credit && price > S.balance) {
+      S.payAmt = price - S.balance;
+      $('custom-amt').value = '';
+      if (bundleName) S.pendingTopup = { n: bundleName, price };
+      renderAmtChips();
+    }
+    payTab(credit ? 'bill' : 'recharge');
+  });
+}
+function openInsuf(price, bundleName) {
+  showFundingError(b4LineType() === 'Prepaid' ? 'balance' : 'credit', price, bundleName);
 }
 
 
@@ -10625,15 +10645,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   bindGift(); bindCards(); bindAddLine(); bindAutoCard();
   impRenderPaySeg(); syncAutoCard(); syncZhubMark();
-  /* Insufficient-balance auto-complete: when a recharge that was started
-     from the insufficiency alert finishes, resume the pending purchase */
-  const payokBtn = document.querySelector('#dlg-payok [data-close]');
-  if (payokBtn) payokBtn.addEventListener('click', () => {
-    if (S._afterRecharge) setTimeout(() => {
-      const f = S._afterRecharge; S._afterRecharge = null;
-      if (f) f();
-    }, 480);
-  });
 });
 
 </script>
@@ -10753,7 +10764,7 @@ goTab = function (t, instant) { if (hubOpen) closeHub(true); return _v2GoTab(t, 
 /* ================= PAY — Cards becomes the third sub-tab ================= */
 impRenderPaySeg = function () {
   const segEl = $('pay-seg'); if (!segEl) return;
-  const isPost = planById(S.planId).type === 'postpaid';
+  const isPost = b4LineType() === 'Postpaid' || planById(S.planId).type === 'postpaid';
   segEl.style.display = '';
   let seg = S.paySeg || 'recharge';
   if (seg === 'bill' && !isPost) seg = 'recharge';
@@ -11787,7 +11798,7 @@ function openHomeBundleDetail(b) {
   if (tg) tg.onclick = () => { if (b.renewFail) { toast(T('uc_renew_err')); return; } if (b.autoRenew === true) { openRenewOffDlg(() => { b.autoRenew = false; openHomeBundleDetail(b); }, () => { openHomeBundleDetail(b); }); return; } b.autoRenew = true; openHomeBundleDetail(b); };
   const act = $('h-activate-again');
   if (act) act.onclick = () => runBundleActivation(act, () => {
-    if (b.ucase && b.insufBal) { toast(T('uc_insuf')); return; }
+    if (b.ucase && b.insufBal) { openInsuf(); return; }
     if (b.ucase && b.repeatCreates) ucRepeat(b);
     openBundleActivationSuccess(uBundleName(b));
   });
