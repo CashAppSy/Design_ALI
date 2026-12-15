@@ -2592,7 +2592,6 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <a id="mvp-consent-read" href="#mvp-consent-terms" aria-controls="mvp-consent-terms" data-k="mvp_consent_view">View terms and privacy</a>
   <iframe id="mvp-consent-terms" title="Sample terms and privacy notice" sandbox hidden></iframe>
   <button class="btn block" id="mvp-consent-yes" type="button" data-k="mvp_consent_agree">Agree</button>
-  <button class="btn ghost" id="mvp-consent-cancel" type="button" data-k="cancel">Cancel</button>
   <p class="mvp-consent-proto" data-k="mvp_consent_demo">Prototype only: final legal links and server consent records are pending.</p>
 </dialog>
 <div id="scrim"></div>
@@ -8268,6 +8267,7 @@ function anchorOrigin(dd, trigger) {
 function openSheet(el, trigger) {
   closeOverlays(true);
   openEl = el;
+  if (activationResultOpen()) setActivationBackgroundInert(true);
   if (!el.classList.contains('dd')) $('scrim').classList.add('on'); /* tap-outside layer: big popups only — small menus (bell, number) keep the UI live behind them */
   if (!el.classList.contains('dd')) $('stage').classList.add('focus'); /* big popups only — small menus (bell, number) keep the UI live behind them */
   if (el.classList.contains('dd') && trigger) { el.style.visibility = 'hidden'; el.classList.add('on'); anchorOrigin(el, trigger); el.style.visibility = ''; }
@@ -8280,10 +8280,17 @@ function openSheet(el, trigger) {
     else { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   }, 120);
 }
+function activationResultOpen() {
+  return openEl?.classList.contains('activation-result');
+}
+function setActivationBackgroundInert(inert) {
+  document.querySelectorAll('#stage > .screen, #prototype-tools').forEach(el => { el.inert = inert; });
+}
 function closeOverlays(silent) {
   $('stage').classList.remove('focus'); /* openSheet re-adds it in the same frame when switching popups */
   const jobs = [];
   if (openEl) {
+    if (activationResultOpen()) setActivationBackgroundInert(false);
     const el = openEl; openEl = null;
     if (pendingBundleActivation?.sheet === el) pendingBundleActivation.cancel();
     if (el.id === 'sh-provider-checkout') {
@@ -8300,7 +8307,7 @@ function closeOverlays(silent) {
   const bn = $('btn-num'); if (bn) bn.setAttribute('aria-expanded', 'false');
   return Promise.all(jobs).then(() => { if (!openEl || openEl.classList.contains('dd')) $('scrim').classList.remove('on'); }); /* guard: a popup opened since this close began keeps its scrim — the stale async removal was killing tap-outside on every open */
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && openEl) closeOverlays(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openEl && !activationResultOpen()) closeOverlays(); });
 /* r1: arrow-key navigation inside open dropdown menus */
 document.addEventListener('keydown', e => {
   if (!openEl || !openEl.classList.contains('dd')) return;
@@ -8312,14 +8319,17 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
   else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
 });
-$('scrim').addEventListener('click', () => closeOverlays());
+$('scrim').addEventListener('click', () => { if (!activationResultOpen()) closeOverlays(); });
 /* menus (.dd) have no scrim: any pointer-down outside the open menu dismisses it, and the tap still reaches the UI behind (menus keep the UI live) */
 document.addEventListener('pointerdown', e => {
   if (!openEl || !openEl.classList.contains('dd')) return;
   if (openEl.contains(e.target) || e.target.closest('#btn-bell,#btn-num')) return;
   closeOverlays();
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeOverlays(); });
+document.addEventListener('click', e => {
+  const close = e.target.closest('[data-close]');
+  if (close && (!activationResultOpen() || openEl.contains(close))) closeOverlays();
+});
 /* v97: popup scrollbars glow while scrolling, fade when idle */
 document.addEventListener('scroll', (e) => {
   const el = e.target;
@@ -12254,7 +12264,6 @@ renderUCard();
     endMvpSession();
   }
   $m('mvp-consent-card').addEventListener('cancel', dismissConsent);
-  $m('mvp-consent-cancel').addEventListener('click', dismissConsent);
   $m('mvp-consent-yes').addEventListener('click',function(){
     agreedLoginAt = mvpSessionLoginAt;
     const agreement = {number:num(), version:CONSENT_VER, at:new Date().toISOString()};
