@@ -605,7 +605,7 @@ input{caret-color:var(--btn-bg)}
 .reward .rc{font-size:var(--f-head);font-weight:800;white-space:nowrap;color:var(--btn-fg);
   background:var(--btn-bg);padding:8px 14px;border-radius:99px}
 /* ============ pay ============ */
-#pay-hero{border-radius:var(--r-xl);padding:22px;text-align:center}
+#pay-hero{border-radius:var(--r-xl);padding:18px 22px;text-align:center}
 #pay-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 .amtchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .amtchips .chip{min-height:48px;padding:0 20px;font-size:var(--f-head)}
@@ -1935,19 +1935,56 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #tab-pay [hidden]{display:none!important}
 .pay-line-field{display:block;margin:10px 0}
 .pay-line-field select{width:100%;text-align:start;font-weight:700}
+#tab-pay #pay-seg{margin-bottom:10px}
+#tab-pay #pay-seg button[aria-selected="false"]{color:color-mix(in srgb,var(--ink) 78%,transparent)}
+#pay-hero .amt,#bill-hero .amt{line-height:1.12;margin:2px 0 10px}
+#pay-hero .amtchips{margin:12px 0 10px}
+#pay-hero .amtchips .chip{flex:1;justify-content:center;padding-inline:8px}
+#pay-hero #custom-amt{min-height:52px}
+#bill-hero{padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
+#bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
+#pay-bill-cycle{display:inline-flex;align-items:center;margin:0;padding:7px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-brd);font-size:13px;font-weight:700}
+#bill-details{margin-top:16px;text-align:start}
+#btn-bill-expand{display:grid;place-items:center;width:38px;height:38px;margin:12px auto 0;border-radius:50%;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink)}
+#btn-bill-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
+#tab-pay .home-sec{margin-top:18px}
+#methods .method{padding:12px 16px;margin-bottom:8px}
+#methods .method.on{background:var(--glass-deep);border-color:color-mix(in srgb,var(--btn-bg) 55%,transparent)}
+.pay-brand{display:inline-block;flex:none;border-radius:12px;object-fit:cover}
+.pay-history-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.pay-history-filters .chip{flex:1;justify-content:center;padding-inline:10px;white-space:nowrap}
+.pay-history-month{margin:8px 2px 0}
+.pay-invoice.pay-history-row{width:100%;padding:12px 16px;box-shadow:none}
+.pay-history-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:13px;background:var(--glass-deep);border:1px solid var(--glass-brd);color:var(--ink-soft)}
+.pay-history-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px;color:var(--ink-soft);font-size:var(--f-cap)}
+.pay-history-meta .pay-brand{border-radius:5px}
+.pay-history-total{text-align:end;white-space:nowrap}
+.pay-history-total small{margin-top:3px}
+.pay-history-total .recharge{color:#067647}
+#stage[data-theme="dark"] .pay-history-total .recharge{color:#32d583}
+.pay-history-empty{text-align:center;padding:36px 20px}
+.pay-history-empty .pay-history-icon{margin:0 auto 12px;width:56px;height:56px;border-radius:18px}
+.pay-history-empty p{margin:6px 0 0}
+@media (max-width:370px){
+  .pay-invoice.pay-history-row{padding-inline:10px;gap:7px}
+  .pay-history-row .pay-history-icon{width:30px;height:34px}
+}
 .pay-invoice-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .pay-invoices{display:grid;gap:8px;margin-bottom:12px}
 .pay-invoice{display:flex;align-items:center;gap:10px;padding:13px 15px;text-align:start}
-.pay-invoice span,.pay-invoice div{flex:1;min-width:0}
+.pay-invoice > span:not(.pay-history-icon),.pay-invoice > div:not(.pay-history-total){flex:1;min-width:0}
 .pay-invoice small{display:block;color:var(--ink-soft);overflow-wrap:anywhere}
 .pay-invoice strong:last-child{white-space:nowrap;margin-inline-start:auto}
-.pay-invoice input{width:19px;height:19px;accent-color:var(--btn-bg)}
+.pay-invoice input{width:22px;height:22px;flex:none;accent-color:var(--btn-bg)}
+#bill-lines .pay-invoice{background:var(--glass-deep);border-radius:16px;box-shadow:none;cursor:pointer}
+#bill-lines .pay-invoice:has(input:checked){border-color:var(--btn-bg)}
 .pay-bill-choice{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pay-bill-choice label{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
 .pay-bill-choice input{accent-color:var(--btn-bg)}
 .pay-bill-choice label:has(input:checked){border-color:var(--btn-bg);background:var(--glass-deep)}
-#pay-account-pane{padding:14px;margin-bottom:12px}
-#pay-account-amount{width:100%;margin-top:8px}
+#pay-account-pane{margin-bottom:12px}
+#pay-account-amount{width:100%;min-height:52px;margin-top:8px;text-align:center;font-size:22px;font-weight:800}
+#bill-details .rcard{padding-inline:12px}
 #pay-method-sec #btn-pay{margin-top:12px}
 .checkout-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #provider-frame{width:100%;height:500px;max-height:58vh;background:#f1f7f5;border:0;border-radius:14px}
@@ -2466,35 +2503,51 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
       <div class="view-results-scroll">
         <div class="card" id="pay-pending" hidden style="padding:14px 16px;margin-bottom:12px"><p id="pay-pending-text" style="margin:0 0 10px"></p><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="pay-pending-topup" type="button"></button><button class="linklike" id="pay-pending-dismiss" type="button"></button></div></div>
         <div class="card" id="pay-hero">
-          <img decoding="async" class="zm" src="data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20width%3D%221000%22%20height%3D%221000%22%20viewBox%3D%220%200%201000%201000%22%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip_1%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C0%2C1000%29%22%20d%3D%22M0%201000H1000V0H0Z%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Cg%3E%0A%3Cg%20clip-path%3D%22url%28%23clip_1%29%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C694.5372%2C506.0624%29%22%20d%3D%22M0%200V-84.881H-114.637C-138.076-84.881-157.079-65.88-157.079-42.441-157.079-19-138.076%200-114.637%200ZM-1.227-187.553C-2.046-188.29-3.11-188.781-4.256-188.781H-384.738C-385.883-188.781-387.029-188.29-387.847-187.553-388.667-186.734-389.075-185.588-389.075-184.443V126.868C-389.075%20128.014-388.667%20129.078-387.847%20129.896-387.029%20130.715-385.883%20131.206-384.738%20131.206H-4.256C-3.11%20131.206-2.046%20130.715-1.227%20129.896-.409%20129.078%200%20128.014%200%20126.868V32.197H-114.637C-155.86%2032.197-189.275-1.219-189.275-42.441-189.275-83.661-155.86-117.077-114.637-117.077H0V-184.443C0-185.588-.409-186.734-1.227-187.553M-318.961%20198.428C-299.086%20200.673-273.414%20200.716-237.522%20200.716-219.03%20200.716-206.821%20200.676-197.763%20199.406-189.214%20198.208-185.889%20196.2-183.723%20193.942-181.719%20191.853-179.911%20188.699-178.694%20181.719-177.85%20176.878-177.406%20170.908-177.178%20163.213H-379.825C-379.252%20164.277-378.516%20165.342-377.861%20166.324L-377.895%20166.348C-372.925%20173.478-366.929%20179.721-360.142%20184.862-350.746%20191.978-338.665%20196.202-318.961%20198.428M24.067%20154.045C18.173%20159.939%2010.232%20163.213%201.965%20163.213H-144.972C-145.215%20172.154-145.749%20180.203-146.976%20187.248-148.867%20198.092-152.602%20208.009-160.486%20216.229-169.57%20225.699-180.924%20229.557-193.294%20231.291-205.132%20232.95-220.043%20232.913-237.678%20232.913-272.793%20232.913-300.531%20232.911-322.574%20230.421-345.19%20227.867-363.734%20222.531-379.582%20210.527-389.097%20203.32-397.438%20194.616-404.314%20184.75L-404.302%20184.741C-413.388%20171.808-418.463%20157.073-421.246%20139.802-421.574%20138.082-421.819%20136.363-422.065%20134.562-422.147%20134.481-422.147%20134.317-422.147%20134.235-422.228%20133.498-422.228%20132.68-422.228%20131.943V36.577-189.518C-422.228-197.867-418.954-205.808-413.061-211.619-407.249-217.513-399.308-220.788-390.959-220.788H1.965C10.232-220.788%2018.173-217.513%2024.067-211.619%2029.88-205.808%2033.153-197.867%2033.153-189.518V131.943C33.153%20140.211%2029.88%20148.151%2024.067%20154.045%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C568.5062%2C559.9171%29%22%20d%3D%22M0%200V-2.443H80.06C90.277-2.443%2097.164%20.222%20102.272%205.332%20107.603%2010.663%20110.488%2018.659%20110.488%2027.987V30.432H30.428C20.433%2030.432%2013.546%2027.765%208.438%2022.657%203.107%2017.326%200%209.552%200%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="" width="64" height="64" id="pay-zmoji" style="margin:0 auto 6px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
+          <img decoding="async" class="zm" alt="" width="56" height="56" id="pay-zmoji" style="margin:0 auto 4px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
           <p class="micro" data-k="amount">Amount</p>
           <p class="amt num"><span id="pay-amt">10,000</span> <span style="font-size:18px" data-k="syp">SYP</span></p>
           <div class="amtchips" id="amt-chips"></div>
           <input id="custom-amt" class="num" inputmode="numeric" data-k-ph="custom_ph" placeholder="Custom amount" aria-label="Custom amount" dir="ltr">
         </div>
         <div id="pane-bill" hidden>
-          <fieldset class="pay-bill-choice">
-            <legend class="sr" data-k="pay_bill_mode">Payment type</legend>
-            <label class="card"><input type="radio" name="pay-bill-mode" value="invoices" checked><span data-k="pay_select_invoices">Select invoices</span></label>
-            <label class="card"><input type="radio" name="pay-bill-mode" value="account"><span data-k="pay_custom_payment">Pay a custom amount</span></label>
-          </fieldset>
-          <div id="pay-invoices-pane">
-          <div class="pay-invoice-head">
-            <h2 class="micro" data-k="pay_issued">Issued invoices</h2>
-            <button type="button" class="linklike" id="pay-select-all"></button>
-          </div>
-          <div id="bill-lines" class="pay-invoices"></div>
-          </div>
-          <div id="pay-account-pane" class="card" hidden>
-            <label for="pay-account-amount" data-k="amount">Amount</label>
-            <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="custom_ph" placeholder="Custom amount">
-          </div>
-          <div class="rcard">
-            <div class="kv total"><span class="k" id="pay-bill-total-label">Selected total</span><strong class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></strong></div>
+          <div class="card" id="bill-hero">
+            <p class="micro" data-k="pay_amount_due">Amount due</p>
+            <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span style="font-size:18px" data-k="syp">SYP</span></p>
+            <p id="pay-bill-cycle"></p>
+            <div id="bill-details" hidden>
+              <fieldset class="pay-bill-choice">
+                <legend class="sr" data-k="pay_bill_mode">Payment type</legend>
+                <label class="card"><input type="radio" name="pay-bill-mode" value="invoices" checked><span data-k="pay_select_invoices">Select invoices</span></label>
+                <label class="card"><input type="radio" name="pay-bill-mode" value="account"><span data-k="pay_custom_payment">Pay a custom amount</span></label>
+              </fieldset>
+              <div id="pay-invoices-pane">
+                <div class="pay-invoice-head">
+                  <h2 class="micro" data-k="pay_issued">Issued invoices</h2>
+                  <button type="button" class="linklike" id="pay-select-all"></button>
+                </div>
+                <div id="bill-lines" class="pay-invoices"></div>
+              </div>
+              <div id="pay-account-pane" hidden>
+                <label for="pay-account-amount" class="micro" data-k="amount">Amount</label>
+                <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="custom_ph" placeholder="Custom amount">
+              </div>
+              <div class="rcard">
+                <div class="kv total"><span class="k" id="pay-bill-total-label">Selected total</span><strong class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></strong></div>
+              </div>
+            </div>
+            <button type="button" id="btn-bill-expand" aria-expanded="false" aria-controls="bill-details">
+              <span class="sr" data-k="pay_bill_details">Billing details</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </div>
         <section id="pane-payment-history" hidden aria-labelledby="pay-history-title">
-          <h2 id="pay-history-title" class="micro" data-k="pay_history_title">Payment history</h2>
+          <h2 id="pay-history-title" class="sr" data-k="pay_history_title">Payment history</h2>
+          <div class="pay-history-filters" role="group" aria-labelledby="pay-history-title">
+            <button type="button" class="chip on" data-pay-history="all" aria-pressed="true" data-k="pay_history_all">All</button>
+            <button type="button" class="chip" data-pay-history="recharge" aria-pressed="false" data-k="pay_history_recharges">Recharges</button>
+            <button type="button" class="chip" data-pay-history="bill" aria-pressed="false" data-k="pay_history_bills">Bills</button>
+          </div>
           <div id="pay-history-list" class="pay-invoices"></div>
         </section>
         <div class="home-sec" id="pay-method-sec">
@@ -3084,7 +3137,9 @@ activation_active:"Already active",activation_active_body:"Sorry, you can’t ac
 activation_balance:"Not enough balance",activation_balance_body:"Sorry, you can’t complete this action.\nPlease top up your balance and try again.",
 activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can’t complete this action.\nPlease make a payment on your account and try again.",
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
-pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay",pay_issued:"Issued invoices",
+pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
+pay_latest_invoice:"Latest invoice",pay_history_all:"All",pay_history_recharges:"Recharges",pay_history_bills:"Bills",
+pay_history_completed:"Completed",pay_this_month:"This month",pay_history_no_results:"No payments in this category.",pay_issued:"Issued invoices",
 pay_issued_on:"Issued",pay_selected_total:"Selected total",pay_select_all:"Select all",pay_deselect_all:"Clear selection",
 pay_bill_mode:"Payment type",pay_select_invoices:"Select invoices",pay_custom_payment:"Pay a custom amount",pay_account_payment:"Account payment",
 pay_receipt_date:"Date",pay_receipt_line:"Line number",
@@ -3129,7 +3184,9 @@ activation_active:"مفعّلة بالفعل",activation_active_body:"عذراً
 activation_balance:"الرصيد غير كافٍ",activation_balance_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى شحن رصيدك والمحاولة مجدداً.",
 activation_credit:"تم بلوغ الحد الائتماني",activation_credit_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى تسديد دفعة على حسابك والمحاولة مجدداً.",
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
-pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع",pay_issued:"الفواتير الصادرة",
+pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
+pay_latest_invoice:"آخر فاتورة",pay_history_all:"الكل",pay_history_recharges:"الشحن",pay_history_bills:"الفواتير",
+pay_history_completed:"مكتملة",pay_this_month:"هذا الشهر",pay_history_no_results:"لا توجد مدفوعات في هذه الفئة.",pay_issued:"الفواتير الصادرة",
 pay_issued_on:"تاريخ الإصدار",pay_selected_total:"إجمالي الفواتير المحددة",pay_select_all:"تحديد الكل",pay_deselect_all:"إلغاء التحديد",
 pay_bill_mode:"نوع الدفع",pay_select_invoices:"تحديد الفواتير",pay_custom_payment:"دفع مبلغ مخصص",pay_account_payment:"دفعة على الحساب",
 pay_receipt_date:"التاريخ",pay_receipt_line:"رقم الخط",
@@ -6534,9 +6591,13 @@ const REWARDS = [
   { id:'r3', n:{en:"Cinema ticket",ar:"تذكرة سينما"}, d:{en:"Partner cinemas, Damascus",ar:"سينمات الشركاء، دمشق"}, c:1500, z:'star' },
   { id:'r4', n:{en:"Coffee voucher",ar:"قسيمة قهوة"}, d:{en:"Partner cafés",ar:"مقاهي الشركاء"}, c:400, z:'gift' },
   { id:'r5', n:{en:"Roaming day pass",ar:"باقة تجوال يومية"}, d:{en:"1 GB roaming, 24h",ar:"١ غيغا تجوال، ٢٤ ساعة"}, c:1200, z:'globe' }];
+const PAY_METHOD_ICONS = {
+  paymera: 'data:image/webp;base64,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',
+  shamcash: 'data:image/webp;base64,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',
+};
 const METHODS = [
-  { id:'shamcash', n:{en:'Sham Cash',ar:'شام كاش'}, z:'wallet' },
-  { id:'paymera', n:{en:'Paymera',ar:'بيميرا'}, z:'phone' }
+  { id:'shamcash', n:{en:'Sham Cash',ar:'شام كاش'} },
+  { id:'paymera', n:{en:'Paymera',ar:'بيميرا'} }
 ];
 const NOTIFS = [
   { t:{en:"Weekend gift is here",ar:"هدية نهاية الأسبوع وصلت"}, s:{en:"Claim your free 2 GB before Sunday.",ar:"استلم ٢ غيغا المجانية قبل الأحد."} },
@@ -8187,7 +8248,7 @@ function renderAmtChips() {
   syncPayPending();
   const h = $('amt-chips'); h.innerHTML = '';
   $('pay-amt').textContent = fmtN(S.payAmt);
-  [5000, 10000, 20000, 50000].forEach(a => {
+  [10000, 20000, 50000].forEach(a => {
     const b = document.createElement('button');
     b.className = 'chip' + (S.payAmt === a ? ' on' : '');
     b.innerHTML = `<span class="num">${fmtN(a)}</span>`;
@@ -8202,7 +8263,7 @@ function renderMethods() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'method card' + (S.method === method.id ? ' on' : '');
-    button.innerHTML = `<span class="mi"><img alt="" width="24" height="24" src="${ZI(method.z)}"></span><span class="mt">${B(method.n)}</span><span class="radio" aria-hidden="true"></span>`;
+    button.innerHTML = `<img class="pay-brand" alt="" width="44" height="44" src="${PAY_METHOD_ICONS[method.id]}"><span class="mt">${B(method.n)}</span><span class="radio" aria-hidden="true"></span>`;
     button.setAttribute('aria-pressed', S.method === method.id);
     button.onclick = () => { S.method = method.id; renderMethods(); host.children[METHODS.indexOf(method)].focus(); };
     host.append(button);
@@ -9523,6 +9584,17 @@ function bindPay() {
   };
   $('seg-payment').onclick = () => { S.paySeg = paymentSegment(); impRenderPaySeg(); };
   $('seg-history').onclick = () => { S.paySeg = 'history'; impRenderPaySeg(); };
+  $('btn-bill-expand').onclick = event => {
+    const details = $('bill-details');
+    details.hidden = !details.hidden;
+    event.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
+  };
+  $('pane-payment-history').querySelectorAll('[data-pay-history]').forEach(button => {
+    button.onclick = () => {
+      payHistoryFilter = button.dataset.payHistory;
+      renderPaymentHistory();
+    };
+  });
   $('pane-bill').querySelectorAll('[name="pay-bill-mode"]').forEach(radio => {
     radio.onchange = () => { billPayMode = radio.value; syncBillPayment(); };
   });
@@ -10211,6 +10283,7 @@ let paymentHistory = [];
 let savedTestCard = false;
 let selectedInvoices = new Set();
 let billPayMode = 'invoices';
+let payHistoryFilter = 'all';
 let pendingPayment = null;
 try {
   const saved = JSON.parse(localStorage.getItem(PAY_STORAGE) || '{}');
@@ -10247,10 +10320,15 @@ function syncBillPayment() {
   $('pane-bill').querySelectorAll('[name="pay-bill-mode"]').forEach(radio => { radio.checked = radio.value === billPayMode; });
   $('pay-bill-total-label').textContent = T(custom ? 'amount' : 'pay_selected_total');
   $('bill-total').textContent = fmtN(amount);
-  if (paymentSegment() === 'bill') $('btn-pay').disabled = amount <= 0;
+  const isBill = paymentSegment() === 'bill';
+  const label = T(isBill ? 'pay_segment_pay' : 'pay_now');
+  $('btn-pay').textContent = isBill && amount > 0 ? label + ' · ' + fmtN(amount) + ' ' + T('syp') : label;
+  $('btn-pay').disabled = isBill && amount <= 0;
 }
 function renderBillLines() {
   const bills = outstandingInvoices();
+  $('bill-due-amt').textContent = fmtN(bills.reduce((sum,bill) => sum + bill.amount, 0));
+  $('pay-bill-cycle').textContent = bills.length ? T('pay_latest_invoice') + ' · ' + hDate(bills[0].date) : T('pay_no_invoices');
   const host = $('bill-lines');
   host.replaceChildren();
   $('pay-select-all').hidden = !bills.length;
@@ -10301,30 +10379,73 @@ function paymentReceipt(entry, number) {
   rows.push([T('rcpt_words'), wordsCur(entry.amount)]);
   return {id:entry.id, title:T('rcpt_t'), sub:T('pay_demo_done'), rows};
 }
+const PAY_HISTORY_ICONS = {
+  recharge:'<path d="M12 3v10m-5-4 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  bill:'<path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm8 0v4h4m-9 6h6m-6 4h6"/>',
+  empty:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+function paymentHistoryIcon(kind) {
+  return `<span class="pay-history-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PAY_HISTORY_ICONS[kind]}</svg></span>`;
+}
 function renderPaymentHistory() {
+  $('pane-payment-history').querySelectorAll('[data-pay-history]').forEach(button => {
+    const active = button.dataset.payHistory === payHistoryFilter;
+    button.classList.toggle('on', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  const line = currentLineKey();
+  const number = S.lines[S.curLine];
+  const entries = paymentHistory.filter(entry => entry.line === line);
+  const rows = entries.filter(entry => payHistoryFilter === 'all' || payHistoryFilter === (entry.kind === 'recharge' ? 'recharge' : 'bill'));
   const host = $('pay-history-list');
   host.replaceChildren();
-  for(const entry of paymentHistory.filter(payment => payment.line === currentLineKey())){
+  if (!rows.length) {
+    const empty = document.createElement('div');
+    empty.className = 'card pay-history-empty';
+    empty.innerHTML = paymentHistoryIcon('empty') + '<p></p>';
+    empty.lastElementChild.textContent = T(entries.length ? 'pay_history_no_results' : 'pay_no_history');
+    host.append(empty);
+    return;
+  }
+  const formatMonth = new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', {month:'long',year:'numeric'});
+  const currentMonth = formatMonth.format(Date.now());
+  let previousMonth;
+  for (const entry of rows) {
+    const paidAt = Number.isFinite(entry.paidAt) ? entry.paidAt : Date.parse(entry.date + 'T12:00:00');
+    const month = Number.isFinite(paidAt) ? formatMonth.format(paidAt) : '';
+    if (month && month !== previousMonth) {
+      const heading = document.createElement('h3');
+      heading.className = 'micro pay-history-month';
+      heading.textContent = month === currentMonth ? T('pay_this_month') : month;
+      host.append(heading);
+    }
+    previousMonth = month;
+    const recharge = entry.kind === 'recharge';
+    const method = METHODS.find(method => method.id === entry.method);
     const item = document.createElement('button');
     item.type = 'button';
-    item.className = 'card pay-invoice';
-    const body = document.createElement('div');
-    const title = document.createElement('strong');
-    const detail = document.createElement('small');
-    const amount = document.createElement('strong');
-    title.textContent = paymentKindLabel(entry.kind);
-    detail.textContent = [B(METHODS.find(method => method.id === entry.method)?.n),paymentDate(entry),...entry.invoices].filter(Boolean).join(' · ');
-    amount.textContent = fmtN(entry.amount) + ' ' + T('syp');
-    body.append(title,detail);
-    item.append(body,amount);
-    item.onclick = () => showReceipt(paymentReceipt(entry, S.lines[S.curLine]));
+    item.className = 'card pay-invoice pay-history-row';
+    item.innerHTML = paymentHistoryIcon(recharge ? 'recharge' : 'bill') +
+      '<div><strong></strong><div class="pay-history-meta"></div></div><div class="pay-history-total"><strong></strong><small></small></div>';
+    item.querySelector('strong').textContent = paymentKindLabel(entry.kind);
+    const meta = item.querySelector('.pay-history-meta');
+    if (method) {
+      const brand = document.createElement('img');
+      brand.className = 'pay-brand';
+      brand.alt = '';
+      brand.width = brand.height = 18;
+      brand.src = PAY_METHOD_ICONS[method.id];
+      meta.append(brand, B(method.n) + ' · ');
+    }
+    const displayNumber = document.createElement('bdi');
+    displayNumber.textContent = number;
+    meta.append(displayNumber, ' · ' + paymentDate(entry));
+    const total = item.querySelector('.pay-history-total strong');
+    total.classList.toggle('recharge', recharge);
+    total.textContent = (recharge ? '+' : '') + fmtN(entry.amount) + ' ' + T('syp');
+    item.querySelector('small').textContent = T('pay_history_completed');
+    item.onclick = () => showReceipt(paymentReceipt(entry, number));
     host.append(item);
-  }
-  if (!host.children.length) {
-    const empty = document.createElement('p');
-    empty.className = 'sd';
-    empty.textContent = T('pay_no_history');
-    host.append(empty);
   }
 }
 function impRenderPaySeg() {
@@ -10346,7 +10467,6 @@ function impRenderPaySeg() {
   $('pane-bill').hidden = isHistory || current !== 'bill';
   $('pane-payment-history').hidden = !isHistory;
   $('pay-method-sec').hidden = isHistory;
-  if (current === 'recharge') $('btn-pay').disabled = false;
   renderBillLines();
   renderPaymentHistory();
   syncPayPending();
@@ -10794,6 +10914,9 @@ function selectCurrentLine(index) {
   S.curLine = index;
   selectedInvoices = new Set();
   billPayMode = 'invoices';
+  payHistoryFilter = 'all';
+  $('bill-details').hidden = true;
+  $('btn-bill-expand').setAttribute('aria-expanded','false');
   $('pay-account-amount').value = '';
   saveState();
   window.__ucOnLineChange?.();
