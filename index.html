@@ -1987,6 +1987,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #tab-pay .home-sec{margin-top:18px}
 #methods .method{padding:12px 16px;margin-bottom:8px}
 #methods .method.on{background:var(--glass-deep);border-color:color-mix(in srgb,var(--btn-bg) 55%,transparent)}
+#methods .method.on .radio::after{inset:50% auto auto 50%;width:14px;height:14px;transform:translate(-50%,-50%)}
 .pay-brand{display:inline-block;flex:none;border-radius:12px;object-fit:cover}
 .pay-history-month{margin:8px 2px 0}
 .pay-invoice.pay-history-row{width:100%;padding:12px 16px;box-shadow:none}
@@ -2009,17 +2010,19 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 .pay-invoice > span:not(.pay-history-icon),.pay-invoice > div:not(.pay-history-total){flex:1;min-width:0}
 .pay-invoice small{display:block;color:var(--ink-soft);overflow-wrap:anywhere}
 .pay-invoice strong:last-child{white-space:nowrap;margin-inline-start:auto}
-#bill-lines .pay-invoice{min-height:76px;background:var(--glass-deep);border-radius:16px;box-shadow:none;cursor:pointer}
-#bill-lines .pay-invoice:has(input:checked){background:var(--glass)}
+#bill-lines .pay-invoice{min-height:76px;padding:14px;gap:12px;background:color-mix(in srgb,var(--glass) 65%,transparent);border:1px solid var(--glass-brd);border-radius:16px;box-shadow:none;cursor:pointer}
+#bill-lines .bill-copy{display:grid;justify-items:start;gap:3px}
+#bill-lines .bill-copy strong{line-height:1.3}
 #bill-lines input{appearance:none;display:grid;place-items:center;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink-faint);border-radius:50%}
 #bill-lines input:checked{background:var(--btn-bg);border-color:var(--btn-bg)}
 #bill-lines input:checked::after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 #bill-lines input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #pay-invoices-pane h2{margin-bottom:10px}
-#bill-lines .bill-required{border-color:color-mix(in srgb,var(--ink) 35%,transparent);cursor:default}
-#bill-lines .bill-required input:checked{background:var(--ink);border-color:var(--ink)}
-#bill-lines .bill-status{display:table;margin:4px 0;padding:2px 8px;border-radius:20px;background:var(--glass-deep);color:var(--ink);font-weight:800}
-#bill-lines .bill-status.bill-overdue{display:table;margin:4px 0;padding:2px 8px;border-radius:20px;background:#281f51;color:#e6efbd;font-weight:800}
+#bill-lines .bill-required{cursor:default}
+#bill-lines .bill-overdue{margin-top:5px;padding:2px 8px;border-radius:var(--r-pill);background:#281f51;color:#e6efbd;font-weight:800}
+@media (max-width:340px){
+  #bill-lines .pay-invoice{padding-inline:10px;gap:8px}
+}
 #pay-bill-count{font-size:var(--f-cap);text-align:center;color:var(--ink-soft);margin:0 0 18px}
 #pay-account-amount{width:100%;min-height:52px;margin-top:8px;text-align:center;font-size:22px;font-weight:800}
 #pay-method-sec #btn-pay{margin-top:12px}
@@ -2056,15 +2059,36 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #dlg-receipt .rc-amt{margin-bottom:16px}
 #sh-sham-checkout [hidden]{display:none!important}
 #sham-account{width:100%;margin:6px 0 12px}
-#sham-account-step label{display:block}
-#sham-save-option{font-size:var(--f-cap)}
-#sham-save-option input{accent-color:var(--btn-bg)}
+#sham-account-step > label[for="sham-account"]{display:block}
 #methods .method .mt small{display:block;color:var(--ink-soft);font-weight:500}
 #rc-body{width:100%;padding:0 16px;text-align:start}
 #rc-body .kv{align-items:flex-start;font-size:var(--f-cap);padding:10px 0}
 #rc-body .v{min-width:0;overflow-wrap:anywhere}
 .receipt-actions{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;flex:none}
 
+</style>
+<style id="pay-save-option-styles">
+.pay-save-option{
+  box-sizing:border-box;display:flex;align-items:center;gap:11px;width:100%;min-height:48px;
+  margin:4px 0 0;padding:9px 12px;border:1px solid var(--save-border,var(--glass-brd));
+  border-radius:14px;background:var(--save-bg,var(--glass-deep));color:var(--save-text,var(--ink));
+  font-size:14px;font-weight:700;line-height:1.35;cursor:pointer
+}
+.pay-save-option input{
+  appearance:none;display:grid;place-items:center;flex:none;width:22px;height:22px;margin:0;
+  border:1.5px solid var(--save-outline,var(--ink-faint));border-radius:7px;cursor:pointer
+}
+.pay-save-option input:checked{background:var(--save-accent,var(--btn-bg));border-color:var(--save-accent,var(--btn-bg))}
+.pay-save-option input:checked::after{
+  content:"";width:9px;height:5px;border:solid var(--save-check,var(--btn-fg));border-width:0 0 2px 2px;
+  transform:translateY(-1px) rotate(-45deg)
+}
+.pay-save-option:has(input:checked){border-color:var(--save-accent,var(--btn-bg));background:var(--save-selected,var(--glass))}
+.pay-save-option:has(input:focus-visible){outline:2px solid var(--save-accent,var(--btn-bg));outline-offset:2px}
+@media(forced-colors:active){
+  .pay-save-option input{appearance:auto}
+  .pay-save-option input:checked::after{content:none}
+}
 </style>
 </head>
 <body>
@@ -2936,7 +2960,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
     <div id="sham-account-step">
       <label for="sham-account" data-k="pay_sham_account">Sham Cash account number</label>
       <input id="sham-account" class="imp-field num" inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000">
-      <label id="sham-save-option"><input id="sham-save" type="checkbox"> <span data-k="pay_save_account">Save account</span></label>
+      <label class="pay-save-option" id="sham-save-option"><input id="sham-save" type="checkbox"> <span data-k="pay_save_account">Save account</span></label>
     </div>
     <div id="sham-otp-step" hidden>
       <div class="otp6" id="sham-otp" role="group" aria-labelledby="sham-note" dir="ltr"></div>
@@ -10687,10 +10711,9 @@ function renderBillLines() {
       syncBillPayment(bills);
     });
     const due = billDueDate(bill);
-    const status = required ? T('pay_overdue') + ' · ' + T('pay_required') : T('pay_due_status');
-    const badge = `<small class="bill-status${required ? ' bill-overdue' : ''}">${status}</small>`;
+    const badge = required ? `<small class="bill-overdue">${T('pay_overdue')}<span class="sr"> · ${T('pay_required')}</span></small>` : '';
     row.append(input);
-    row.insertAdjacentHTML('beforeend', `<span><strong>${billCycleLabel(bill.date)}</strong>${badge}<small>${T('pay_due')} ${hDate(due)}</small></span><strong>${fmtN(bill.amount)} ${T('syp')}</strong>`);
+    row.insertAdjacentHTML('beforeend', `<span class="bill-copy"><strong>${billCycleLabel(bill.date)}</strong>${badge}<small>${T('pay_due')} ${hDate(due)}</small></span><strong>${fmtN(bill.amount)} ${T('syp')}</strong>`);
     host.append(row);
   }
   syncBillPayment(bills);
@@ -10967,7 +10990,11 @@ function paymentPreviewDocument(transaction) {
     input:focus-visible,button:focus-visible{outline:2px solid #2dde83;outline-offset:1px}
     h2{font-size:20px;margin:12px 0 6px}.otp-prompt{font-size:14px;margin-bottom:12px}
     #paymera-otp{text-align:center;letter-spacing:.34em;font-size:20px}
-    p{margin:5px 0;font-size:12px}.stored{margin:12px 0}.warning{min-height:17px;color:#ffadad}
+    p{margin:5px 0;font-size:12px}.warning{min-height:17px;color:#ffadad}
+    #card-entry .pay-save-option{
+      margin-top:14px;--save-border:#48506f;--save-outline:#8692ae;--save-bg:#1a203f;
+      --save-text:#e0e5f7;--save-accent:#21c562;--save-check:#0b2412;--save-selected:#192d3e
+    }
     button{position:relative;overflow:hidden;width:100%;height:50px;margin-top:9px;border:0;border-radius:14px;background:#21c562;color:#0b2412;font:inherit;font-weight:800;cursor:pointer}
     button[type=button]{color:#e0e5f7;background:#23294d}[hidden]{display:none!important}
     button[aria-busy=true] .label{visibility:hidden}.dots{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:7px}
@@ -10978,6 +11005,7 @@ function paymentPreviewDocument(transaction) {
       @keyframes sweep{from{transform:translateX(-100%)}65%,to{transform:translateX(100%)}}
       @keyframes bounce{22%{transform:translateY(-4px)}43%,to{transform:none;opacity:.5}}
     }
+    ${$('pay-save-option-styles').textContent}
   </style><main><div class="grab"></div>
     <header><img src="${PAY_METHOD_ICONS.paymera}" width="38" height="38" alt=""><div><h1>Paymera</h1><span class="secure muted">${T('pay_secure')}</span></div><span class="badge muted">${LANG === 'ar' ? 'تجريبي' : 'Demo'}</span></header>
     <dl id="payment-summary" ${saved ? 'hidden' : ''}><div class="row"><dt>${T('amount')}</dt><dd><bdi>${new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en-US',{minimumFractionDigits:2}).format(transaction.amount)}</bdi></dd></div>
@@ -10990,7 +11018,7 @@ function paymentPreviewDocument(transaction) {
           <label>${T('cards_exp')} <input id="expiry" dir="ltr" inputmode="numeric" maxlength="5" placeholder="MM/YY"></label>
           <label>${T('pay_cvv')} <input id="cvv" dir="ltr" inputmode="numeric" maxlength="3" placeholder="123"></label>
         </div>
-        <label class="stored"><input id="save-test-card" type="checkbox"> ${T('pay_save_test_card')}</label>
+        <label class="pay-save-option"><input id="save-test-card" type="checkbox"> <span>${T('pay_save_test_card')}</span></label>
       </div>
       <div id="paymera-otp-step" ${saved ? '' : 'hidden'}>
         <h2>${T('pay_otp_title')}</h2>
