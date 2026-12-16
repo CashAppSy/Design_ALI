@@ -1943,27 +1943,34 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-hero{padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
 #bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 #pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
-#pay-current-balance{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--glass-brd);text-align:start;font-size:var(--f-cap)}
-#pay-current-balance strong{white-space:nowrap}
-#pay-credit-usage{margin:12px 0 0;text-align:start;font-size:var(--f-cap)}
+#pay-credit-usage{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--glass-brd);text-align:start;font-size:var(--f-cap)}
+#pay-credit-values{white-space:nowrap}
 #pay-credit-usage > div,.pay-method-heading,.pay-managed-method{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pay-credit-meter{display:block;width:100%;height:8px;margin-top:5px}
 #pay-credit-meter::-webkit-meter-bar{background:var(--glass-deep);border:0}
 #pay-credit-meter::-webkit-meter-optimum-value{background:var(--btn-bg)}
 #pay-credit-usage.is-over #pay-credit-meter::-webkit-meter-optimum-value{background:#b66924}
 #pay-credit-warning{margin:6px 0 0;color:var(--ink);font-weight:700}
-#pay-history-filter{margin-bottom:14px}
-#pay-history-filter button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg);border-radius:var(--r-pill)}
+#pay-history-filter{display:flex;gap:8px;margin-bottom:12px}
+#pay-history-filter .chip{flex:1;justify-content:center;min-width:0}
 #pay-history-invoices .pay-invoice{width:100%;box-shadow:none}
-.pay-bill-tag{display:table;padding:2px 8px;border-radius:20px;background:var(--glass-deep);color:var(--ink);font-weight:800}
-.pay-bill-tag.unpaid{background:#281f51;color:#e6efbd}
+#pay-history-invoices .pay-bill-tag{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin:4px 0;padding:3px 8px;border-radius:var(--r-pill);background:#d7f0e2;color:#195435;font-size:12px;font-weight:800}
+#pay-history-invoices .pay-bill-tag.unpaid{background:#fae8c5;color:#694213}
+.pay-bill-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 #sh-pay-invoice [hidden],#sh-pay-methods [hidden],#dlg-receipt [hidden]{display:none!important}
 #pay-invoice-details{padding:0 12px}
 #pay-invoice-details .v{white-space:normal;overflow-wrap:anywhere}
-.pay-managed-method{flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--hair)}
-.pay-managed-method small{display:block;color:var(--ink-soft)}
-.pay-managed-actions{display:flex;flex-wrap:wrap;gap:10px}
-#pay-managed-list{overflow:auto;scrollbar-width:none;min-height:0}
+#sh-pay-methods{gap:10px}
+#pay-managed-list{display:grid;gap:8px;overflow:auto;scrollbar-width:none;min-height:0}
+.pay-managed-method{flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--glass-brd);border-radius:14px;background:var(--glass-deep);font-weight:700}
+.pay-managed-method small{display:table;margin-top:4px;padding:2px 8px;border-radius:var(--r-pill);background:var(--btn-bg);color:var(--btn-fg);font-weight:700}
+.pay-managed-actions{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
+.pay-managed-actions .chip{min-height:36px;padding:0 10px;font-size:12px}
+.pay-managed-actions .pay-remove-method{background:#fae3e1;border-color:#edc4bf;color:#7a2d28}
+#pay-clear-default{margin-top:4px}
+#uc-bill-scenarios{display:flex;flex-wrap:wrap;gap:8px}
+#uc-bill-scenarios[hidden]{display:none}
+#uc-bill-scenarios .chip{flex:1;justify-content:center}
 #bill-details{margin-top:16px;text-align:start}
 #btn-bill-expand{display:grid;place-items:center;width:38px;height:38px;margin:12px auto 0;border-radius:50%;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink)}
 #btn-bill-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -2569,11 +2576,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
             <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span style="font-size:18px" data-k="syp">SYP</span></p>
             <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"></span></p>
             <div id="pay-credit-usage">
-              <div><span data-k="pay_credit_usage">Credit limit usage</span><strong id="pay-credit-percent"></strong></div>
+              <div><span data-k="pay_credit_usage">Credit limit usage</span><strong><bdi id="pay-credit-values" class="num" dir="ltr"></bdi></strong></div>
               <meter id="pay-credit-meter" min="0" max="100" aria-label="Credit limit usage"></meter>
               <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
             </div>
-            <p id="pay-current-balance"><span data-k="pay_current_balance">Current cycle balance</span><strong><bdi id="pay-current-amount" class="num">0</bdi> <span data-k="syp">SYP</span></strong></p>
             <div id="bill-details" hidden>
               <div id="pay-invoices-pane">
                 <h2 class="micro" data-k="pay_billing_cycles">Billing cycles due</h2>
@@ -2593,9 +2599,9 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
         </div>
         <section id="pane-payment-history" hidden aria-labelledby="pay-history-title">
           <h2 id="pay-history-title" class="sr" data-k="pay_history_title">Payment history</h2>
-          <div id="pay-history-filter" class="impseg" role="group">
-            <button type="button" id="pay-history-payments" data-k="pay_payments">Payments</button>
-            <button type="button" id="pay-history-bills" data-k="pay_bills">Bills</button>
+          <div id="pay-history-filter" role="group" aria-labelledby="pay-history-title">
+            <button class="chip" type="button" id="pay-history-payments" data-k="pay_payments">Payments</button>
+            <button class="chip" type="button" id="pay-history-bills" data-k="pay_bills">Bills</button>
           </div>
           <div id="pay-history-list" class="pay-invoices"></div>
           <div id="pay-history-invoices" class="pay-invoices" hidden></div>
@@ -2801,6 +2807,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 <div class="sheet" id="sh-usecases" role="dialog" aria-modal="true" aria-labelledby="sh-usecases-t">
   <div class="grab" aria-hidden="true"></div>
   <p class="st" id="sh-usecases-t"></p>
+  <div id="uc-bill-scenarios" hidden>
+    <button class="chip" id="uc-add-due-bill" type="button" data-k="pay_debug_add_due">Add due bill</button>
+    <button class="chip" id="uc-add-overdue-bill" type="button" data-k="pay_debug_add_overdue">Add overdue bill</button>
+  </div>
   <div id="uc-body" style="display:flex;flex-direction:column;gap:12px"></div>
 </div>
 
@@ -2885,7 +2895,6 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <p class="cap" id="pay-method-count"></p>
   <div id="pay-managed-list"></div>
   <button class="btn ghost block" id="pay-clear-default" type="button" data-k="pay_clear_default">Clear default</button>
-  <button class="btn block" type="button" data-close data-k="done">Done</button>
 </div>
 
 <div class="sheet" id="sh-pay-invoice" role="dialog" aria-modal="true" aria-labelledby="pay-invoice-title">
@@ -3228,7 +3237,7 @@ activation_topup:"Top up",activation_pay_advance:"Pay in advance",
 pay_bundle_activated:"Bundle activated",pay_bundle_ready:"Your bundle is now active and ready to use.",pay_bundle_home:"Go back to home page",pay_saved_card:"Saved card",pay_saved_account:"Saved account",pay_save_account:"Save account",pay_sham_account:"Sham Cash account number",pay_sham_account_error:"Enter a 16-digit Sham Cash account number.",pay_otp_title:"Confirm with OTP",pay_otp_prompt:"Enter the verification code to confirm your payment.",pay_paymera_otp_demo:"Demo. Enter any 6-digit code.",pay_sham_five_demo:"Demo. Enter any 5-digit code.",pay_sham_five_invalid:"Enter the 5-digit code.",pay_next:"Continue",
 pay_copy_txn:"Copy transaction ID",pay_txn_copied:"Transaction ID copied.",pay_txn_copy_failed:"Couldn’t copy the transaction ID.",
 pay_credit_usage:"Credit limit usage",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_date:"Invoice number and date",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Please pay the overdue invoice(s) as well. They’ve been selected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
-pay_current_balance:"Current cycle balance",pay_due_status:"Due",pay_required:"Required",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
+pay_debug_add_due:"Add due bill",pay_debug_add_overdue:"Add overdue bill",pay_debug_due_added:"Due bill added to this line.",pay_debug_overdue_added:"Overdue bill added to this line.",pay_no_saved_methods:"No saved payment methods.",pay_due_status:"Due",pay_required:"Required",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
 pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
 pay_latest_invoice:"Latest invoice",
 pay_history_completed:"Completed",pay_this_month:"This month",pay_issued:"Issued invoices",
@@ -3279,7 +3288,7 @@ activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدم
 pay_bundle_activated:"تم تفعيل الباقة",pay_bundle_ready:"باقتك مفعّلة الآن وجاهزة للاستخدام.",pay_bundle_home:"العودة إلى الصفحة الرئيسية",pay_saved_card:"بطاقة محفوظة",pay_saved_account:"حساب محفوظ",pay_save_account:"حفظ الحساب",pay_sham_account:"رقم حساب شام كاش",pay_sham_account_error:"أدخل رقم حساب شام كاش المكوّن من 16 خانة.",pay_otp_title:"التأكيد برمز التحقق",pay_otp_prompt:"أدخل رمز التحقق لتأكيد دفعتك.",pay_paymera_otp_demo:"تجريبي. أدخل أي رمز من 6 أرقام.",pay_sham_five_demo:"تجريبي. أدخل أي رمز من 5 أرقام.",pay_sham_five_invalid:"أدخل الرمز المكوّن من 5 أرقام.",pay_next:"متابعة",
 pay_copy_txn:"نسخ معرّف العملية",pay_txn_copied:"تم نسخ معرّف العملية.",pay_txn_copy_failed:"تعذّر نسخ معرّف العملية.",
 pay_credit_usage:"استهلاك الحد الائتماني",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_date:"رقم الفاتورة وتاريخها",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"عليك دفع الفواتير المتأخرة أيضاً. تم تحديدها تلقائياً.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
-pay_current_balance:"الرصيد الجاري للدورة الحالية",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
+pay_debug_add_due:"إضافة فاتورة مستحقة",pay_debug_add_overdue:"إضافة فاتورة متأخرة",pay_debug_due_added:"أُضيفت فاتورة مستحقة لهذا الخط.",pay_debug_overdue_added:"أُضيفت فاتورة متأخرة لهذا الخط.",pay_no_saved_methods:"لا توجد وسائل دفع محفوظة.",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
 pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
 pay_latest_invoice:"آخر فاتورة",
 pay_history_completed:"مكتملة",pay_this_month:"هذا الشهر",pay_issued:"الفواتير الصادرة",
@@ -8390,7 +8399,13 @@ function renderManagedPaymentMethods() {
   const list = $('pay-managed-list');
   list.replaceChildren();
   $('pay-method-count').textContent = fmtN(profile.items.length) + ' / ' + fmtN(MAX_SAVED_METHODS);
-  $('pay-clear-default').disabled = !profile.defaultId;
+  $('pay-clear-default').hidden = !profile.defaultId;
+  if (!profile.items.length) {
+    const empty = document.createElement('p');
+    empty.className = 'sd';
+    empty.textContent = T('pay_no_saved_methods');
+    list.append(empty);
+  }
   const update = () => {
     paymentMethodsByOwner[owner] = profile;
     paymentSelection = undefined;
@@ -8417,13 +8432,13 @@ function renderManagedPaymentMethods() {
     actions.className = 'pay-managed-actions';
     const makeDefault = document.createElement('button');
     makeDefault.type = 'button';
-    makeDefault.className = 'linklike';
+    makeDefault.className = 'chip';
     makeDefault.textContent = T('pay_make_default');
-    makeDefault.disabled = item.id === profile.defaultId;
+    makeDefault.hidden = item.id === profile.defaultId;
     makeDefault.onclick = () => { profile.defaultId = item.id; update(); };
     const remove = document.createElement('button');
     remove.type = 'button';
-    remove.className = 'linklike';
+    remove.className = 'chip pay-remove-method';
     remove.textContent = T('pay_remove_method');
     remove.onclick = () => {
       profile.items = profile.items.filter(saved => saved.id !== item.id);
@@ -10548,6 +10563,25 @@ function issuedInvoices() {
   const paid = new Set(paymentHistory.filter(entry => entry.line === line).flatMap(entry => entry.invoices));
   return bills.map(bill => ({...bill,paid:bill.openingPaid || paid.has(bill.id)}));
 }
+function addDebugInvoice(overdue) {
+  if (!S.authed || paymentSegment() !== 'bill') return;
+  const line = currentLineKey();
+  const type = b4LineType();
+  issuedInvoices();
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const date = new Date(Date.UTC(year, month - (overdue ? 2 : 1), 21)).toISOString().slice(0,10);
+  const dueDate = new Date(Date.UTC(year, month, now.getDate() + (overdue ? -1 : 7))).toISOString().slice(0,10);
+  const id = 'INV-' + date.slice(0,7).replace('-','') + '-' + line.slice(-4) + '-D' + crypto.randomUUID().slice(0,8).toUpperCase();
+  invoiceLedger[line].push({id,date,dueDate,amount:DEMO_INVOICE_AMOUNTS[type][overdue ? 1 : 0]});
+  savePayments();
+  $('btn-bill-expand').setAttribute('aria-expanded','true');
+  closeOverlays().then(() => {
+    payTab('bill');
+    toast(T(overdue ? 'pay_debug_overdue_added' : 'pay_debug_due_added'));
+  });
+}
 function outstandingInvoices() {
   return issuedInvoices().filter(invoice => !invoice.paid);
 }
@@ -10555,12 +10589,13 @@ function billCycleLabel(date) {
   return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', {month:'long',year:'numeric',timeZone:'UTC'})
     .format(new Date(date + 'T12:00:00Z'));
 }
-function billDueDate(date) {
-  const [year,month] = date.split('-').map(Number);
+function billDueDate(bill) {
+  if (bill.dueDate) return bill.dueDate;
+  const [year,month] = bill.date.split('-').map(Number);
   return new Date(Date.UTC(year, month + 1, 0)).toISOString().slice(0, 10);
 }
 function isOverdueBill(bill, now = new Date()) {
-  const end = billDueDate(bill.date);
+  const end = billDueDate(bill);
   const [year, month, day] = end.split('-').map(Number);
   return now >= new Date(year, month - 1, day + 1);
 }
@@ -10597,12 +10632,14 @@ function renderBillLines() {
   const balance = currentCycleBalance(type, now);
   const creditLimit = DEMO_CREDIT_LIMITS[type];
   const usage = creditLimit ? balance / creditLimit : 0;
-  $('pay-credit-percent').textContent = new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en', {style:'percent',maximumFractionDigits:1}).format(usage);
+  const creditNumber = new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en', {useGrouping:false});
+  const creditValues = creditNumber.format(balance) + '/' + creditNumber.format(creditLimit || 0);
+  $('pay-credit-values').textContent = creditValues;
+  $('pay-credit-meter').setAttribute('aria-valuetext', creditValues);
   $('pay-credit-meter').value = Math.min(usage * 100, 100);
   $('pay-credit-meter').setAttribute('aria-label', T('pay_credit_usage'));
   $('pay-credit-warning').hidden = usage <= 1;
   $('pay-credit-usage').classList.toggle('is-over', usage > 1);
-  $('pay-current-amount').textContent = fmtN(balance);
   $('pay-bill-cycle-text').textContent = T('pay_next_cycle') + ' · ' + hDate(nextCycle);
   const expand = $('btn-bill-expand');
   expand.hidden = !bills.length;
@@ -10632,7 +10669,7 @@ function renderBillLines() {
       else excludedInvoices.add(bill.id);
       syncBillPayment(bills);
     });
-    const due = billDueDate(bill.date);
+    const due = billDueDate(bill);
     const status = required ? T('pay_overdue') + ' · ' + T('pay_required') : T('pay_due_status');
     const badge = `<small class="bill-status${required ? ' bill-overdue' : ''}">${status}</small>`;
     row.append(input);
@@ -10743,8 +10780,11 @@ function renderPaymentHistoryTab() {
   const hasBills = paymentSegment() === 'bill';
   const showBills = hasBills && payHistoryView === 'bills';
   $('pay-history-filter').hidden = !hasBills;
-  $('pay-history-bills').setAttribute('aria-pressed', String(showBills));
-  $('pay-history-payments').setAttribute('aria-pressed', String(!showBills));
+  for (const [id, active] of [['pay-history-bills',showBills], ['pay-history-payments',!showBills]]) {
+    const chip = $(id);
+    chip.classList.toggle('on', active);
+    chip.setAttribute('aria-pressed', String(active));
+  }
   $('pay-history-list').hidden = showBills;
   $('pay-history-invoices').hidden = !showBills;
   if (!showBills) { renderPaymentHistory(); return; }
@@ -10788,7 +10828,7 @@ function openPayInvoice(bill) {
   const rows = [
     [T('pay_invoice_date'), bill.id + ' · ' + hDate(bill.date)],
     [T('pay_invoice_period'), hDate(start) + ' – ' + hDate(end)],
-    [T('pay_due'), hDate(billDueDate(bill.date))],
+    [T('pay_due'), hDate(billDueDate(bill))],
     [T('pay_invoice_status'), T(bill.paid ? 'pay_paid' : 'pay_unpaid')],
     [T('pay_invoice_total'), fmtN(bill.amount) + ' ' + T('syp')]
   ];
@@ -10855,7 +10895,7 @@ function drawInvoicePage(bill, number) {
   row('Line number', number, 'رقم الخط', 380);
   row('Invoice number and date', bill.id + ' · ' + iso(bill.date), 'رقم الفاتورة وتاريخها', 440);
   row('Billed period', iso(start) + ' – ' + iso(end), 'مدة الفاتورة', 500);
-  row('Due date', iso(billDueDate(bill.date)), 'تاريخ الاستحقاق', 560);
+  row('Due date', iso(billDueDate(bill)), 'تاريخ الاستحقاق', 560);
   row('Status', bill.paid ? 'Paid / مدفوعة' : 'Unpaid / غير مدفوعة', 'الحالة', 620);
   rule(682, '#006771', 4);
   row('Billed charges', 'Amount / SYP', 'الرسوم المفوترة', 740, true);
@@ -13050,6 +13090,9 @@ function startMvpDebugDeviceLimit() {
   showScreen('scr-login');
 }
 function ucOpenMenu() {
+  $('uc-bill-scenarios').hidden = !S.authed || paymentSegment() !== 'bill';
+  $('uc-add-due-bill').onclick = () => addDebugInvoice(false);
+  $('uc-add-overdue-bill').onclick = () => addDebugInvoice(true);
   var lt = ucLineType();
   var list = UCASE_META.filter(function (m) { return m.lineTypes.indexOf(lt) >= 0; });
   var groups = [], seen = {};
