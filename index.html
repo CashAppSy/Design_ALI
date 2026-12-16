@@ -1945,14 +1945,17 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
 #pay-credit-usage{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--glass-brd);text-align:start;font-size:var(--f-cap)}
 #pay-credit-values{white-space:nowrap}
-#pay-credit-usage > div,.pay-method-heading,.pay-managed-method{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pay-credit-usage > div,.pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pay-credit-meter{display:block;width:100%;height:8px;margin-top:5px}
 #pay-credit-meter::-webkit-meter-bar{background:var(--glass-deep);border:0}
 #pay-credit-meter::-webkit-meter-optimum-value{background:var(--btn-bg)}
 #pay-credit-usage.is-over #pay-credit-meter::-webkit-meter-optimum-value{background:#b66924}
 #pay-credit-warning{margin:6px 0 0;color:var(--ink);font-weight:700}
-#pay-history-filter{display:flex;gap:8px;margin-bottom:12px}
-#pay-history-filter .chip{flex:1;justify-content:center;min-width:0}
+#pay-history-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+#pay-history-filter .chip{width:100%;justify-content:center;gap:7px;min-height:44px;padding-inline:8px;white-space:nowrap;backdrop-filter:none}
+#pay-history-filter .chip:not(.on){background:var(--glass);color:var(--ink-soft)}
+#pay-history-filter .chip.on{font-weight:800}
+#pay-history-filter .chip svg{width:16px;height:16px;flex:none}
 #pay-history-invoices .pay-invoice{width:100%;box-shadow:none}
 #pay-history-invoices .pay-bill-tag{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin:4px 0;padding:3px 8px;border-radius:var(--r-pill);background:#d7f0e2;color:#195435;font-size:12px;font-weight:800}
 #pay-history-invoices .pay-bill-tag.unpaid{background:#fae8c5;color:#694213}
@@ -1962,11 +1965,18 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #pay-invoice-details .v{white-space:normal;overflow-wrap:anywhere}
 #sh-pay-methods{gap:10px}
 #pay-managed-list{display:grid;gap:8px;overflow:auto;scrollbar-width:none;min-height:0}
-.pay-managed-method{flex-wrap:wrap;gap:8px;padding:12px;border:1px solid var(--glass-brd);border-radius:14px;background:var(--glass-deep);font-weight:700}
-.pay-managed-method small{display:table;margin-top:4px;padding:2px 8px;border-radius:var(--r-pill);background:var(--btn-bg);color:var(--btn-fg);font-weight:700}
-.pay-managed-actions{display:flex;flex-wrap:wrap;gap:6px;max-width:100%}
-.pay-managed-actions .chip{min-height:36px;padding:0 10px;font-size:12px}
+.pay-managed-method{display:grid;gap:5px;padding:10px;border:1px solid var(--glass-brd);border-radius:14px;background:var(--glass-deep);font-weight:700}
+.pay-managed-heading{display:flex;align-items:center;gap:6px}
+.pay-managed-method small{padding:2px 7px;border-radius:var(--r-pill);background:var(--btn-bg);color:var(--btn-fg);font-weight:700}
+.pay-managed-actions{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center;gap:5px}
+.pay-managed-actions bdi,.pay-managed-actions .chip{white-space:nowrap;font-size:clamp(10px,3.3vw,12px)}
+.pay-managed-actions .chip{justify-content:center;min-height:38px;padding:0 7px;backdrop-filter:none}
 .pay-managed-actions .pay-remove-method{background:#fae3e1;border-color:#edc4bf;color:#7a2d28}
+@media (max-width:340px){
+  #sh-pay-methods{padding-inline:14px}
+  .pay-managed-method{padding-inline:8px}
+  .pay-managed-actions .chip{padding-inline:5px}
+}
 #pay-clear-default{margin-top:4px}
 #uc-bill-scenarios{display:flex;flex-wrap:wrap;gap:8px}
 #uc-bill-scenarios[hidden]{display:none}
@@ -2600,8 +2610,14 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
         <section id="pane-payment-history" hidden aria-labelledby="pay-history-title">
           <h2 id="pay-history-title" class="sr" data-k="pay_history_title">Payment history</h2>
           <div id="pay-history-filter" role="group" aria-labelledby="pay-history-title">
-            <button class="chip" type="button" id="pay-history-payments" data-k="pay_payments">Payments</button>
-            <button class="chip" type="button" id="pay-history-bills" data-k="pay_bills">Bills</button>
+            <button class="chip" type="button" id="pay-history-payments">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18m-14 5h4"/></svg>
+              <span data-k="pay_payments">Payments</span>
+            </button>
+            <button class="chip" type="button" id="pay-history-bills">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zm8 0v5h4m-9 5h6m-6 4h6"/></svg>
+              <span data-k="pay_bills">Bills</span>
+            </button>
           </div>
           <div id="pay-history-list" class="pay-invoices"></div>
           <div id="pay-history-invoices" class="pay-invoices" hidden></div>
@@ -8417,12 +8433,13 @@ function renderManagedPaymentMethods() {
   for (const item of profile.items.slice().sort((a,b) => b.savedAt - a.savedAt)) {
     const row = document.createElement('div');
     row.className = 'pay-managed-method';
-    const name = document.createElement('span');
+    const name = document.createElement('div');
+    name.className = 'pay-managed-heading';
     const provider = METHODS.find(method => method.id === item.provider);
-    name.textContent = B(provider.n) + ' ';
+    name.textContent = B(provider.n);
     const suffix = document.createElement('bdi');
     suffix.textContent = '•••• ' + item.suffix;
-    name.append(suffix);
+    suffix.dir = 'ltr';
     if (item.id === profile.defaultId) {
       const status = document.createElement('small');
       status.textContent = T('pay_default');
@@ -8434,7 +8451,7 @@ function renderManagedPaymentMethods() {
     makeDefault.type = 'button';
     makeDefault.className = 'chip';
     makeDefault.textContent = T('pay_make_default');
-    makeDefault.hidden = item.id === profile.defaultId;
+    makeDefault.disabled = item.id === profile.defaultId;
     makeDefault.onclick = () => { profile.defaultId = item.id; update(); };
     const remove = document.createElement('button');
     remove.type = 'button';
@@ -8445,7 +8462,7 @@ function renderManagedPaymentMethods() {
       if (profile.defaultId === item.id) profile.defaultId = null;
       update();
     };
-    actions.append(makeDefault, remove);
+    actions.append(suffix, makeDefault, remove);
     row.append(name, actions);
     list.append(row);
   }
