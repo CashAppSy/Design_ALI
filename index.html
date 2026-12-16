@@ -1971,7 +1971,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 .pay-managed-actions{display:grid;grid-template-columns:minmax(0,1fr) max-content max-content;align-items:center;gap:5px}
 .pay-managed-actions bdi,.pay-managed-actions .chip{white-space:nowrap;font-size:clamp(10px,3.3vw,12px)}
 .pay-managed-actions .chip{justify-content:center;min-height:38px;padding:0 7px;backdrop-filter:none}
-.pay-managed-actions .pay-remove-method{background:#fae3e1;border-color:#edc4bf;color:#7a2d28}
+.pay-managed-actions .pay-remove-method{grid-column:3;background:#fae3e1;border-color:#edc4bf;color:#7a2d28}
 @media (max-width:340px){
   #sh-pay-methods{padding-inline:14px}
   .pay-managed-method{padding-inline:8px}
@@ -8475,7 +8475,7 @@ function renderManagedPaymentMethods() {
     makeDefault.type = 'button';
     makeDefault.className = 'chip';
     makeDefault.textContent = T('pay_make_default');
-    makeDefault.disabled = item.id === profile.defaultId;
+    makeDefault.hidden = item.id === profile.defaultId;
     makeDefault.onclick = () => { profile.defaultId = item.id; update(); };
     const remove = document.createElement('button');
     remove.type = 'button';
