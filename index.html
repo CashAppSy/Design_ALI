@@ -1990,6 +1990,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #pay-account-amount{width:100%;min-height:52px;margin-top:8px;text-align:center;font-size:22px;font-weight:800}
 #pay-method-sec #btn-pay{margin-top:12px}
 #sh-provider-checkout{height:min(610px,calc(100dvh - 70px));max-height:calc(100% - 60px);padding:0;background:#0d133b;border-color:#353d5d;overflow:hidden}
+#sh-provider-checkout.is-otp{height:min(460px,calc(100dvh - 70px))}
 #provider-frame{display:block;width:100%;height:100%;min-height:0;border:0}
 #sh-sham-checkout{padding:14px 20px 24px}
 .sham-heading,.sham-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -2002,10 +2003,24 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #sham-resend:disabled{opacity:.7}
 #dlg-receipt{top:var(--receipt-center,50%);translate:0 -50%;max-height:var(--receipt-max-height,calc(100% - 32px));padding:24px;gap:12px}
 .receipt-content{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
-.receipt-content .alert-ic{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 8px;border-radius:50%;background:var(--hero);box-shadow:0 10px 24px color-mix(in srgb,var(--btn-bg) 35%,transparent)}
 #rc-t{margin:4px 0}
 .rc-amt{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0}
-#rc-words,#rc-note{margin:8px 0 12px;color:var(--ink-soft)}
+#dlg-subok{top:50%;translate:0 -50%}
+#dlg-subok .sd{margin:0 0 30px}
+#dlg-subok .success-confetti{color:var(--btn-fg);margin:10px 0 12px}
+#dlg-subok .success-check,#dlg-receipt .success-check{display:grid;place-items:center;width:48px;height:48px;border:2px solid color-mix(in srgb,var(--btn-bg) 50%,transparent);border-radius:50%;color:var(--btn-bg);margin:0 auto 6px}
+#dlg-receipt .receipt-content{padding-top:12px}
+#rc-dismiss{position:absolute;z-index:1;top:19px;inset-inline-end:19px;width:48px;height:48px}
+#rc-dismiss svg{width:24px;height:24px}
+#dlg-receipt #rc-body .k{flex:0 1 43%;text-align:start}
+#dlg-receipt #rc-body .v{flex:1;text-align:end;overflow-wrap:anywhere}
+#dlg-receipt .rc-amt{margin-bottom:16px}
+#sh-sham-checkout [hidden]{display:none!important}
+#sham-account{width:100%;margin:6px 0 12px}
+#sham-account-step label{display:block}
+#sham-save-option{font-size:var(--f-cap)}
+#sham-save-option input{accent-color:var(--btn-bg)}
+#methods .method .mt small{display:block;color:var(--ink-soft);font-weight:500}
 #rc-body{width:100%;padding:0 16px;text-align:start}
 #rc-body .kv{align-items:flex-start;font-size:var(--f-cap);padding:10px 0}
 #rc-body .v{min-width:0;overflow-wrap:anywhere}
@@ -2840,8 +2855,15 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   </div>
   <p class="sd" id="sham-note"></p>
   <form id="sham-form" autocomplete="off">
-    <div class="otp6" id="sham-otp" role="group" aria-labelledby="sham-note" dir="ltr"></div>
-    <p class="cap" data-k="pay_sham_demo">Demo only. Any 6-digit code works. No SMS is sent.</p>
+    <div id="sham-account-step">
+      <label for="sham-account" data-k="pay_sham_account">Sham Cash account number</label>
+      <input id="sham-account" class="imp-field num" inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000">
+      <label id="sham-save-option"><input id="sham-save" type="checkbox"> <span data-k="pay_save_account">Save account</span></label>
+    </div>
+    <div id="sham-otp-step" hidden>
+      <div class="otp6" id="sham-otp" role="group" aria-labelledby="sham-note" dir="ltr"></div>
+      <p class="cap" data-k="pay_sham_five_demo">Demo. Enter any 5-digit code.</p>
+    </div>
     <p id="sham-error" class="login-err" role="alert"></p>
     <button class="btn block" id="sham-confirm" type="submit" data-k="pay_confirm">Confirm payment</button>
     <div class="sham-actions">
@@ -2855,11 +2877,11 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <button class="icobtn" id="subok-close" type="button" aria-label="Close" data-close>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
-  <span class="alert-ic" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg>
-  </span>
-  <p class="st title" id="subok-t" data-k="subok_t">Activated Successfully</p>
-  <p class="sd body" id="subok-d"></p>
+  <svg class="success-confetti" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26l5-16 12 12-17 5a.7.7 0 0 1-1-1Zm4-10 8 8m-10-3 5 5m6-16c0-3 6-1 6-5m0 9c1-3 4-2 5-4m-9 5 2 2m4 0 2 1m-13-9-1-4m6-2 1 1"/></svg>
+  <span class="success-check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span>
+  <p class="st title" id="subok-t" data-k="pay_bundle_activated">Bundle activated</p>
+  <p class="sd body" id="subok-d" data-k="pay_bundle_ready">Your bundle is now active and ready to use.</p>
+  <button class="btn block" id="subok-home" type="button" data-close data-k="pay_bundle_home">Go back to home page</button>
 </div>
 
 
@@ -2993,12 +3015,13 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 
 <!-- IMPORTED: RECEIPT -->
 <div class="dlg" id="dlg-receipt" role="dialog" aria-modal="true" aria-labelledby="rc-t">
+  <button class="icobtn" id="rc-dismiss" type="button" aria-label="Close" data-close>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
   <div class="receipt-content">
-    <span class="alert-ic" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span>
+    <span class="success-check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span>
     <h2 class="st" id="rc-t" data-k="rcpt_t">Payment receipt</h2>
     <p class="rc-amt" id="rc-amount"></p>
-    <p class="cap" id="rc-words"></p>
-    <p class="sd" id="rc-note"></p>
     <div class="rcard" id="rc-body"></div>
   </div>
   <div class="receipt-actions">
@@ -3150,6 +3173,7 @@ activation_active:"Already active",activation_active_body:"Sorry, you can’t ac
 activation_balance:"Not enough balance",activation_balance_body:"Sorry, you can’t complete this action.\nPlease top up your balance and try again.",
 activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can’t complete this action.\nPlease make a payment on your account and try again.",
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
+pay_bundle_activated:"Bundle activated",pay_bundle_ready:"Your bundle is now active and ready to use.",pay_bundle_home:"Go back to home page",pay_saved_card:"Saved card",pay_saved_account:"Saved account",pay_save_account:"Save account",pay_sham_account:"Sham Cash account number",pay_sham_account_error:"Enter a 16-digit Sham Cash account number.",pay_otp_title:"Confirm with OTP",pay_otp_prompt:"Enter the verification code to confirm your payment.",pay_paymera_otp_demo:"Demo. Enter any 6-digit code.",pay_sham_five_demo:"Demo. Enter any 5-digit code.",pay_sham_five_invalid:"Enter the 5-digit code.",pay_next:"Continue",
 pay_current_balance:"Current cycle balance",pay_due_status:"Due",pay_required:"Required",pay_overdue_note:"Overdue bills are included in this payment.",pay_overdue_advance:"Pay overdue + advance",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
 pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
 pay_latest_invoice:"Latest invoice",
@@ -3198,6 +3222,7 @@ activation_active:"مفعّلة بالفعل",activation_active_body:"عذراً
 activation_balance:"الرصيد غير كافٍ",activation_balance_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى شحن رصيدك والمحاولة مجدداً.",
 activation_credit:"تم بلوغ الحد الائتماني",activation_credit_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى تسديد دفعة على حسابك والمحاولة مجدداً.",
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
+pay_bundle_activated:"تم تفعيل الباقة",pay_bundle_ready:"باقتك مفعّلة الآن وجاهزة للاستخدام.",pay_bundle_home:"العودة إلى الصفحة الرئيسية",pay_saved_card:"بطاقة محفوظة",pay_saved_account:"حساب محفوظ",pay_save_account:"حفظ الحساب",pay_sham_account:"رقم حساب شام كاش",pay_sham_account_error:"أدخل رقم حساب شام كاش المكوّن من 16 خانة.",pay_otp_title:"التأكيد برمز التحقق",pay_otp_prompt:"أدخل رمز التحقق لتأكيد دفعتك.",pay_paymera_otp_demo:"تجريبي. أدخل أي رمز من 6 أرقام.",pay_sham_five_demo:"تجريبي. أدخل أي رمز من 5 أرقام.",pay_sham_five_invalid:"أدخل الرمز المكوّن من 5 أرقام.",pay_next:"متابعة",
 pay_current_balance:"الرصيد الجاري للدورة الحالية",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_overdue_note:"تشمل هذه الدفعة الفواتير المتأخرة.",pay_overdue_advance:"سداد المتأخرات ودفعة مقدّمة",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
 pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
 pay_latest_invoice:"آخر فاتورة",
@@ -8273,14 +8298,25 @@ function renderAmtChips() {
 function renderMethods() {
   const host = $('methods');
   host.replaceChildren();
+  const saved = savedPaymentMethods();
+  if (S.useSavedMethod && !saved[S.method]) S.useSavedMethod = false;
   for (const method of METHODS) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'method card' + (S.method === method.id ? ' on' : '');
-    button.innerHTML = `<img class="pay-brand" alt="" width="44" height="44" src="${PAY_METHOD_ICONS[method.id]}"><span class="mt">${B(method.n)}</span><span class="radio" aria-hidden="true"></span>`;
-    button.setAttribute('aria-pressed', S.method === method.id);
-    button.onclick = () => { S.method = method.id; renderMethods(); host.children[METHODS.indexOf(method)].focus(); };
-    host.append(button);
+    for (const useSaved of saved[method.id] ? [false,true] : [false]) {
+      const button = document.createElement('button');
+      const selected = S.method === method.id && Boolean(S.useSavedMethod) === useSaved;
+      button.type = 'button';
+      button.className = 'method card' + (selected ? ' on' : '');
+      button.innerHTML = `<img class="pay-brand" alt="" width="44" height="44" src="${PAY_METHOD_ICONS[method.id]}"><span class="mt">${B(method.n)}${useSaved ? `<small>${T(method.id === 'paymera' ? 'pay_saved_card' : 'pay_saved_account')} <bdi>•••• ${saved[method.id]}</bdi></small>` : ''}</span><span class="radio" aria-hidden="true"></span>`;
+      button.setAttribute('aria-pressed', String(selected));
+      button.onclick = () => {
+        S.method = method.id;
+        S.useSavedMethod = useSaved;
+        const index = [...host.children].indexOf(button);
+        renderMethods();
+        host.children[index].focus();
+      };
+      host.append(button);
+    }
   }
 }
 
@@ -8736,8 +8772,8 @@ function openBundleActivationError(outcome, name) {
     openHistory();
   });
 }
-function openBundleActivationSuccess(name) {
-  $('subok-d').textContent = T('subok_body').replace('{name}', () => name);
+function openBundleActivationSuccess() {
+  $('subok-home').onclick = () => goTab('home');
   $('subok-close').setAttribute('aria-label', T('close'));
   openSheet($('dlg-subok'));
 }
@@ -8926,7 +8962,7 @@ function openBundle(bd, onActivated) {
       if (!S.activeBundle) S.activeBundle = { id: 'sub', days: 30 };
       renderBundles();
       renderHistory();
-      openBundleActivationSuccess(B(bd.n));
+      openBundleActivationSuccess();
     });
   };
 }
@@ -9000,7 +9036,7 @@ function openService(svc) {
         return;
       }
       if (lt !== 'Postpaid') S.balance -= price;
-      openBundleActivationSuccess(B(svc.n));
+      openBundleActivationSuccess();
     });
   };
 }
@@ -9608,7 +9644,11 @@ function bindPay() {
     syncBillPayment();
   };
   $('sham-logo').src = PAY_METHOD_ICONS.shamcash;
-  const boxes = Array.from({length:6}, (_, i) => {
+  $('sham-account').oninput = event => {
+    const digits = arToLatin(event.target.value).replace(/\D/g,'').slice(0,16);
+    event.target.value = digits.match(/.{1,4}/g)?.join(' ') || '';
+  };
+  const boxes = Array.from({length:5}, (_, i) => {
     const field = document.createElement('input');
     field.className = 'otp';
     field.inputMode = 'numeric';
@@ -9628,14 +9668,27 @@ function bindPay() {
     event.preventDefault();
     const transaction = pendingPayment;
     if (!transaction || transaction.method !== 'shamcash' || $('sham-confirm').disabled) return;
-    if (!boxes.every(box => box.value)) {
-      $('sham-error').textContent = T('pay_otp_invalid');
-      boxes.find(box => !box.value).focus();
+    if (!$('sham-account-step').hidden) {
+      const account = arToLatin($('sham-account').value).replace(/\D/g,'');
+      if (account.length !== 16) {
+        $('sham-error').textContent = T('pay_sham_account_error');
+        $('sham-account').focus();
+        return;
+      }
+      transaction.shamSuffix = account.slice(-4);
+      transaction.saveSham = $('sham-save').checked;
+      $('sham-account').value = '';
+      showShamOtp(transaction.shamSuffix);
+      return;
+    }
+    if (!boxes.every(box => /^\d$/.test(box.value))) {
+      $('sham-error').textContent = T('pay_sham_five_invalid');
+      boxes.find(box => !/^\d$/.test(box.value)).focus();
       return;
     }
     $('sham-error').textContent = '';
     setPaymentBusy($('sham-confirm'), true);
-    paymentConfirmTimer = setTimeout(() => completePayment(transaction), RM.on ? 80 : 850);
+    paymentConfirmTimer = setTimeout(() => completePayment(transaction, transaction.saveSham ? transaction.shamSuffix : ''), RM.on ? 80 : 850);
   };
   $('btn-rc-close').addEventListener('click', event => {
     if (event.currentTarget.dataset.home === 'true') goTab('home');
@@ -10313,7 +10366,7 @@ function placeSegPill(seg, pill, btn) {
 }
 const PAY_STORAGE = 'zain_demo_payments_v1';
 let paymentHistory = [];
-let savedTestCard = false;
+let paymentMethodsByOwner = {};
 const excludedInvoices = new Set();
 let pendingPayment = null;
 let paymentConfirmTimer;
@@ -10321,10 +10374,16 @@ let shamResendTimer;
 try {
   const saved = JSON.parse(localStorage.getItem(PAY_STORAGE) || '{}');
   if (Array.isArray(saved.history)) paymentHistory = saved.history;
-  savedTestCard = saved.savedTestCard === true;
+  paymentMethodsByOwner = saved.methods || {};
+  if (saved.savedTestCard === true && !paymentMethodsByOwner['']) paymentMethodsByOwner[''] = {paymera:'1111'};
 } catch {}
+function savedPaymentMethods() {
+  const owner = paymentMethodsByOwner[normNum(AUTH.number || '')] || {};
+  // Keep only the display suffix for each demo method.
+  return Object.fromEntries(METHODS.flatMap(({id}) => /^\d{4}$/.test(owner[id] || '') ? [[id,owner[id]]] : []));
+}
 function savePayments() {
-  try { localStorage.setItem(PAY_STORAGE, JSON.stringify({history:paymentHistory,savedTestCard})); } catch {}
+  try { localStorage.setItem(PAY_STORAGE, JSON.stringify({history:paymentHistory,methods:paymentMethodsByOwner})); } catch {}
 }
 function paymentSegment() { return b4LineType() === 'Prepaid' ? 'recharge' : 'bill'; }
 const DEMO_INVOICE_AMOUNTS = {Postpaid:[12500,14800],ADSL:[18000,18000],Speed:[9900,11900]};
@@ -10377,11 +10436,8 @@ function syncBillPayment(bills = outstandingInvoices()) {
   $('bill-lines').querySelectorAll('input:not(:disabled)').forEach(input => {
     input.checked = !advance && !excludedInvoices.has(input.value);
   });
-  const billLabel = advance > 0 && overdue.length ? 'pay_overdue_advance'
-    : advance > 0 || !bills.length ? 'activation_pay_advance' : 'pay_segment_pay';
-  const label = T(isBill ? billLabel : 'pay_now');
   const button = $('btn-pay');
-  button.dataset.payLabel = isBill && amount > 0 ? label + ' · ' + fmtN(amount) + ' ' + T('syp') : label;
+  button.dataset.payLabel = T(isBill ? 'pay_segment_pay' : 'pay_now');
   if (button.classList.contains('activation-pending')) return;
   button.textContent = button.dataset.payLabel;
   button.disabled = isBill && amount <= 0;
@@ -10441,33 +10497,18 @@ function paymentPlanName(type) {
   return type === 'Prepaid' ? T('prepaid') : type;
 }
 function paymentReceipt(entry, number) {
-  const plan = paymentPlanName(entry.planType || b4LineType(number));
+  const cycles = entry.invoices.map(id => {
+    const match = /^INV-(\d{4})(0[1-9]|1[0-2])-/.exec(id);
+    return match ? billCycleLabel(match[1] + '-' + match[2] + '-01') : id;
+  });
   const rows = [
     [T(Number.isFinite(entry.paidAt) ? 'rcpt_date' : 'pay_receipt_date'), paymentDate(entry, true)],
-    [T('pay_plan'), plan]
+    [T('pay_billing_cycles'), cycles.join(LANG === 'ar' ? '، ' : ', ') || '—'],
+    [T('rcpt_txn'), entry.id || '—'],
+    [T('method'), B(METHODS.find(method => method.id === entry.method)?.n)],
+    [T('pay_receipt_line'), number]
   ];
-  if (entry.invoices.length) {
-    const cycles = entry.invoices.map(id => {
-      const match = /^(INV-)(\d{4})(0[1-9]|1[0-2])-/.exec(id);
-      return match ? billCycleLabel(match[2] + '-' + match[3] + '-01') : id;
-    });
-    rows.push([T('pay_billing_cycles'), cycles.join(LANG === 'ar' ? '، ' : ', ')]);
-    rows.push([T('pay_issued'), entry.invoices.join(', ')]);
-  } else rows.push([T('pay_bill_mode'), paymentKindLabel(entry.kind)]);
-  if (entry.advance > 0 && entry.invoices.length) {
-    rows.push([T('activation_pay_advance'), fmtN(entry.advance) + ' ' + T('syp')]);
-  }
-  rows.push([T('pay_receipt_line'), number]);
-  if (entry.id) {
-    rows.push([T('pay_receipt_number'), 'RC-' + entry.id.slice(0,8).toUpperCase()]);
-    rows.push([T('rcpt_txn'), entry.id]);
-  }
-  rows.push([T('method'), B(METHODS.find(method => method.id === entry.method)?.n)]);
-  rows.push([T('pay_receipt_channel'), T('pay_app')]);
-  return {
-    id:entry.id, title:T('rcpt_t'), sub:T('pay_receipt_ready'),
-    amount:fmtN(entry.amount) + ' ' + T('syp'), words:wordsCur(entry.amount), rows
-  };
+  return {id:entry.id, title:T('rcpt_t'), amount:fmtN(entry.amount) + ' ' + T('syp'), rows};
 }
 const PAY_HISTORY_ICONS = {
   recharge:'<path d="M12 3v10m-5-4 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
@@ -10552,6 +10593,7 @@ function impRenderPaySeg() {
   $('pane-payment-history').hidden = !isHistory;
   $('pay-method-sec').hidden = isHistory;
   renderBillLines();
+  renderMethods();
   renderPaymentHistory();
   syncPayPending();
   placeSegPill($('pay-seg'), $('pay-segpill'), $(isHistory ? 'seg-history' : 'seg-payment'));
@@ -10562,6 +10604,7 @@ function payTab(seg) {
   impRenderPaySeg();
 }
 function paymentPreviewDocument(transaction) {
+  const saved = Boolean(transaction.savedSuffix);
   return `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Paymera</title><style>
     *{box-sizing:border-box}body{margin:0;background:linear-gradient(#10163f,#090d28);color:#fff;font:14px/1.5 system-ui,sans-serif}
@@ -10573,6 +10616,8 @@ function paymentPreviewDocument(transaction) {
     dd{margin:0;font-weight:800}label{display:block}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
     input:not([type=checkbox]){width:100%;margin-top:5px;height:50px;padding:0 13px;border:1px solid #48506f;border-radius:13px;font:inherit;font-weight:700;color:white;background:#1a203f}
     input:focus-visible,button:focus-visible{outline:2px solid #2dde83;outline-offset:1px}
+    h2{font-size:20px;margin:12px 0 6px}.otp-prompt{font-size:14px;margin-bottom:12px}
+    #paymera-otp{text-align:center;letter-spacing:.34em;font-size:20px}
     p{margin:5px 0;font-size:12px}.stored{margin:12px 0}.warning{min-height:17px;color:#ffadad}
     button{position:relative;overflow:hidden;width:100%;height:50px;margin-top:9px;border:0;border-radius:14px;background:#21c562;color:#0b2412;font:inherit;font-weight:800;cursor:pointer}
     button[type=button]{color:#e0e5f7;background:#23294d}[hidden]{display:none!important}
@@ -10586,11 +10631,10 @@ function paymentPreviewDocument(transaction) {
     }
   </style><main><div class="grab"></div>
     <header><img src="${PAY_METHOD_ICONS.paymera}" width="38" height="38" alt=""><div><h1>Paymera</h1><span class="secure muted">${T('pay_secure')}</span></div><span class="badge muted">${LANG === 'ar' ? 'تجريبي' : 'Demo'}</span></header>
-    <dl><div class="row"><dt>${T('amount')}</dt><dd><bdi>${new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en-US',{minimumFractionDigits:2}).format(transaction.amount)}</bdi></dd></div>
+    <dl id="payment-summary" ${saved ? 'hidden' : ''}><div class="row"><dt>${T('amount')}</dt><dd><bdi>${new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en-US',{minimumFractionDigits:2}).format(transaction.amount)}</bdi></dd></div>
     <div class="row"><dt>${T('pay_currency')}</dt><dd>${T('pay_currency_name')}</dd></div></dl>
     <form id="checkout" autocomplete="off">
-      <label class="stored" ${savedTestCard ? '' : 'hidden'}><input id="use-saved" type="checkbox" ${savedTestCard ? 'checked' : ''}> ${T('pay_use_saved_card')} •••• 1111</label>
-      <div id="card-entry" ${savedTestCard ? 'hidden' : ''}>
+      <div id="card-entry" ${saved ? 'hidden' : ''}>
         <label>${T('cards_num')} <input id="card" inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000"></label>
         <p class="muted">${T('pay_use_test_card')}</p>
         <div class="fields">
@@ -10599,8 +10643,15 @@ function paymentPreviewDocument(transaction) {
         </div>
         <label class="stored"><input id="save-test-card" type="checkbox"> ${T('pay_save_test_card')}</label>
       </div>
+      <div id="paymera-otp-step" ${saved ? '' : 'hidden'}>
+        <h2>${T('pay_otp_title')}</h2>
+        <p class="muted otp-prompt">${T('pay_otp_prompt')}</p>
+        ${saved ? `<p class="muted">${T('pay_saved_card')} <bdi>•••• ${transaction.savedSuffix}</bdi></p>` : ''}
+        <input id="paymera-otp" inputmode="numeric" dir="ltr" maxlength="6" placeholder="− − − − − −" aria-label="${T('pay_otp_title')}">
+        <p class="muted">${T('pay_paymera_otp_demo')}</p>
+      </div>
       <p class="warning" id="error" role="alert"></p>
-      <button id="submit" type="submit"><span class="label">${T('pay_now')}</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button id="submit" type="submit"><span class="label">${T(saved ? 'pay_confirm' : 'pay_now')}</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button type="button" id="cancel">${T('cancel')}</button>
     </form>
   </main><script>
@@ -10608,18 +10659,38 @@ function paymentPreviewDocument(transaction) {
     const send=(type,saveCard=false)=>parent.postMessage({type,id:${JSON.stringify(transaction.id)},saveCard},'*');
     byId('cancel').onclick=()=>send('zain-payment-cancel');
     document.addEventListener('keydown',event=>{if(event.key==='Escape')send('zain-payment-cancel');});
-    byId('use-saved').onchange=event=>{byId('card-entry').hidden=event.target.checked;};
+    const numeric = value => value.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15)).replace(/\\D/g,'');
+    let needsOtp = ${saved};
+    let saveCard = false;
+    if (needsOtp) byId('paymera-otp').focus();
     byId('checkout').onsubmit=event=>{
       event.preventDefault();
-      const saved=byId('use-saved').checked;
-      if(!saved&&(byId('card').value.replace(/\\D/g,'')!=='4111111111111111'||byId('expiry').value!=='12/30'||!/^\\d{3}$/.test(byId('cvv').value))){
-        byId('error').textContent=${JSON.stringify(T('pay_use_test_card')).replace(/</g,'\\u003c')};
+      const error = byId('error');
+      error.textContent='';
+      if (!needsOtp) {
+        if (numeric(byId('card').value)!=='4111111111111111'||numeric(byId('expiry').value)!=='1230'||numeric(byId('cvv').value).length!==3) {
+          error.textContent=${JSON.stringify(T('pay_use_test_card')).replace(/</g,'\\u003c')};
+          return;
+        }
+        saveCard = byId('save-test-card').checked;
+        byId('checkout').reset();
+        byId('card-entry').hidden = true;
+        byId('payment-summary').hidden = true;
+        byId('paymera-otp-step').hidden = false;
+        byId('submit').querySelector('.label').textContent = ${JSON.stringify(T('pay_confirm'))};
+        needsOtp = true;
+        send('zain-payment-otp');
+        byId('paymera-otp').focus();
         return;
       }
-      byId('error').textContent='';
+      if (numeric(byId('paymera-otp').value).length !== 6) {
+        error.textContent=${JSON.stringify(T('pay_otp_invalid'))};
+        return;
+      }
+      if (byId('submit').disabled) return;
       byId('submit').disabled=true;
       byId('submit').setAttribute('aria-busy','true');
-      setTimeout(()=>send('zain-payment-confirm',!saved&&byId('save-test-card').checked), matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 850);
+      setTimeout(()=>send('zain-payment-confirm',saveCard), matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 850);
     };
   <\/script></html>`;
 }
@@ -10631,6 +10702,19 @@ function setPaymentBusy(button, busy) {
   else button.removeAttribute('aria-label');
   button.innerHTML = busy ? '<span class="activation-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
     : button.dataset.payLabel || T('pay_confirm');
+}
+function showShamOtp(suffix) {
+  const boxes = [...$('sham-otp').children];
+  clearBoxes(boxes);
+  $('sham-note').textContent = T('pay_sham_note').replace('{number}', '•••• ' + suffix);
+  $('sham-account-step').hidden = true;
+  $('sham-otp-step').hidden = false;
+  $('sham-resend').hidden = false;
+  $('sham-error').textContent = '';
+  $('sham-confirm').dataset.payLabel = T('pay_confirm');
+  setPaymentBusy($('sham-confirm'), false);
+  startShamResend();
+  setTimeout(() => { if (openEl === $('sh-sham-checkout')) boxes[0].focus(); }, 180);
 }
 function startShamResend() {
   clearInterval(shamResendTimer);
@@ -10654,7 +10738,8 @@ function startPayment() {
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
   const transaction = {
     id: crypto.randomUUID(), line:currentLineKey(), number:String(S.lines[S.curLine]).replace(/[^\d+ -]/g,''),
-    kind, method:S.method, amount, advance, planType:b4LineType(),
+    kind, method:S.method, amount, advance, savedSuffix:S.useSavedMethod ? savedPaymentMethods()[S.method] : undefined,
+    owner:normNum(AUTH.number || ''),
     invoices:invoices.map(bill => bill.id), loginAt:mvpSessionLoginAt, date:new Date().toISOString().slice(0,10)
   };
   setPaymentBusy($('btn-pay'), true);
@@ -10665,17 +10750,21 @@ function startPayment() {
     }
     setPaymentBusy($('btn-pay'), false);
     if (transaction.method === 'shamcash') {
-      const boxes = [...$('sham-otp').children];
-      clearBoxes(boxes);
-      const digits = transaction.number.replace(/\D/g,'');
-      $('sham-note').textContent = T('pay_sham_note').replace('{number}', digits.slice(0,4) + ' ••• ' + digits.slice(-3));
+      $('sham-account').value = '';
+      $('sham-save').checked = false;
       $('sham-error').textContent = '';
+      $('sham-account-step').hidden = Boolean(transaction.savedSuffix);
+      $('sham-otp-step').hidden = true;
+      $('sham-resend').hidden = true;
+      $('sham-note').textContent = '';
+      $('sham-confirm').dataset.payLabel = T('pay_next');
       setPaymentBusy($('sham-confirm'), false);
       openSheet($('sh-sham-checkout'));
-      startShamResend();
-      setTimeout(() => { if (openEl === $('sh-sham-checkout')) boxes[0].focus(); }, 180);
+      if (transaction.savedSuffix) showShamOtp(transaction.savedSuffix);
+      else setTimeout(() => { if (openEl === $('sh-sham-checkout')) $('sham-account').focus(); }, 180);
       return;
     }
+    $('sh-provider-checkout').classList.toggle('is-otp', Boolean(transaction.savedSuffix));
     $('provider-frame').srcdoc = paymentPreviewDocument(transaction);
     openSheet($('sh-provider-checkout'));
   }, RM.on ? 60 : 750);
@@ -10694,18 +10783,22 @@ window.addEventListener('message', event => {
       event.source !== $('provider-frame').contentWindow || event.origin !== 'null' ||
       event.data?.id !== transaction.id) return;
   if (event.data.type === 'zain-payment-cancel') closeOverlays();
-  if (event.data.type === 'zain-payment-confirm') completePayment(transaction, event.data.saveCard === true);
+  if (event.data.type === 'zain-payment-otp') $('sh-provider-checkout').classList.add('is-otp');
+  if (event.data.type === 'zain-payment-confirm') completePayment(transaction, event.data.saveCard === true ? '1111' : '');
 });
-function completePayment(transaction, saveCard = false) {
+function completePayment(transaction, savedSuffix = '') {
   if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt) return;
   closeOverlays();
   // Ignore a stale confirmation if any selected invoice was already paid.
   const paid = new Set(paymentHistory.filter(entry => entry.line === transaction.line).flatMap(entry => entry.invoices));
   if (transaction.invoices.some(id => paid.has(id))) { impRenderPaySeg(); return; }
-  const {loginAt,number,...entry} = transaction;
+  const {loginAt,number,owner,savedSuffix:usedSavedMethod,shamSuffix,saveSham,...entry} = transaction;
   const receiptEntry = {...entry, paidAt:Date.now()};
   paymentHistory.unshift(receiptEntry);
-  savedTestCard ||= transaction.method === 'paymera' && saveCard;
+  if (/^\d{4}$/.test(savedSuffix)) {
+    paymentMethodsByOwner[owner] = {...savedPaymentMethods(), [transaction.method]:savedSuffix};
+    S.useSavedMethod = true;
+  }
   savePayments();
   if (transaction.line === currentLineKey() && transaction.kind === 'recharge') S.balance += transaction.amount;
   if (transaction.line === currentLineKey()) {
@@ -10731,9 +10824,8 @@ window.addEventListener('resize', fitPaymentReceipt);
 window.addEventListener('scroll', fitPaymentReceipt, {passive:true});
 function showReceipt(o, success = false) {
   $('rc-t').textContent = success ? T('payok_t') : o.title;
+  $('rc-dismiss').setAttribute('aria-label', T('close'));
   $('rc-amount').textContent = o.amount;
-  $('rc-words').textContent = o.words;
-  $('rc-note').textContent = o.sub;
   const close = $('btn-rc-close');
   close.dataset.home = String(success);
   close.textContent = T(success ? 'pay_home' : 'close');
@@ -10815,8 +10907,7 @@ function drawReceiptPage(receipt) {
   }
   const afterTitle = write(receipt.title, 228, '700 49px Zain, Arial, sans-serif', '#153237', 60, true);
   const afterAmount = write(receipt.amount, afterTitle + 6, '700 62px Zain, Arial, sans-serif', '#153237', 72, true);
-  const afterWords = write(receipt.words, afterAmount + 8, '32px Zain, Arial, sans-serif', '#435d61', 42, true);
-  let y = write(receipt.sub, afterWords + 6, '30px Zain, Arial, sans-serif', '#435d61', 40, true) + 35;
+  let y = afterAmount + 35;
   for (const [label, value] of receipt.rows) {
     y = write(label, y, '27px Zain, Arial, sans-serif', '#435d61', 31);
     y = write(value, y + 2, '700 32px Zain, Arial, sans-serif', '#153237', 39) + 10;
@@ -12280,7 +12371,7 @@ function openHomeBundleDetail(b) {
   if (act) act.onclick = () => runBundleActivation(act, () => {
     if (b.ucase && b.insufBal) { openInsuf(); return; }
     if (b.ucase && b.repeatCreates) ucRepeat(b);
-    openBundleActivationSuccess(uBundleName(b));
+    openBundleActivationSuccess();
   });
   /* v88: >4 usage rows -> scrollable frame showing 4 rows + half of the 5th (v87's quarter peek showed only glyph tops under the fade), with a light bottom fade while more content sits below */
   (function () {
