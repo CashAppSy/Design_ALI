@@ -1945,13 +1945,9 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-hero{padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
 #bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 #pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
-#pay-credit-usage{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--glass-brd);text-align:start;font-size:var(--f-cap)}
-#pay-credit-values{white-space:nowrap}
+#pay-credit-usage{position:relative;margin:16px 0 0;padding-block:14px;padding-inline:14px 42px;border:1px solid var(--glass-brd);border-radius:18px;background:color-mix(in srgb,var(--glass) 55%,transparent);text-align:start;font-size:var(--f-cap)}
+#pay-credit-values{white-space:nowrap;color:var(--ink);font-size:clamp(19px,6vw,26px);font-weight:900}
 #pay-credit-usage > div,.pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#pay-credit-meter{display:block;width:100%;height:8px;margin-top:5px}
-#pay-credit-meter::-webkit-meter-bar{background:var(--glass-deep);border:0}
-#pay-credit-meter::-webkit-meter-optimum-value{background:var(--btn-bg)}
-#pay-credit-usage.is-over #pay-credit-meter::-webkit-meter-optimum-value{background:#b66924}
 #pay-credit-warning{margin:6px 0 0;color:var(--ink);font-weight:700}
 #pay-history-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
 #pay-history-filter .chip{width:100%;justify-content:center;gap:7px;min-height:44px;padding-inline:8px;white-space:nowrap;backdrop-filter:none}
@@ -1984,8 +1980,11 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #uc-bill-scenarios[hidden]{display:none}
 #uc-bill-scenarios .chip{flex:1;justify-content:center}
 #bill-details{margin-top:16px;text-align:start}
-#btn-bill-expand{display:grid;place-items:center;width:38px;height:38px;margin:12px auto 0;border-radius:50%;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink)}
-#btn-bill-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
+.bill-payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:0 0 16px;padding:0;min-width:0}
+.bill-payment-options label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:1px solid var(--glass-brd);border-radius:var(--r-pill);background:var(--glass-deep);color:var(--ink);font-weight:800;text-align:center;cursor:pointer}
+.bill-payment-options label:has(input:checked){background:var(--btn-bg);color:var(--btn-fg);border-color:transparent}
+.bill-payment-options label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+#pay-no-outstanding{margin:0;padding:4px 0;text-align:start;color:var(--ink-soft)}
 #tab-pay .home-sec{margin-top:18px}
 #methods .method{padding:12px 16px;margin-bottom:8px}
 #methods .method.on{background:var(--glass-deep);border-color:color-mix(in srgb,var(--btn-bg) 55%,transparent)}
@@ -2027,7 +2026,6 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 }
 #pay-bill-count{font-size:var(--f-cap);text-align:center;color:var(--ink-soft);margin:0 0 18px}
 #pay-account-amount{width:100%;min-height:52px;margin-top:8px;text-align:center;font-size:22px;font-weight:800}
-#pay-method-sec #btn-pay{margin-top:12px}
 #sh-provider-checkout{height:min(610px,calc(100dvh - 70px));max-height:calc(100% - 60px);padding:0;background:#0d133b;border-color:#353d5d;overflow:hidden}
 #sh-provider-checkout.is-otp{height:min(460px,calc(100dvh - 70px))}
 #provider-frame{display:block;width:100%;height:100%;min-height:0;border:0}
@@ -2090,7 +2088,6 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #tab-pay .method.on .radio{border-color:var(--btn-bg);background:var(--btn-bg)}
 #tab-pay .method.on .radio::after{background:#fff;width:10px;height:10px}
 #tab-pay .method:focus-visible,#pay-hero .chip:focus-visible{outline:3px solid color-mix(in srgb,var(--btn-bg) 55%,transparent);outline-offset:2px}
-#btn-pay{margin-top:16px;box-shadow:0 12px 28px color-mix(in srgb,var(--btn-bg) 40%,transparent)}
 .pay-history-empty{text-align:center;padding:34px 26px 30px}
 .pay-history-empty .phe-t{font-size:17px;font-weight:800;color:var(--ink);margin:14px 0 6px}
 .pay-history-empty .phe-s{font-size:14px;line-height:1.55;color:var(--ink-soft);margin:0 auto 18px;max-width:280px}
@@ -2321,9 +2318,6 @@ input:focus{transform:scale(1.01)}
 /* hero + section entrance (matches app mRise language) */
 #pay-hero,#bill-hero{animation:mRise .42s cubic-bezier(.16,1,.3,1) both}
 #tab-pay .home-sec{animation:mRise .42s cubic-bezier(.16,1,.3,1) .07s both}
-#btn-pay{animation:mRise .42s cubic-bezier(.16,1,.3,1) .14s both;
-  transition:transform .14s ease-out,box-shadow .25s,opacity .2s}
-#btn-pay:active{transform:scale(.975);box-shadow:0 6px 16px color-mix(in srgb,var(--btn-bg) 34%,transparent)}
 
 /* amount + chips */
 #pay-hero .amt,#bill-hero .amt{animation:payAmtIn .38s cubic-bezier(.16,1,.3,1) both}
@@ -2371,7 +2365,7 @@ input:focus{transform:scale(1.01)}
 .pay-history-empty .pay-history-icon{animation:payFloat 3.2s ease-in-out infinite}
 
 @media (prefers-reduced-motion: reduce){
-  #pay-hero,#bill-hero,#tab-pay .home-sec,#btn-pay,#pay-hero .amt,#bill-hero .amt,
+  #pay-hero,#bill-hero,#tab-pay .home-sec,#pay-hero .amt,#bill-hero .amt,
   #pay-hero .amtchips .chip.on,#tab-pay .method.on .radio::after,
   #pay-history-filter .chip.on,#pay-history-invoices .pay-invoice,
   #pay-history-list .pay-history-row,#pay-managed-list .pay-managed-method,
@@ -2400,7 +2394,6 @@ input:focus{transform:scale(1.01)}
 #tab-pay .method .mt small{font-size:13px;margin-top:1px}
 #pay-hero .amt{margin:0 0 6px}
 #tab-pay .method{padding:11px 16px;margin-bottom:8px}
-#btn-pay{margin-top:12px;min-height:54px;border-radius:99px;font-size:17px;font-weight:800}
 </style>
 
 <style id="usage-corner-v273">
@@ -2580,80 +2573,6 @@ document.addEventListener("pointerdown",function(e){
 }
 </style>
 
-<style id="bill-expand-v290">
-/* v290 Amount-due expand in app motion language */
-#btn-bill-expand svg{transition:transform .42s cubic-bezier(.32,.72,.24,1)}
-#btn-bill-expand{transition:transform .15s ease-out,background .2s}
-#btn-bill-expand:active{transform:scale(.92)}
-#bill-details{overflow:hidden}
-#bill-details .bd-in{animation:bdRise .45s cubic-bezier(.32,.72,.24,1) both}
-#bill-details .bd-in:nth-child(2){animation-delay:.06s}
-@keyframes bdRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){
-  #btn-bill-expand svg{transition:none}
-  #bill-details .bd-in{animation:none}
-}
-</style>
-
-<style id="credit-bar-v291">
-/* v291 credit limit bar redesign: glass track, gradient fill, end knob, remaining caption */
-#pay-credit-usage{
-  margin-top:16px;padding:14px 16px 12px;border-radius:18px;
-  border:1px solid var(--glass-brd);
-  background:color-mix(in srgb,var(--glass) 55%,transparent);
-  text-align:start;
-}
-#pay-credit-usage>div:first-child{
-  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-}
-#pay-credit-usage>div:first-child span{
-  font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  color:color-mix(in srgb,var(--ink) 62%,transparent);
-}
-#pay-credit-usage>div:first-child strong{
-  font-size:15px;font-weight:800;color:var(--ink);white-space:nowrap;
-}
-#pay-credit-meter{
-  -webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;
-  margin-top:11px;border:none;border-radius:99px;overflow:visible;
-  background:color-mix(in srgb,var(--ink) 9%,transparent);
-  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 12%,transparent);
-}
-#pay-credit-meter::-webkit-meter-bar{
-  height:10px;border:none;border-radius:99px;
-  background:color-mix(in srgb,var(--ink) 9%,transparent);
-}
-#pay-credit-meter::-webkit-meter-optimum-value,
-#pay-credit-meter::-webkit-meter-suboptimum-value,
-#pay-credit-meter::-webkit-meter-even-less-good-value{
-  border-radius:99px;
-  background:linear-gradient(90deg,#c3d534,#23aeb7);
-  box-shadow:0 2px 8px color-mix(in srgb,#23aeb7 45%,transparent);
-  transition:width .7s cubic-bezier(.32,.72,.24,1);
-}
-#pay-credit-meter::-moz-meter-bar{
-  border-radius:99px;background:linear-gradient(90deg,#c3d534,#23aeb7);
-}
-#pay-credit-caption{
-  margin-top:9px;font-size:12.5px;font-weight:600;color:var(--ink-soft);
-  display:flex;justify-content:space-between;gap:10px;
-}
-#pay-credit-caption b{font-weight:800;color:var(--ink)}
-@media (prefers-reduced-motion: reduce){
-  #pay-credit-meter::-webkit-meter-optimum-value{transition:none}
-}
-</style>
-
-<style id="credit-bar-solid-v292">
-/* v292 credit bar fill: solid brand teal, no gradient */
-#pay-credit-meter::-webkit-meter-optimum-value,
-#pay-credit-meter::-webkit-meter-suboptimum-value,
-#pay-credit-meter::-webkit-meter-even-less-good-value{
-  background:#23aeb7;
-}
-#pay-credit-meter::-moz-meter-bar{background:#23aeb7}
-</style>
-
 <style id="manage-color-v293">
 /* v293 Manage = same colour as PAYMENT METHOD label */
 #pay-manage-methods{color:color-mix(in srgb,var(--ink) 62%,transparent)}
@@ -2687,9 +2606,21 @@ document.addEventListener("pointerdown",function(e){
 #sh-debug-payment .debug-payment-summary{display:flex;flex-direction:column;gap:6px;text-align:center;padding:16px;margin:4px 0 14px}
 #sh-debug-payment .debug-payment-summary strong{font-size:23px}
 #sh-debug-payment .sham-heading{align-items:center}
-#methods .pay-saved-heading{font-size:13px;font-weight:600;color:var(--ink-soft);margin:2px 0 0}
-#methods .pay-saved-actions{display:flex;flex-direction:column;gap:8px}
-#tab-pay #methods .pay-saved-action{min-height:68px;padding:11px 16px}
+#methods .pay-saved-panel{display:grid;gap:9px;padding:12px;border-radius:var(--r-lg);background:color-mix(in srgb,var(--glass) 46%,transparent)}
+#methods .pay-saved-header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#methods .pay-saved-heading{font-size:var(--f-head);font-weight:800;color:var(--ink)}
+#methods .pay-saved-actions{display:grid;gap:8px}
+#tab-pay #methods .pay-saved-action{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,max-content);align-items:center;gap:10px;min-height:68px;padding:11px 12px;background:var(--glass-deep);border-radius:14px}
+#methods .pay-saved-action .mt{display:grid;gap:1px;min-width:0;overflow-wrap:anywhere}
+#methods .pay-saved-action .pay-saved-last4{font-weight:800;white-space:nowrap}
+#methods .pay-saved-action small .pay-saved-last4{font-weight:500}
+#methods .pay-saved-provider{color:var(--ink-soft);font-size:var(--f-cap);font-weight:700;text-align:end;max-width:16ch;line-height:1.15}
+@media(max-width:340px){
+  #methods .pay-saved-panel{padding:8px}
+  #tab-pay #methods .pay-saved-action{padding-inline:8px;gap:7px}
+  #methods .pay-saved-action .pay-brand{width:34px;height:34px}
+  #methods .pay-saved-provider{max-width:9ch}
+}
 #methods .pay-action-chevron{display:grid;place-items:center;flex:none;color:var(--ink-soft);width:22px;height:24px}
 [dir="rtl"] #methods .pay-action-chevron{transform:rotate(180deg)}
 #methods .method:disabled{cursor:wait;opacity:.72}
@@ -3218,24 +3149,34 @@ document.addEventListener("pointerdown",function(e){
             <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"></span></p>
             <div id="pay-credit-usage">
               <div><span data-k="pay_credit_usage">Credit limit usage</span><strong><bdi id="pay-credit-values" class="num" dir="ltr"></bdi></strong></div>
-              <meter id="pay-credit-meter" min="0" max="100" aria-label="Credit limit usage"></meter>
+              <button class="pm-credit-info" id="pay-credit-info" type="button" aria-labelledby="pay-credit-info-label">
+                <span aria-hidden="true">!</span><span class="sr" id="pay-credit-info-label" data-k="pay_credit_info">What is the credit limit?</span>
+              </button>
               <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
             </div>
-            <div id="bill-details" hidden>
+            <div id="bill-details">
+              <fieldset class="bill-payment-options">
+                <legend class="sr" data-k="pay_bill_mode">Payment type</legend>
+                <label>
+                  <input type="radio" class="sr" name="bill-payment-mode" id="pay-mode-due" aria-controls="pay-invoices-pane" checked>
+                  <span data-k="pay_due_amount">Pay Due Amount</span>
+                </label>
+                <label>
+                  <input type="radio" class="sr" name="bill-payment-mode" id="pay-mode-custom" aria-controls="pay-account-pane">
+                  <span data-k="custom_ph">Custom amount</span>
+                </label>
+              </fieldset>
               <div id="pay-invoices-pane">
                 <h2 class="micro" data-k="pay_billing_cycles">Billing cycles due</h2>
                 <div id="bill-lines" class="pay-invoices"></div>
                 <p id="pay-bill-count" aria-live="polite"></p>
+                <p id="pay-no-outstanding" class="sd" data-k="pay_no_invoices" hidden>No outstanding invoices.</p>
               </div>
-              <div id="pay-account-pane">
-                <label for="pay-account-amount" class="micro" data-k="activation_pay_advance">Pay in advance</label>
+              <div id="pay-account-pane" hidden>
+                <label for="pay-account-amount" class="micro" data-k="custom_ph">Custom amount</label>
                 <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="pay_enter_amount" placeholder="Enter amount">
               </div>
             </div>
-            <button type="button" id="btn-bill-expand" aria-expanded="false" aria-controls="bill-details">
-              <span class="sr" data-k="pay_bill_details">Billing details</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-            </button>
           </div>
         </div>
         <section id="pane-payment-history" hidden aria-labelledby="pay-history-title">
@@ -3256,9 +3197,17 @@ document.addEventListener("pointerdown",function(e){
         <div class="home-sec" id="pay-method-sec">
           <div class="pay-method-heading">
             <p class="micro" data-k="method">Payment method</p>
-            <button type="button" class="linklike" id="pay-manage-methods" data-k="pay_manage_methods" hidden>Manage</button>
           </div>
-          <div id="methods"></div>
+          <div id="methods">
+            <div class="pay-provider-actions" id="pay-provider-actions"></div>
+            <section class="pay-saved-panel" id="pay-saved-panel" hidden aria-labelledby="pay-saved-heading">
+              <div class="pay-saved-header">
+                <h3 class="pay-saved-heading" id="pay-saved-heading" data-k="pay_manage_title">Saved payment methods</h3>
+                <button type="button" class="linklike" id="pay-manage-methods" data-k="pay_manage_methods">Manage</button>
+              </div>
+              <div class="pay-saved-actions" id="pay-saved-actions"></div>
+            </section>
+          </div>
         </div>
       </div>
     </section>
@@ -3594,6 +3543,10 @@ document.addEventListener("pointerdown",function(e){
       <label for="sham-account" data-k="pay_sham_account">Sham Cash account number</label>
       <input id="sham-account" class="imp-field num" inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000">
       <label class="pay-save-option" id="sham-save-option"><input id="sham-save" type="checkbox"><span class="pso-tx"><span data-k="pay_save_account">Save account</span><small data-k="pay_save_account_sub">Pay faster next time, no typing.</small></span></label>
+      <div class="pay-name-field" id="sham-name-field" hidden>
+        <label for="sham-payment-name" data-k="pay_account_name">Account name (optional)</label>
+        <input class="imp-field pm-name-input" id="sham-payment-name" maxlength="32" dir="auto">
+      </div>
     </div>
     <div id="sham-otp-step" hidden>
       <div class="otp6" id="sham-otp" role="group" aria-labelledby="sham-note" dir="ltr"></div>
@@ -3909,13 +3862,13 @@ activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can�
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
 pay_bundle_activated:"Bundle activated",pay_bundle_ready:"Your bundle is now active and ready to use.",pay_bundle_home:"Go back to home page",pay_saved_card:"Saved card",pay_saved_account:"Saved account",pay_save_account:"Save account",pay_sub_paymera:"Pay by card",pay_sub_shamcash:"Pay from your wallet",pay_save_account_sub:"Pay faster next time, no typing.",pay_sham_account:"Sham Cash account number",pay_sham_account_error:"Enter a 16-digit Sham Cash account number.",pay_otp_title:"Confirm with OTP",pay_otp_prompt:"Enter the verification code to confirm your payment.",pay_paymera_otp_demo:"Demo. Enter any 6-digit code.",pay_sham_five_demo:"Demo. Enter any 5-digit code.",pay_sham_five_invalid:"Enter the 5-digit code.",pay_next:"Continue",
 pay_copy_txn:"Copy transaction ID",pay_txn_copied:"Transaction ID copied.",pay_txn_copy_failed:"Couldn’t copy the transaction ID.",
-pay_credit_usage:"Credit limit usage",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_number:"Invoice number",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Please pay the overdue invoice(s) as well. They’ve been selected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
+pay_credit_usage:"Current balance / Credit limit",pay_credit_info:"What is the credit limit?",pay_due_by:"Due by",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_number:"Invoice number",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Please pay the overdue invoice(s) as well. They’ve been selected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
 pay_debug_add_due:"Add due bill",pay_debug_add_overdue:"Add overdue bill",pay_debug_due_added:"Due bill added to this line.",pay_debug_overdue_added:"Overdue bill added to this line.",pay_no_saved_methods:"No saved payment methods.",pay_due_status:"Due",pay_required:"Required",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
 pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
 pay_latest_invoice:"Latest invoice",
 pay_history_completed:"Completed",pay_this_month:"This month",pay_issued:"Issued invoices",
 pay_issued_on:"Issued",pay_selected_total:"Selected total",pay_select_all:"Select all",pay_deselect_all:"Clear selection",
-pay_bill_mode:"Payment type",pay_select_invoices:"Select invoices",pay_custom_payment:"Pay a custom amount",pay_account_payment:"Account payment",
+pay_bill_mode:"Payment type",pay_due_amount:"Pay Due Amount",pay_select_invoices:"Select invoices",pay_custom_payment:"Pay a custom amount",pay_account_payment:"Account payment",
 pay_receipt_date:"Date",pay_receipt_line:"Line number",
 pay_receipt_pdf:"Download PDF receipt",pay_receipt_pdf_failed:"Couldn’t create the PDF receipt. Try again.",
 pay_no_invoices:"No outstanding invoices.",pay_no_history:"No payments for this line yet.",pay_no_history_sub:"Recharges and bill payments for this line will appear here.",pay_invoice_payment:"Invoice payment",
@@ -3923,7 +3876,7 @@ pay_provider_demo:"Demo checkout. No money will be charged.",pay_demo_done:"Demo
 pay_data_line:"Data",
 b_no_line_offers:"No bundles are available for this line.",
 pay_sham_preview:"This window previews the handoff to the Sham Cash app.",
-pay_use_test_card:"Demo card: 4111 1111 1111 followed by any four digits. Use expiry 12/30 and a 3-digit CVV.",pay_use_saved_card:"Use saved test card",pay_save_test_card:"Save test card",
+pay_use_test_card:"Demo card: 4111 1111 1111 followed by any four digits. Use expiry 12/30 and a 3-digit CVV.",pay_use_saved_card:"Use saved test card",pay_save_test_card:"Save test card",pay_card_name:"Card name (optional)",pay_account_name:"Account name (optional)",pay_rename_method:"Edit name",pay_unnamed_card:"My Paymera Card {number}",pay_unnamed_account:"My {provider} Account {number}",pay_via_provider:"Pay via {provider}",pay_with_provider:"Pay with {provider}",
 lang_r:"Language",theme_r:"Theme",theme_l:"Light",theme_d:"Dark",theme_mode:"Mode",theme_dark:"Dark mode",theme_dark_s:"Easier on the eyes at night",notif_r:"Notifications",notif_v:"On",
 help_r:"Help & support",about_r:"About Zain Syria",out_r:"Sign out",
 bal_l:"Current balance",valid_l:"Valid for",renews_l:"Renews",
@@ -3960,13 +3913,13 @@ activation_credit:"تم بلوغ الحد الائتماني",activation_credit_
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
 pay_bundle_activated:"تم تفعيل الباقة",pay_bundle_ready:"باقتك مفعّلة الآن وجاهزة للاستخدام.",pay_bundle_home:"العودة إلى الصفحة الرئيسية",pay_saved_card:"بطاقة محفوظة",pay_saved_account:"حساب محفوظ",pay_save_account:"حفظ الحساب",pay_sub_paymera:"الدفع بالبطاقة",pay_sub_shamcash:"الدفع من محفظتك",pay_save_account_sub:"ادفع أسرع في المرة القادمة دون كتابة.",pay_sham_account:"رقم حساب شام كاش",pay_sham_account_error:"أدخل رقم حساب شام كاش المكوّن من 16 خانة.",pay_otp_title:"التأكيد برمز التحقق",pay_otp_prompt:"أدخل رمز التحقق لتأكيد دفعتك.",pay_paymera_otp_demo:"تجريبي. أدخل أي رمز من 6 أرقام.",pay_sham_five_demo:"تجريبي. أدخل أي رمز من 5 أرقام.",pay_sham_five_invalid:"أدخل الرمز المكوّن من 5 أرقام.",pay_next:"متابعة",
 pay_copy_txn:"نسخ معرّف العملية",pay_txn_copied:"تم نسخ معرّف العملية.",pay_txn_copy_failed:"تعذّر نسخ معرّف العملية.",
-pay_credit_usage:"استهلاك الحد الائتماني",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_number:"رقم الفاتورة",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"عليك دفع الفواتير المتأخرة أيضاً. تم تحديدها تلقائياً.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
+pay_credit_usage:"الرصيد الجاري / الحد الائتماني",pay_credit_info:"ما هو حد الائتمان؟",pay_due_by:"يستحق في",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_number:"رقم الفاتورة",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"عليك دفع الفواتير المتأخرة أيضاً. تم تحديدها تلقائياً.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
 pay_debug_add_due:"إضافة فاتورة مستحقة",pay_debug_add_overdue:"إضافة فاتورة متأخرة",pay_debug_due_added:"أُضيفت فاتورة مستحقة لهذا الخط.",pay_debug_overdue_added:"أُضيفت فاتورة متأخرة لهذا الخط.",pay_no_saved_methods:"لا توجد وسائل دفع محفوظة.",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
 pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
 pay_latest_invoice:"آخر فاتورة",
 pay_history_completed:"مكتملة",pay_this_month:"هذا الشهر",pay_issued:"الفواتير الصادرة",
 pay_issued_on:"تاريخ الإصدار",pay_selected_total:"إجمالي الفواتير المحددة",pay_select_all:"تحديد الكل",pay_deselect_all:"إلغاء التحديد",
-pay_bill_mode:"نوع الدفع",pay_select_invoices:"تحديد الفواتير",pay_custom_payment:"دفع مبلغ مخصص",pay_account_payment:"دفعة على الحساب",
+pay_bill_mode:"نوع الدفع",pay_due_amount:"دفع المبلغ المستحق",pay_select_invoices:"تحديد الفواتير",pay_custom_payment:"دفع مبلغ مخصص",pay_account_payment:"دفعة على الحساب",
 pay_receipt_date:"التاريخ",pay_receipt_line:"رقم الخط",
 pay_receipt_pdf:"تنزيل الإيصال PDF",pay_receipt_pdf_failed:"تعذّر إنشاء إيصال PDF. حاول مجدداً.",
 pay_no_invoices:"لا توجد فواتير مستحقة.",pay_no_history:"لا توجد مدفوعات لهذا الخط بعد.",pay_no_history_sub:"ستظهر هنا عمليات الشحن ودفع الفواتير لهذا الخط.",pay_invoice_payment:"دفع فاتورة",
@@ -3974,7 +3927,7 @@ pay_provider_demo:"دفع تجريبي. لن يُخصم أي مبلغ.",pay_demo
 pay_data_line:"بيانات",
 b_no_line_offers:"لا توجد باقات متاحة لهذا الخط.",
 pay_sham_preview:"تحاكي هذه النافذة التحويل إلى تطبيق شام كاش.",
-pay_use_test_card:"البطاقة التجريبية: 4111 1111 1111 ثم أي أربعة أرقام. استخدم تاريخ الانتهاء 12/30 ورمز أمان من 3 أرقام.",pay_use_saved_card:"استخدام البطاقة التجريبية المحفوظة",pay_save_test_card:"حفظ البطاقة التجريبية",
+pay_use_test_card:"البطاقة التجريبية: 4111 1111 1111 ثم أي أربعة أرقام. استخدم تاريخ الانتهاء 12/30 ورمز أمان من 3 أرقام.",pay_use_saved_card:"استخدام البطاقة التجريبية المحفوظة",pay_save_test_card:"حفظ البطاقة التجريبية",pay_card_name:"اسم البطاقة (اختياري)",pay_account_name:"اسم الحساب (اختياري)",pay_rename_method:"تعديل الاسم",pay_unnamed_card:"بطاقتي في بيميرا {number}",pay_unnamed_account:"حسابي في {provider} {number}",pay_via_provider:"الدفع عبر {provider}",pay_with_provider:"الدفع باستخدام {provider}",
 lang_r:"اللغة",theme_r:"المظهر",theme_l:"فاتح",theme_d:"داكن",theme_mode:"الوضع",theme_dark:"الوضع الداكن",theme_dark_s:"أسهل على العينين ليلاً",notif_r:"الإشعارات",notif_v:"مفعّلة",
 help_r:"المساعدة والدعم",about_r:"عن زين سوريا",out_r:"تسجيل الخروج",
 bal_l:"الرصيد الحالي",valid_l:"الصلاحية",renews_l:"يتجدد",
@@ -9158,11 +9111,13 @@ function syncPaymentMethodActions() {
   });
 }
 function renderMethods() {
-  const host = $('methods');
-  host.replaceChildren();
+  const providers = $('pay-provider-actions');
+  const savedActions = $('pay-saved-actions');
+  providers.replaceChildren();
+  savedActions.replaceChildren();
   const {items, defaultId} = savedPaymentMethods();
   const sorted = items.filter(item => activePaymentProvider(item.provider)).sort((a,b) => Number(b.id === defaultId) - Number(a.id === defaultId) || b.savedAt - a.savedAt);
-  $('pay-manage-methods').hidden = !items.length;
+  $('pay-saved-panel').hidden = !sorted.length;
   const action = (option, saved) => {
     const method = activePaymentProvider(option.provider || option.id);
     if (!method) return null;
@@ -9171,35 +9126,38 @@ function renderMethods() {
     button.dataset.method = option.id;
     button.className = 'method card ' + (saved ? 'pay-saved-action' : 'pay-provider-action');
     const name = B(method.n);
-    const detail = saved ? T(method.id === 'paymera' ? 'pay_saved_card' : 'pay_saved_account') : '';
+    const labelName = saved ? paymentMethodName(option) : '';
+    const providerAction = T(method.id === 'paymera' ? 'pay_via_provider' : 'pay_with_provider').replace('{provider}', name);
     const logo = document.createElement('img');logo.className='pay-brand';logo.alt='';logo.width=logo.height=44;logo.src=PAY_METHOD_ICONS[method.id];
-    const label=document.createElement('span');label.className='mt';label.textContent=name;
-    button.append(logo,label);
-    if(saved){
-      const sub=document.createElement('small');sub.textContent=detail+' ';
-      const suffix=document.createElement('bdi');suffix.textContent='•••• '+option.suffix;
-      sub.append(suffix);label.append(sub);
-      const arrow=document.createElement('span');arrow.className='pay-action-chevron';arrow.setAttribute('aria-hidden','true');
-      arrow.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
-      button.append(arrow);
+    const label = document.createElement('span');
+    label.className = 'mt';
+    button.append(logo, label);
+    if (saved) {
+      const suffix = document.createElement('bdi');
+      suffix.className = 'pay-saved-last4 num';
+      suffix.dir = 'ltr';
+      suffix.textContent = '•••• ' + option.suffix;
+      if (labelName) {
+        const customName = document.createElement('bdi');
+        customName.textContent = labelName;
+        const sub = document.createElement('small');
+        sub.append(suffix);
+        label.append(customName, sub);
+      } else label.append(suffix);
+      const action = document.createElement('span');
+      action.className = 'pay-saved-provider';
+      action.textContent = providerAction;
+      button.append(action);
+      button.setAttribute('aria-label', [providerAction, labelName, option.suffix].filter(Boolean).join(' · '));
+    } else {
+      label.textContent = name;
+      button.setAttribute('aria-label', providerAction);
     }
-    button.setAttribute('aria-label', (LANG === 'ar' ? 'الدفع باستخدام ' : 'Pay with ') + name + (saved ? ' · ' + detail + ' •••• ' + option.suffix : (LANG === 'ar' ? ' · حساب جديد' : ' · New payment')));
     button.onclick = () => startPayment(option.id);
     return button;
   };
-  const providers = document.createElement('div');
-  providers.className = 'pay-provider-actions';
-  activePaymentProviders().forEach(option => { const button = action(option, false); if (button) providers.append(button); });
-  host.append(providers);
-  if (sorted.length) {
-    const heading = document.createElement('h3');
-    heading.className = 'pay-saved-heading';
-    heading.textContent = T('pay_manage_title');
-    const savedActions = document.createElement('div');
-    savedActions.className = 'pay-saved-actions';
-    sorted.forEach(option => { const button = action(option, true); if (button) savedActions.append(button); });
-    host.append(heading, savedActions);
-  }
+  activePaymentProviders().forEach(option => providers.append(action(option, false)));
+  sorted.forEach(option => savedActions.append(action(option, true)));
   syncPaymentMethodActions();
 }
 function renderManagedPaymentMethods() {
@@ -9222,7 +9180,15 @@ function renderManagedPaymentMethods() {
     renderManagedPaymentMethods();
   };
   $('pay-clear-default').onclick = () => { profile.defaultId = null; update(); };
-  for (const item of profile.items.slice().sort((a,b) => b.savedAt - a.savedAt)) {
+  const ordered = profile.items.slice().sort((a,b) => a.savedAt - b.savedAt || a.id.localeCompare(b.id));
+  const ordinals = new Map();
+  const providerCounts = new Map();
+  for (const item of ordered) {
+    const position = (providerCounts.get(item.provider) || 0) + 1;
+    providerCounts.set(item.provider, position);
+    ordinals.set(item.id, position);
+  }
+  for (const item of ordered.reverse()) {
     const row = document.createElement('div');
     row.className = 'pay-managed-method' + (item.id === profile.defaultId ? ' is-default' : '');
     const provider = METHODS.find(method => method.id === item.provider);
@@ -9238,7 +9204,10 @@ function renderManagedPaymentMethods() {
     const name = document.createElement('div');
     name.className = 'pay-managed-heading';
     const nameTx = document.createElement('span');
-    nameTx.textContent = B(provider.n);
+    const fallbackKey = item.provider === 'paymera' ? 'pay_unnamed_card' : 'pay_unnamed_account';
+    const fallbackName = T(fallbackKey).replace('{provider}', B(provider.n)).replace('{number}', fmtN(ordinals.get(item.id)));
+    nameTx.textContent = paymentMethodName(item) || fallbackName;
+    nameTx.dir = 'auto';
     name.append(nameTx);
     if (item.id === profile.defaultId) {
       const status = document.createElement('small');
@@ -9266,6 +9235,47 @@ function renderManagedPaymentMethods() {
       profile.items = profile.items.filter(saved => saved.id !== item.id);
       if (profile.defaultId === item.id) profile.defaultId = null;
       update();
+    };
+    const rename = document.createElement('button');
+    rename.type = 'button';
+    rename.className = 'pm-rename';
+    rename.setAttribute('aria-label', T('pay_rename_method') + ' · ' + nameTx.textContent);
+    rename.setAttribute('aria-expanded', 'false');
+    rename.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5 4 4M4 20l4.5-1 11-11a2.8 2.8 0 0 0-4-4l-11 11L4 20Z"/></svg>';
+    nameTx.after(rename);
+    rename.onclick = () => {
+      const existing = row.querySelector('.pm-rename-row');
+      if (existing) {
+        existing.remove();
+        nameTx.hidden = false;
+        rename.setAttribute('aria-expanded','false');
+        return;
+      }
+      const form = document.createElement('form');
+      form.className = 'pm-rename-row';
+      const input = document.createElement('input');
+      input.dir = 'auto';
+      input.value = paymentMethodName(item);
+      input.maxLength = 32;
+      input.placeholder = fallbackName;
+      input.setAttribute('aria-label', paymentNameLabel(item.provider));
+      const save = document.createElement('button');
+      save.type = 'submit';
+      save.className = 'chip';
+      save.textContent = T('save');
+      form.onsubmit = event => {
+        event.preventDefault();
+        item.name = normalizePaymentName(input.value);
+        item.nameCustomized = true;
+        update();
+        list.children[rowIndex]?.querySelector('.pm-rename')?.focus();
+      };
+      const rowIndex = [...list.children].indexOf(row);
+      form.append(input, save);
+      nameTx.hidden = true;
+      name.after(form);
+      rename.setAttribute('aria-expanded','true');
+      input.focus();
     };
     actions.append(makeDefault, remove);
     row.append(tile, tx, actions);
@@ -10592,16 +10602,13 @@ function bindPay() {
   $('pay-history-payments').onclick = () => { payHistoryView = 'payments'; renderPaymentHistoryTab(); };
   $('pay-history-bills').onclick = () => { payHistoryView = 'bills'; renderPaymentHistoryTab(); };
   $('pay-manage-methods').onclick = () => { renderManagedPaymentMethods(); openSheet($('sh-pay-methods')); };
-  $('btn-bill-expand').onclick = event => {
-    const details = $('bill-details');
-    details.hidden = !details.hidden;
-    event.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
-  };
+  $('pay-mode-due').onchange = $('pay-mode-custom').onchange = () => syncBillPayment();
   $('pay-account-amount').oninput = event => {
     event.target.value = arToLatin(event.target.value).replace(/\D/g,'').slice(0,7);
     syncBillPayment();
   };
   $('sham-logo').src = PAY_METHOD_ICONS.shamcash;
+  $('sham-save').onchange = () => { $('sham-name-field').hidden = !$('sham-save').checked; };
   $('sham-account').oninput = event => {
     const digits = arToLatin(event.target.value).replace(/\D/g,'').slice(0,16);
     event.target.value = digits.match(/.{1,4}/g)?.join(' ') || '';
@@ -10635,6 +10642,7 @@ function bindPay() {
       }
       transaction.shamSuffix = account.slice(-4);
       if ($('sham-save').checked) {
+        transaction.methodName = normalizePaymentName($('sham-payment-name').value);
         const bytes = new TextEncoder().encode(transaction.owner + ':shamcash:' + account);
         const digest = await crypto.subtle.digest('SHA-256', bytes);
         if (pendingPayment !== transaction) return;
@@ -11347,6 +11355,17 @@ try {
   invoiceLedger = saved.invoiceLedger || {};
   if (saved.savedTestCard === true && !paymentMethodsByOwner['']) paymentMethodsByOwner[''] = {paymera:'1111'};
 } catch {}
+function normalizePaymentName(value) {
+  return typeof value === 'string' ? value.trim().slice(0,32) : '';
+}
+function paymentMethodName(item) {
+  const name = normalizePaymentName(item.name);
+  // The previous design assigned numbered provider names to unnamed methods.
+  return item.nameCustomized !== true && /^(Paymera|Sham Cash|بيميرا|شام كاش) \d+$/i.test(name) ? '' : name;
+}
+function paymentNameLabel(provider) {
+  return T(provider === 'paymera' ? 'pay_card_name' : 'pay_account_name');
+}
 function savedPaymentMethods(owner = normNum(AUTH.number || '')) {
   const stored = paymentMethodsByOwner[owner] || {};
   if (Array.isArray(stored.items)) return stored;
@@ -11403,7 +11422,7 @@ function addDebugInvoice(overdue) {
   const id = 'INV-' + date.slice(0,7).replace('-','') + '-' + line.slice(-4) + '-D' + crypto.randomUUID().slice(0,8).toUpperCase();
   invoiceLedger[line].push({id,date,dueDate,amount:DEMO_INVOICE_AMOUNTS[type][overdue ? 1 : 0]});
   savePayments();
-  $('btn-bill-expand').setAttribute('aria-expanded','true');
+  $('pay-mode-due').checked = true;
   closeOverlays().then(() => {
     payTab('bill');
     toast(T(overdue ? 'pay_debug_overdue_added' : 'pay_debug_due_added'));
@@ -11427,8 +11446,10 @@ function isOverdueBill(bill, now = new Date()) {
   return now >= new Date(year, month - 1, day + 1);
 }
 function billPaymentQuote(bills) {
-  const advance = Number($('pay-account-amount').value);
-  if (advance > 0) return {advance, invoices:[], amount:advance};
+  if ($('pay-mode-custom').checked) {
+    const advance = Number($('pay-account-amount').value);
+    return {advance, invoices:[], amount:advance};
+  }
   const invoices = bills.filter(bill => isOverdueBill(bill) || !excludedInvoices.has(bill.id));
   return {advance:0, invoices, amount:invoices.reduce((sum,bill) => sum + bill.amount, 0)};
 }
@@ -11439,7 +11460,10 @@ function currentCycleBalance(type, now) {
   return Math.round(monthlyRate * now.getDate() / days);
 }
 function syncBillPayment(bills = outstandingInvoices()) {
-  const {invoices, amount} = billPaymentQuote(bills);
+  const custom = $('pay-mode-custom').checked;
+  $('pay-invoices-pane').hidden = custom;
+  $('pay-account-pane').hidden = !custom;
+  const {invoices} = billPaymentQuote(bills);
   $('pay-bill-count').textContent = T('pay_cycle_count').replace('{selected}', fmtN(invoices.length)).replace('{total}', fmtN(bills.length));
   const selected = new Set(invoices.map(bill => bill.id));
   $('bill-lines').querySelectorAll('input').forEach(input => { input.checked = selected.has(input.value); });
@@ -11453,22 +11477,16 @@ function renderBillLines() {
   const type = b4LineType();
   const balance = currentCycleBalance(type, now);
   const creditLimit = DEMO_CREDIT_LIMITS[type];
-  const usage = creditLimit ? balance / creditLimit : 0;
   const creditNumber = new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en', {useGrouping:false});
   const creditValues = creditNumber.format(balance) + '/' + creditNumber.format(creditLimit || 0);
   $('pay-credit-values').textContent = creditValues;
-  $('pay-credit-meter').setAttribute('aria-valuetext', creditValues);
-  $('pay-credit-meter').value = Math.min(usage * 100, 100);
-  $('pay-credit-meter').setAttribute('aria-label', T('pay_credit_usage'));
-  $('pay-credit-warning').hidden = usage <= 1;
-  $('pay-credit-usage').classList.toggle('is-over', usage > 1);
-  $('pay-bill-cycle-text').textContent = T('pay_next_cycle') + ' · ' + hDate(nextCycle);
-  const expand = $('btn-bill-expand');
-  expand.hidden = !bills.length;
-  $('bill-details').hidden = bills.length > 0 && expand.getAttribute('aria-expanded') !== 'true';
-  $('pay-invoices-pane').hidden = !bills.length;
+  $('pay-credit-warning').hidden = !creditLimit || balance <= creditLimit;
+  $('pay-bill-cycle-text').textContent = T('pay_due_by') + ' · ' + hDate(nextCycle);
   const host = $('bill-lines');
   host.replaceChildren();
+  host.hidden = !bills.length;
+  $('pay-bill-count').hidden = !bills.length;
+  $('pay-no-outstanding').hidden = Boolean(bills.length);
   for (const bill of bills.slice().reverse()) {
     const required = isOverdueBill(bill, now);
     const row = document.createElement('label');
@@ -11480,13 +11498,7 @@ function renderBillLines() {
     input.disabled = required;
     input.addEventListener('change', () => {
       if (required) return;
-      const addingDue = input.checked;
-      const wasAdvance = Number($('pay-account-amount').value) > 0;
-      $('pay-account-amount').value = '';
-      if (wasAdvance && addingDue) {
-        for (const invoice of bills) excludedInvoices.add(invoice.id);
-      }
-      if (addingDue && bills.some(invoice => isOverdueBill(invoice))) toast(T('pay_bill_required_notice'));
+      if (input.checked && bills.some(invoice => isOverdueBill(invoice))) toast(T('pay_bill_required_notice'));
       if (input.checked) excludedInvoices.delete(bill.id);
       else excludedInvoices.add(bill.id);
       syncBillPayment(bills);
@@ -11695,7 +11707,7 @@ function openPayInvoice(bill) {
   pay.onclick = () => {
     closeOverlays();
     $('pay-account-amount').value = '';
-    $('btn-bill-expand').setAttribute('aria-expanded','true');
+    $('pay-mode-due').checked = true;
     const unpaid = outstandingInvoices();
     excludedInvoices.clear();
     for (const invoice of unpaid) {
@@ -11796,6 +11808,7 @@ function paymentPreviewDocument(transaction) {
     h2{font-size:20px;margin:12px 0 6px}.otp-prompt{font-size:14px;margin-bottom:12px}
     #paymera-otp{text-align:center;letter-spacing:.34em;font-size:20px}
     p{margin:5px 0;font-size:12px}.warning{min-height:17px;color:#ffadad}
+    .pay-name-field{margin-top:10px}
     #card-entry .pay-save-option{
       margin-top:14px;--save-border:#48506f;--save-outline:#8692ae;--save-bg:#1a203f;
       --save-text:#e0e5f7;--save-accent:#21c562;--save-check:#0b2412;--save-selected:#192d3e
@@ -11824,6 +11837,10 @@ function paymentPreviewDocument(transaction) {
           <label>${T('pay_cvv')} <input id="cvv" dir="ltr" inputmode="numeric" maxlength="3" placeholder="123"></label>
         </div>
         <label class="pay-save-option"><input id="save-test-card" type="checkbox"> <span>${T('pay_save_test_card')}</span></label>
+        <div class="pay-name-field" id="card-name-field" hidden>
+          <label for="card-payment-name">${paymentNameLabel('paymera')}</label>
+          <input id="card-payment-name" maxlength="32" dir="auto">
+        </div>
       </div>
       <div id="paymera-otp-step" ${saved ? '' : 'hidden'}>
         <h2>${T('pay_otp_title')}</h2>
@@ -11837,7 +11854,7 @@ function paymentPreviewDocument(transaction) {
     </form>
   </main><script>
     const byId=id=>document.getElementById(id);
-    const send=(type,saveSuffix='')=>parent.postMessage({type,id:${JSON.stringify(transaction.id)},saveSuffix},'*');
+    const send=(type,saveSuffix='',methodName='')=>parent.postMessage({type,id:${JSON.stringify(transaction.id)},saveSuffix,methodName},'*');
     document.addEventListener('keydown',event=>{if(event.key==='Escape')send('zain-payment-cancel');});
     const numeric = value => value.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15)).replace(/\\D/g,'');
     const card = byId('card');
@@ -11867,6 +11884,8 @@ function paymentPreviewDocument(transaction) {
       ? digits.slice(0, 2) + '/' + digits.slice(2) : digits);
     let needsOtp = ${saved};
     let saveSuffix = '';
+    let methodName = '';
+    byId('save-test-card').onchange = event => { byId('card-name-field').hidden = !event.target.checked; };
     if (needsOtp) byId('paymera-otp').focus();
     byId('checkout').onsubmit=event=>{
       event.preventDefault();
@@ -11879,6 +11898,7 @@ function paymentPreviewDocument(transaction) {
           return;
         }
         saveSuffix = byId('save-test-card').checked ? cardDigits.slice(-4) : '';
+        methodName = saveSuffix ? byId('card-payment-name').value.trim().slice(0,32) : '';
         byId('checkout').reset();
         byId('card-entry').hidden = true;
         byId('payment-summary').hidden = true;
@@ -11896,7 +11916,7 @@ function paymentPreviewDocument(transaction) {
       if (byId('submit').disabled) return;
       byId('submit').disabled=true;
       byId('submit').setAttribute('aria-busy','true');
-      setTimeout(()=>send('zain-payment-confirm',saveSuffix), matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 850);
+      setTimeout(()=>send('zain-payment-confirm',saveSuffix,methodName), matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 850);
     };
   <\/script></html>`;
 }
@@ -11938,6 +11958,8 @@ function startShamResend() {
 function openShamCashCheckout(transaction) {
   $('sham-account').value = '';
   $('sham-save').checked = false;
+  $('sham-payment-name').value = '';
+  $('sham-name-field').hidden = true;
   $('sham-error').textContent = '';
   $('sham-account-step').hidden = Boolean(transaction.savedSuffix);
   $('sham-otp-step').hidden = true;
@@ -12017,6 +12039,7 @@ window.addEventListener('message', event => {
   if (event.data.type === 'zain-payment-confirm') {
     const suffix = event.data.saveSuffix;
     const methodId = /^\d{4}$/.test(suffix || '') ? 'paymera:' + suffix : undefined;
+    transaction.methodName = normalizePaymentName(event.data.methodName);
     completePayment(transaction, methodId, suffix);
   }
 });
@@ -12026,14 +12049,15 @@ function completePayment(transaction, methodId, suffix) {
   // Ignore a stale confirmation if any selected invoice was already paid.
   const paid = new Set(paymentHistory.filter(entry => entry.line === transaction.line).flatMap(entry => entry.invoices));
   if (transaction.invoices.some(id => paid.has(id))) { impRenderPaySeg(); return; }
-  const {loginAt,number,owner,savedSuffix:usedSavedMethod,shamSuffix,shamSaveId,optionId,...entry} = transaction;
+  const {loginAt,number,owner,savedSuffix:usedSavedMethod,shamSuffix,shamSaveId,optionId,methodName,...entry} = transaction;
   const receiptEntry = {...entry, paidAt:Date.now()};
   paymentHistory.unshift(receiptEntry);
   if (methodId && /^\d{4}$/.test(suffix || '')) {
     const profile = savedPaymentMethods(owner);
     const previous = profile.items.find(item => item.id === methodId);
     if (previous || profile.items.length < MAX_SAVED_METHODS) {
-      const item = {id:methodId, provider:transaction.method, suffix, savedAt:Date.now()};
+      const name = normalizePaymentName(methodName) || (previous ? paymentMethodName(previous) : '');
+      const item = {id:methodId, provider:transaction.method, suffix, savedAt:Date.now(), name, nameCustomized:true};
       profile.items = [item, ...profile.items.filter(saved => saved.id !== methodId)];
       profile.defaultId = methodId;
       paymentMethodsByOwner[owner] = profile;
@@ -12043,6 +12067,7 @@ function completePayment(transaction, methodId, suffix) {
   if (transaction.line === currentLineKey() && transaction.kind === 'recharge') S.balance += transaction.amount;
   if (transaction.line === currentLineKey()) {
     excludedInvoices.clear();
+    $('pay-mode-due').checked = true;
     $('pay-account-amount').value = '';
   }
   renderUsageNums();
@@ -12428,7 +12453,7 @@ function selectCurrentLine(index) {
   S.curLine = index;
   payHistoryView = 'bills';
   excludedInvoices.clear();
-  $('btn-bill-expand').setAttribute('aria-expanded','false');
+  $('pay-mode-due').checked = true;
   $('pay-account-amount').value = '';
   saveState();
   window.__ucOnLineChange?.();
@@ -14361,66 +14386,6 @@ mo.observe(list,{childList:true});
 group();
 })();
 </script>
-<script id="bill-expand-v290-js">
-(function(){
-"use strict";
-var btn=document.getElementById("btn-bill-expand"),details=document.getElementById("bill-details");
-if(!btn||!details)return;
-var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-btn.addEventListener("click",function(e){e.stopImmediatePropagation();e.preventDefault();
-  var opening=details.hidden;
-  btn.setAttribute("aria-expanded",String(opening));
-  if(reduced){details.hidden=!opening;return;}
-  if(opening){
-    details.hidden=false;
-    var h=details.scrollHeight;
-    details.style.height="0px";details.style.opacity="0";
-    details.querySelectorAll(":scope>*").forEach(function(c){
-      c.classList.remove("bd-in");void c.offsetWidth;c.classList.add("bd-in");
-    });
-    requestAnimationFrame(function(){
-      details.style.transition="height .46s cubic-bezier(.32,.72,.24,1),opacity .3s ease";
-      details.style.height=h+"px";details.style.opacity="1";
-      setTimeout(function(){details.style.height="";details.style.transition="";details.style.opacity=""},500);
-    });
-  }else{
-    var h2=details.scrollHeight;
-    details.style.height=h2+"px";
-    requestAnimationFrame(function(){
-      details.style.transition="height .4s cubic-bezier(.32,.72,.24,1),opacity .25s ease";
-      details.style.height="0px";details.style.opacity="0";
-      setTimeout(function(){
-        details.hidden=true;details.style.height="";details.style.transition="";details.style.opacity="";
-      },430);
-    });
-  }
-},true);
-})();
-</script>
-<script id="credit-bar-v291-js">
-(function(){
-"use strict";
-var values=document.getElementById("pay-credit-values");
-var meter=document.getElementById("pay-credit-meter");
-var wrap=document.getElementById("pay-credit-usage");
-if(!values||!meter||!wrap)return;
-var cap=document.createElement("p");
-cap.id="pay-credit-caption";
-wrap.insertBefore(cap,document.getElementById("pay-credit-warning"));
-function fmt(n){return Math.round(n).toLocaleString("en-US")}
-function sync(){
-  var m=(values.textContent||"").match(/([\d,]+)\s*\/\s*([\d,]+)/);
-  if(!m)return;
-  var used=parseFloat(m[1].replace(/,/g,"")),limit=parseFloat(m[2].replace(/,/g,""));
-  if(!limit)return;
-  var pct=Math.round(used/limit*100),left=Math.max(limit-used,0);
-  cap.innerHTML="<span><b>"+fmt(left)+" SYP</b> remaining</span><span>"+pct+"% used</span>";
-}
-new MutationObserver(sync).observe(values,{childList:true,characterData:true,subtree:true});
-sync();
-})();
-</script>
-
 <script>
 (function(){
   const closeEl=el=>el.classList.remove('on');
@@ -14456,7 +14421,7 @@ sync();
         .sort((a,b)=>Number(b.id===defaultId)-Number(a.id===defaultId)||b.savedAt-a.savedAt)
         .forEach(i=>{
           const m=activePaymentProvider(i.provider);
-          opts.push({id:i.id,label:(i.name||B(m.n))+' \u2022\u2022\u2022\u2022 '+i.suffix,
+          opts.push({id:i.id,label:(paymentMethodName(i)||B(m.n))+' \u2022\u2022\u2022\u2022 '+i.suffix,
             sub:(i.id===defaultId?(LANG==='ar'?'الافتراضية':'Default'):''),
             icon:PAY_METHOD_ICONS[i.provider]});
         });
@@ -14511,6 +14476,7 @@ sync();
 </script>
 
 <style>
+.pay-name-field{margin-top:10px}
 .pm-name-input{width:100%;box-sizing:border-box;margin-top:10px;padding:13px 16px;border-radius:16px;
  border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--glass-deep);
  color:var(--ink);font:inherit;font-weight:600}
@@ -14519,130 +14485,14 @@ sync();
 .pay-managed-tx{flex:1 1 auto;min-width:0}
 .pay-managed-actions{flex:0 0 auto;margin-inline-start:auto}
 .pay-managed-actions .chip{padding:8px 14px;white-space:nowrap}
-.pm-rename-row{display:flex;gap:8px;margin-top:10px;flex:1 1 100%;order:3;box-sizing:border-box}
+.pay-managed-heading > span{min-width:0;overflow-wrap:anywhere}
+.pm-rename{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border:1px solid var(--glass-brd);border-radius:50%;background:var(--glass-deep);color:var(--ink)}
+.pm-rename:hover,.pm-rename[aria-expanded="true"]{border-color:var(--btn-bg)}
+.pm-rename-row{display:flex;gap:6px;margin:4px 0;box-sizing:border-box}
 .pm-rename-row .chip{flex:0 0 auto}
 .pm-rename-row input{flex:1;min-width:0;padding:10px 14px;border-radius:99px;font:inherit;font-weight:600;
  border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--glass-deep);color:var(--ink)}
 </style>
-<script>
-/* Account names (2026-12-20): optional name when saving, defaults
-   "Sham Cash 1/2", "Paymera 1/2"; rename in Manage; names show everywhere. */
-(function(){
-  const ar=()=>LANG==='ar';
-  function profile(){return savedPaymentMethods();}
-  function providerName(id){const m=METHODS.find(x=>x.id===id);return m?B(m.n):id;}
-  function ensureNames(){
-    const p=profile();let changed=false;
-    ['paymera','shamcash'].forEach(prov=>{
-      const mine=p.items.filter(i=>i.provider===prov).sort((a,b)=>a.savedAt-b.savedAt);
-      const used=new Set(mine.map(i=>i.name).filter(Boolean));
-      mine.forEach(i=>{
-        if(i.name)return;
-        let n=1;while(used.has(providerName(prov)+' '+n))n++;
-        i.name=providerName(prov)+' '+n;used.add(i.name);changed=true;
-      });
-    });
-    if(changed){paymentMethodsByOwner[normNum(AUTH.number||'')]=p;savePayments();}
-    return p;
-  }
-  function displayName(item){return item.name||providerName(item.provider);}
-  // Pay tab saved rows + Manage rows show names
-  const origRender=window.renderMethods;
-  if(typeof origRender==='function')window.renderMethods=function(){
-    ensureNames();const r=origRender.apply(this,arguments);
-    const p=profile();
-    document.querySelectorAll('#methods .pay-saved-action').forEach(b=>{
-      const item=p.items.find(i=>i.id===b.dataset.method);if(!item)return;
-      const mt=b.querySelector('.mt');if(!mt)return;
-      const small=mt.querySelector('small');
-      mt.textContent=displayName(item);
-      if(small)mt.append(small);
-    });
-    return r;
-  };
-  const origManaged=window.renderManagedPaymentMethods;
-  if(typeof origManaged==='function')window.renderManagedPaymentMethods=function(){
-    ensureNames();const r=origManaged.apply(this,arguments);
-    const p=profile();
-    const sorted=p.items.slice().sort((a,b)=>b.savedAt-a.savedAt);
-    document.querySelectorAll('#pay-managed-list .pay-managed-method').forEach((row,idx)=>{
-      const item=sorted[idx];if(!item)return;
-      const head=row.querySelector('.pay-managed-heading span');
-      if(head)head.textContent=displayName(item);
-      const actions=row.querySelector('.pay-managed-actions');
-      if(actions&&!actions.querySelector('.pm-rename')){
-        const btn=document.createElement('button');
-        btn.type='button';btn.className='chip pm-rename';
-        btn.textContent=ar()?'إعادة تسمية':'Rename';
-        btn.onclick=()=>{
-          if(row.querySelector('.pm-rename-row'))return;
-          const wrap=document.createElement('div');wrap.className='pm-rename-row';
-          const input=document.createElement('input');
-          input.value=item.name||'';input.maxLength=32;
-          input.placeholder=providerName(item.provider);
-          input.setAttribute('aria-label',ar()?'اسم الحساب':'Account name');
-          const save=document.createElement('button');
-          save.type='button';save.className='chip';save.textContent=ar()?'حفظ':'Save';
-          const commit=()=>{
-            const v=input.value.trim();
-            item.name=v||null;ensureNames();
-            paymentMethodsByOwner[normNum(AUTH.number||'')]=p;savePayments();
-            renderMethods();renderManagedPaymentMethods();
-          };
-          save.onclick=commit;
-          input.addEventListener('keydown',e=>{if(e.key==='Enter')commit();});
-          wrap.append(input,save);
-          row.append(wrap);
-          input.focus();input.select();
-        };
-        actions.append(btn);
-      }
-    });
-    return r;
-  };
-  // Name field in both checkout sheets (optional, skip = default numbered name)
-  function addNameField(sheetId,provider){
-    const sh=document.getElementById(sheetId);if(!sh)return;
-    const inject=()=>{
-      const existing=sh.querySelector('.pm-name-input');
-      const saveCb=sh.querySelector('input[type=checkbox]');
-      const isRegister=saveCb&&saveCb.offsetParent!==null;
-      if(existing){existing.style.display=isRegister?'':'none';return;}
-      if(!isRegister)return;
-      const saveRow=[...sh.querySelectorAll('label,div')].find(e=>
-        /Save (account|test card)|حفظ/.test(e.textContent)&&e.querySelector('input[type=checkbox]'));
-      const input=document.createElement('input');
-      input.className='pm-name-input';input.maxLength=32;
-      input.placeholder=ar()?'اسم الحساب (اختياري)':'Account name (optional)';
-      input.setAttribute('aria-label',input.placeholder);
-      input.dataset.provider=provider;
-      if(saveRow)saveRow.after(input);else sh.append(input);
-    };
-    new MutationObserver(()=>{if(sh.classList.contains('on'))inject();})
-      .observe(sh,{attributes:true,attributeFilter:['class'],childList:true,subtree:true});
-  }
-  addNameField('sh-sham-checkout','shamcash');
-  addNameField('sh-provider-checkout','paymera');
-  // When a new saved item appears, apply typed name (or default numbering)
-  let known=new Set(profile().items.map(i=>i.id));
-  setInterval(()=>{
-    const p=profile();
-    const fresh=p.items.filter(i=>!known.has(i.id));
-    if(fresh.length){
-      fresh.forEach(item=>{
-        const input=document.querySelector('.pm-name-input[data-provider="'+item.provider+'"]');
-        const v=input?input.value.trim():'';
-        if(v)item.name=v;
-        if(input)input.value='';
-      });
-      ensureNames();renderMethods();
-    }
-    known=new Set(p.items.map(i=>i.id));
-  },700);
-  ensureNames();
-})();
-</script>
-
 <style>
 /* Manage rows declutter (2026-12-20) */
 .pay-managed-method{padding:16px;gap:12px;align-items:center}
@@ -14650,50 +14500,16 @@ sync();
 .pay-managed-actions .chip{flex:1;padding:10px 6px;border-radius:99px;font-weight:800;font-size:13.5px;
  background:transparent!important;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;color:var(--ink)!important;box-shadow:none!important}
 .pay-managed-actions .chip:active{transform:scale(.97)}
-.pm-rename-row{order:3}
 </style>
 
 <style>
-#pay-credit-meter,#pay-credit-caption{display:none!important}
-#pay-credit-usage{position:relative;padding-inline-end:44px!important}
-.pm-credit-avail{display:flex;align-items:baseline;justify-content:space-between;margin-top:6px}
-.pm-credit-avail .v{font-size:26px;font-weight:900}
 .pm-credit-info{position:absolute;inset-inline-end:10px;top:10px;width:19px;height:19px;
  border:1px solid #23AEB7;background:#FFFFFF;border-radius:50%;display:grid;place-items:center;
  color:#281F51;font-size:12px;font-weight:900;cursor:pointer;padding:0}
 </style>
 <script>
-/* Postpaid hero (2026-12-20): Due by, available credit instead of bar, ! -> FAQ */
 (function(){
   const ar=()=>LANG==='ar';
-  function apply(){
-    const cyc=document.getElementById('pay-bill-cycle-text');
-    if(cyc&&/Next billing cycle/.test(cyc.textContent))
-      cyc.textContent=cyc.textContent.replace('Next billing cycle','Due by');
-    if(cyc&&/دورة الفوترة/.test(cyc.textContent))
-      cyc.textContent=cyc.textContent.replace(/دورة الفوترة[^·]*/,'يستحق في ');
-    const box=document.getElementById('pay-credit-usage');
-    if(!box)return;
-    const vals=document.getElementById('pay-credit-values');
-    let avail=null;
-    if(vals){const m=/([\d,]+)\s*\/\s*([\d,]+)/.exec(vals.textContent);
-      if(m)avail=parseInt(m[2].replace(/,/g,''))-parseInt(m[1].replace(/,/g,''));}
-    let row=box.querySelector('.pm-credit-avail');
-    if(!row){
-      row=document.createElement('div');row.className='pm-credit-avail';
-      row.innerHTML='<span class="k"></span><span class="v num"></span>';
-      box.append(row);
-      const info=document.createElement('button');
-      info.type='button';info.className='pm-credit-info';info.textContent='!';
-      info.setAttribute('aria-label',ar()?'ما هو حد الائتمان؟':'What is the credit limit?');
-      info.onclick=openFaq;
-      box.append(info);
-    }
-    const kEl=row.querySelector('.k'),kTx=ar()?'حد الائتمان المتاح':'Available credit limit';if(kEl.textContent!==kTx)kEl.textContent=kTx;
-    if(avail!==null){const vEl=row.querySelector('.v'),vTx=fmtN(avail)+' '+T('syp');if(vEl.textContent!==vTx)vEl.textContent=vTx;}
-    const label=box.querySelector('[data-k="pay_credit_usage"]');
-    if(label){const lTx=ar()?'حد الائتمان':'Credit limit';if(label.textContent!==lTx)label.textContent=lTx;}
-  }
   function openFaq(){
     let sh=document.getElementById('sh-credit-faq');
     if(!sh){
@@ -14713,56 +14529,7 @@ sync();
        +'<p class="sd"><b>Due by</b> is the last day to pay the current bill without service interruption.</p>';
     if(typeof openSheet==='function')openSheet(sh);else sh.classList.add('on');
   }
-  new MutationObserver(apply).observe(document.getElementById('tab-pay'),
-    {childList:true,subtree:true,characterData:true});
-  apply();
-})();
-</script>
-
-<style>
-#pay-credit-usage>div:first-child{display:none!important}
-.pm-pay-full{width:100%;padding:14px;border-radius:99px;border:none;cursor:pointer;
- background:var(--btn-bg);color:var(--btn-ink,#281F51);font:inherit;font-weight:900;font-size:16px;margin:8px 0 10px}
-.pm-pay-full:active{transform:scale(.98)}
-</style>
-<script>
-/* Pay in full (2026-12-20): selects every cycle, fills full outstanding */
-(function(){
-  const ar=()=>LANG==='ar';
-  function fullAmount(){
-    let total=0;
-    document.querySelectorAll('#bill-lines .pay-invoice strong:last-child').forEach(el=>{
-      const n=parseInt(el.textContent.replace(/[^\d]/g,''));if(n)total+=n;});
-    return total;
-  }
-  function labelBtn(btn){
-    const total=fullAmount();
-    btn.style.display=total>0?'':'none';
-    const tx=(ar()?'ادفع بالكامل':'Pay in full')+(total?' \u00b7 '+fmtN(total)+' '+T('syp'):'');
-    if(btn.textContent!==tx)btn.textContent=tx;
-  }
-  function apply(){
-    const existing=document.querySelector('.pm-pay-full');
-    if(existing){labelBtn(existing);return;}
-    const pane=document.getElementById('pay-account-pane');
-    if(!pane)return;
-    const input=document.getElementById('pay-account-amount');
-    if(!input)return;
-    const btn=document.createElement('button');
-    btn.type='button';btn.className='pm-pay-full';
-    btn.onclick=()=>{
-      input.value='';
-      input.dispatchEvent(new Event('input',{bubbles:true}));
-      document.querySelectorAll('#bill-lines input[type=checkbox]').forEach(cb=>{
-        if(!cb.checked&&!cb.disabled){cb.checked=true;
-          cb.dispatchEvent(new Event('change',{bubbles:true}));}});
-    };
-    input.before(btn);
-    labelBtn(btn);
-  }
-  new MutationObserver(apply).observe(document.getElementById('tab-pay'),
-    {childList:true,subtree:true});
-  apply();
+  $('pay-credit-info').onclick = openFaq;
 })();
 </script>
 
