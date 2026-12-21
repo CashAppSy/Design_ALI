@@ -1949,14 +1949,22 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #pay-hero .amtchips{margin:12px 0 10px}
 #pay-hero .amtchips .chip{flex:1;justify-content:center;padding-inline:8px}
 #pay-hero #custom-amt{min-height:52px}
-#bill-hero{padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
+#stage:has(#tab-pay:not([hidden])){max-width:100vw;max-height:100dvh}
+#bill-hero{position:relative;padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
 #bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 #pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
-#pay-credit-usage{position:relative;margin:12px 0 0;padding:9px 11px;border:1px solid var(--glass-brd);border-radius:14px;background:color-mix(in srgb,var(--glass) 65%,transparent);text-align:start;font-size:var(--f-cap)}
-#pay-credit-values{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+#pay-credit-usage{width:min(100%,254px);margin:10px auto 0;padding:5px 8px;border:1px solid var(--glass-brd);border-radius:12px;background:color-mix(in srgb,var(--glass) 65%,transparent);text-align:start;font-size:var(--f-cap)}
+#pay-credit-info{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
+#pay-credit-info svg{background:var(--glass);border-radius:50%}
+#pay-credit-info:active{transform:scale(.94)}
+#sh-credit-faq dl{margin:0;text-align:start}
+#sh-credit-faq dt{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;font-weight:700;font-size:15px}
+#sh-credit-faq dd{margin:3px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.45}
+#sh-credit-faq dd+dt{margin-top:11px;padding-top:11px;border-top:1px solid var(--glass-brd)}
+#sh-credit-faq bdi{font-weight:800;font-variant-numeric:tabular-nums}
 .pay-credit-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;min-width:0}
-.pay-credit-pair>span:not(.pay-credit-slash){display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
-.pay-credit-pair bdi{white-space:nowrap;color:var(--ink);font-size:clamp(15px,4.4vw,20px);font-weight:800}
+.pay-credit-pair>span:not(.pay-credit-slash){display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.pay-credit-pair bdi{white-space:nowrap;color:var(--ink);font-size:clamp(15px,4.2vw,17px);font-weight:800}
 .pay-credit-pair small{color:var(--ink-soft);font-size:var(--f-micro)}
 .pay-credit-slash{color:var(--ink-soft);font-size:17px}
 .pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -3159,9 +3167,14 @@ document.addEventListener("pointerdown",function(e){
         </div>
         <div id="pane-bill" hidden>
           <div class="card" id="bill-hero">
+            <button id="pay-credit-info" type="button" aria-haspopup="dialog" aria-controls="sh-credit-faq" aria-labelledby="pay-info-title">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="12" r="10.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
             <p class="micro" data-k="pay_amount_due">Amount due</p>
             <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span style="font-size:18px" data-k="syp">SYP</span></p>
-            <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"></span></p>
+            <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"><span data-k="pay_due_by">Due by</span> · <span id="pay-bill-cycle-date"></span></span></p>
             <div id="pay-credit-usage">
               <div id="pay-credit-values">
                 <div class="pay-credit-pair">
@@ -3169,9 +3182,6 @@ document.addEventListener("pointerdown",function(e){
                   <span class="pay-credit-slash" aria-hidden="true">/</span>
                   <span><small data-k="pay_credit_limit">Credit limit</small><bdi class="num" id="pay-credit-limit" dir="ltr"></bdi></span>
                 </div>
-                <button class="pm-credit-info" id="pay-credit-info" type="button" aria-labelledby="pay-credit-info-label">
-                  <span aria-hidden="true">!</span><span class="sr" id="pay-credit-info-label" data-k="pay_credit_info">What is the credit limit?</span>
-                </button>
               </div>
               <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
             </div>
@@ -3415,6 +3425,11 @@ document.addEventListener("pointerdown",function(e){
   <div id="bundle-body"></div>
 </div>
 
+<div class="sheet" id="sh-credit-faq" role="dialog" aria-modal="true" aria-labelledby="pay-info-title">
+  <div class="grab" aria-hidden="true"></div>
+  <h2 class="st" id="pay-info-title" data-k="pay_credit_info">Your bill explained</h2>
+  <dl></dl>
+</div>
 <div class="sheet" id="sh-hist" role="dialog" aria-modal="true" aria-labelledby="sh-hist-t">
   <div class="grab" aria-hidden="true"></div>
   <div id="hist-body"></div>
@@ -3883,7 +3898,7 @@ activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can�
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
 pay_bundle_activated:"Bundle activated",pay_bundle_ready:"Your bundle is now active and ready to use.",pay_bundle_home:"Go back to home page",pay_saved_card:"Saved card",pay_saved_account:"Saved account",pay_save_account:"Save account",pay_sub_paymera:"Pay by card",pay_sub_shamcash:"Pay from your wallet",pay_save_account_sub:"Pay faster next time, no typing.",pay_sham_account:"Sham Cash account number",pay_sham_account_error:"Enter a 16-digit Sham Cash account number.",pay_otp_title:"Confirm with OTP",pay_otp_prompt:"Enter the verification code to confirm your payment.",pay_paymera_otp_demo:"Demo. Enter any 6-digit code.",pay_sham_five_demo:"Demo. Enter any 5-digit code.",pay_sham_five_invalid:"Enter the 5-digit code.",pay_next:"Continue",
 pay_copy_txn:"Copy transaction ID",pay_txn_copied:"Transaction ID copied.",pay_txn_copy_failed:"Couldn’t copy the transaction ID.",
-pay_credit_current:"Current balance",pay_credit_limit:"Credit limit",pay_main_method:"Main Payment method",pay_add_to_bill:"Add to my bill",pay_transfer_fee:"Transfer fee ({rate}%)",pay_bundle_total:"Total to pay",pay_bundle_payment:"Bundle payment",pay_credit_info:"What is the credit limit?",pay_due_by:"Due by",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_number:"Invoice number",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Overdue bills must be paid and can’t be deselected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
+pay_credit_current:"Current balance",pay_credit_limit:"Credit limit",pay_main_method:"Main Payment method",pay_add_to_bill:"Add to my bill",pay_transfer_fee:"Transfer fee ({rate}%)",pay_bundle_total:"Total to pay",pay_bundle_payment:"Bundle payment",pay_credit_info:"Your bill explained",pay_due_by:"Due by",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_number:"Invoice number",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Overdue bills must be paid and can’t be deselected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
 pay_debug_add_due:"Add due bill",pay_debug_add_overdue:"Add overdue bill",pay_debug_due_added:"Due bill added to this line.",pay_debug_overdue_added:"Overdue bill added to this line.",pay_no_saved_methods:"No saved payment methods.",pay_due_status:"Due",pay_required:"Required",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
 pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
 pay_latest_invoice:"Latest invoice",
@@ -3934,7 +3949,7 @@ activation_credit:"تم بلوغ الحد الائتماني",activation_credit_
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
 pay_bundle_activated:"تم تفعيل الباقة",pay_bundle_ready:"باقتك مفعّلة الآن وجاهزة للاستخدام.",pay_bundle_home:"العودة إلى الصفحة الرئيسية",pay_saved_card:"بطاقة محفوظة",pay_saved_account:"حساب محفوظ",pay_save_account:"حفظ الحساب",pay_sub_paymera:"الدفع بالبطاقة",pay_sub_shamcash:"الدفع من محفظتك",pay_save_account_sub:"ادفع أسرع في المرة القادمة دون كتابة.",pay_sham_account:"رقم حساب شام كاش",pay_sham_account_error:"أدخل رقم حساب شام كاش المكوّن من 16 خانة.",pay_otp_title:"التأكيد برمز التحقق",pay_otp_prompt:"أدخل رمز التحقق لتأكيد دفعتك.",pay_paymera_otp_demo:"تجريبي. أدخل أي رمز من 6 أرقام.",pay_sham_five_demo:"تجريبي. أدخل أي رمز من 5 أرقام.",pay_sham_five_invalid:"أدخل الرمز المكوّن من 5 أرقام.",pay_next:"متابعة",
 pay_copy_txn:"نسخ معرّف العملية",pay_txn_copied:"تم نسخ معرّف العملية.",pay_txn_copy_failed:"تعذّر نسخ معرّف العملية.",
-pay_credit_current:"الرصيد الجاري",pay_credit_limit:"الحد الائتماني",pay_main_method:"طريقة الدفع الرئيسية",pay_add_to_bill:"أضف إلى فاتورتي",pay_transfer_fee:"رسوم التحويل ({rate}٪)",pay_bundle_total:"إجمالي المبلغ",pay_via_provider_short:"عبر {provider}",pay_bundle_payment:"دفع قيمة الباقة",pay_credit_info:"ما هو حد الائتمان؟",pay_due_by:"يستحق في",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_number:"رقم الفاتورة",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"يجب دفع الفواتير المتأخرة، ولا يمكن إلغاء تحديدها.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
+pay_credit_current:"الرصيد الجاري",pay_credit_limit:"الحد الائتماني",pay_main_method:"طريقة الدفع الرئيسية",pay_add_to_bill:"أضف إلى فاتورتي",pay_transfer_fee:"رسوم التحويل ({rate}٪)",pay_bundle_total:"إجمالي المبلغ",pay_via_provider_short:"عبر {provider}",pay_bundle_payment:"دفع قيمة الباقة",pay_credit_info:"شرح تفاصيل الفاتورة",pay_due_by:"يستحق في",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_number:"رقم الفاتورة",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"يجب دفع الفواتير المتأخرة، ولا يمكن إلغاء تحديدها.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
 pay_debug_add_due:"إضافة فاتورة مستحقة",pay_debug_add_overdue:"إضافة فاتورة متأخرة",pay_debug_due_added:"أُضيفت فاتورة مستحقة لهذا الخط.",pay_debug_overdue_added:"أُضيفت فاتورة متأخرة لهذا الخط.",pay_no_saved_methods:"لا توجد وسائل دفع محفوظة.",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
 pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
 pay_latest_invoice:"آخر فاتورة",
@@ -9788,8 +9803,8 @@ function bundlePaymentMarkup() {
 const BUNDLE_TRANSFER_FEE_PERCENT = 4;
 function bundlePaymentAmounts(price, method) {
   const priceInCents = Math.round(price * 100);
-  const feeInCents = method === 'balance' && b4LineType() === 'Prepaid'
-    ? 0 : Math.round(priceInCents * BUNDLE_TRANSFER_FEE_PERCENT / 100);
+  const feeInCents = b4LineType() === 'Prepaid' && method !== 'balance'
+    ? Math.round(priceInCents * BUNDLE_TRANSFER_FEE_PERCENT / 100) : 0;
   return {fee:feeInCents / 100, total:(priceInCents + feeInCents) / 100};
 }
 function bindBundlePayment(price) {
@@ -11562,6 +11577,47 @@ function syncBillPayment(bills = outstandingInvoices()) {
   $('bill-lines').querySelectorAll('input').forEach(input => { input.checked = selected.has(input.value); });
   syncPaymentMethodActions();
 }
+$('pay-credit-info').onclick = () => {
+  const sheet = $('sh-credit-faq');
+  const list = sheet.querySelector('dl');
+  list.replaceChildren();
+  const ar = LANG === 'ar';
+  const money = value => value + ' ' + T('syp');
+  const add = (key, value, enText, arText) => {
+    const term = document.createElement('dt');
+    const amount = document.createElement('bdi');
+    amount.textContent = value;
+    term.append(T(key), amount);
+    const description = document.createElement('dd');
+    description.textContent = ar ? arText : enText;
+    list.append(term, description);
+  };
+  add('pay_amount_due', money($('bill-due-amt').textContent),
+    'Total of all unpaid invoices, including overdue ones.',
+    'مجموع الفواتير غير المدفوعة، بما فيها الفواتير المتأخرة.');
+  add('pay_due_by', $('pay-bill-cycle-date').textContent,
+    'Payment date shown for this line. Each invoice lists its own due date.',
+    'موعد السداد المعروض لهذا الخط. تجد تاريخ استحقاق كل فاتورة في تفاصيلها.');
+  add('pay_credit_current', money($('pay-credit-current').textContent),
+    'Charges accrued so far in the current billing cycle, before your next invoice.',
+    'التكاليف المتراكمة منذ بداية دورة الفوترة الحالية حتى الآن، قبل صدور الفاتورة التالية.');
+  add('pay_credit_limit', money($('pay-credit-limit').textContent),
+    'The maximum amount you can use on this line before a payment is required.',
+    'أقصى مبلغ يمكنك استخدامه على هذا الخط قبل أن يلزمك السداد.');
+  const bills = outstandingInvoices();
+  const overdue = bills.filter(bill => isOverdueBill(bill));
+  add('pay_billing_cycles', fmtN(bills.length),
+    'Number of billing periods with an unpaid invoice.',
+    'عدد دورات الفوترة التي لم تُسدّد فواتيرها بعد.');
+  if (overdue.length) add('pay_overdue', money(fmtN(overdue.reduce((sum,bill) => sum + bill.amount, 0))),
+    'Included in the amount due. These invoices are past their due dates and must be paid first.',
+    'جزء من المبلغ المستحق يشمل الفواتير التي تجاوزت موعد سدادها ويجب دفعها أولاً.');
+  add($('pay-mode-custom').checked ? 'custom_ph' : 'pay_due_amount', money(fmtN(billPaymentQuote(bills).amount || 0)),
+    $('pay-mode-custom').checked ? 'The amount you entered to pay toward your account.' : 'Total of the invoices you selected for payment.',
+    $('pay-mode-custom').checked ? 'المبلغ الذي أدخلته للدفع على حسابك.' : 'مجموع الفواتير التي حدّدتها للدفع.');
+  sheet.scrollTop = 0;
+  openSheet(sheet);
+};
 function renderBillLines() {
   const bills = outstandingInvoices();
   $('bill-due-amt').textContent = fmtN(bills.reduce((sum,bill) => sum + bill.amount, 0));
@@ -11574,7 +11630,7 @@ function renderBillLines() {
   $('pay-credit-current').textContent = creditNumber.format(balance);
   $('pay-credit-limit').textContent = creditNumber.format(creditLimit || 0);
   $('pay-credit-warning').hidden = !creditLimit || balance <= creditLimit;
-  $('pay-bill-cycle-text').textContent = T('pay_due_by') + ' · ' + hDate(nextCycle);
+  $('pay-bill-cycle-date').textContent = hDate(nextCycle);
   const host = $('bill-lines');
   host.replaceChildren();
   host.hidden = !bills.length;
@@ -14539,37 +14595,6 @@ group();
  background:transparent!important;border:1.5px solid color-mix(in srgb,var(--ink) 22%,transparent)!important;color:var(--ink)!important;box-shadow:none!important}
 .pay-managed-actions .chip:active{transform:scale(.97)}
 </style>
-
-<style>
-.pm-credit-info{flex:none;width:24px;height:24px;
- border:1px solid #23AEB7;background:#FFFFFF;border-radius:50%;display:grid;place-items:center;
- color:#281F51;font-size:12px;font-weight:900;cursor:pointer;padding:0}
-</style>
-<script>
-(function(){
-  const ar=()=>LANG==='ar';
-  function openFaq(){
-    let sh=document.getElementById('sh-credit-faq');
-    if(!sh){
-      sh=document.createElement('div');sh.className='sheet';sh.id='sh-credit-faq';
-      sh.innerHTML='<div class="grab" aria-hidden="true"></div><h2 class="st"></h2><div class="pm-faq-body"></div>';
-      document.getElementById('stage').append(sh);
-    }
-    sh.querySelector('.st').textContent=ar()?'كيف يعمل حد الائتمان؟':'How the credit limit works';
-    sh.querySelector('.pm-faq-body').innerHTML=ar()
-      ?'<p class="sd">حد الائتمان هو أقصى مبلغ يمكنك استخدامه قبل دفع فاتورتك.</p>'
-       +'<p class="sd"><b>المتاح</b> هو ما يمكنك استخدامه الآن. كلما استخدمت خطك، ينخفض المتاح.</p>'
-       +'<p class="sd">عند دفع فاتورتك، يعود المتاح إلى الحد الكامل. إذا وصلت إلى الحد، قد يتوقف الخط حتى يتم الدفع.</p>'
-       +'<p class="sd"><b>يستحق في</b> هو آخر موعد لدفع الفاتورة الحالية دون انقطاع الخدمة.</p>'
-      :'<p class="sd">Your credit limit is the most you can use before paying your bill.</p>'
-       +'<p class="sd"><b>Available</b> is what you can still use right now. As you use your line, the available amount goes down.</p>'
-       +'<p class="sd">When you pay your bill, available credit returns to the full limit. If you reach the limit, your line may pause until payment is made.</p>'
-       +'<p class="sd"><b>Due by</b> is the last day to pay the current bill without service interruption.</p>';
-    if(typeof openSheet==='function')openSheet(sh);else sh.classList.add('on');
-  }
-  $('pay-credit-info').onclick = openFaq;
-})();
-</script>
 
 <style>
 /* Amount CTAs bigger, custom smaller (2026-12-20) */
