@@ -586,7 +586,10 @@ html{caret-color:transparent}
 .payfield .dt{flex:1}
 .paydd{left:0;right:0;top:calc(100% + 8px);min-width:0;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;display:none}
 .paydd.on{display:block;opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease}
-.bpop-foot .paydd{top:auto;bottom:calc(100% + 8px);transform:translateY(4px)}
+.bpop-foot .paydd{top:auto;bottom:calc(100% + 8px);transform:translateY(4px);max-height:240px;overflow:auto;overscroll-behavior:contain}
+.pay-bundle-brand{width:24px;height:24px;flex:none;display:grid;place-items:center}
+.pay-bundle-brand img{border-radius:6px;object-fit:contain}
+.pay-bundle-brand .pay-history-icon{width:24px;height:24px;border:0;background:none;color:var(--ink)}
 
 /* ============ rewards ============ */
 #pts-hero{border-radius:var(--r-xl);padding:22px;text-align:center;position:relative;overflow:hidden}
@@ -1945,12 +1948,17 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-hero{padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
 #bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 #pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
-#pay-credit-usage{position:relative;margin:16px 0 0;padding-block:14px;padding-inline:14px 42px;border:1px solid var(--glass-brd);border-radius:18px;background:color-mix(in srgb,var(--glass) 55%,transparent);text-align:start;font-size:var(--f-cap)}
-#pay-credit-values{white-space:nowrap;color:var(--ink);font-size:clamp(19px,6vw,26px);font-weight:900}
-#pay-credit-usage > div,.pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pay-credit-usage{position:relative;margin:12px 0 0;padding:7px 8px;border:1px solid var(--glass-brd);border-radius:18px;background:color-mix(in srgb,var(--glass) 55%,transparent);text-align:start;font-size:var(--f-cap)}
+#pay-credit-values{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pay-credit-pair{display:flex;align-items:center;gap:7px;min-width:0}
+.pay-credit-pair>span:not(.pay-credit-slash){display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
+.pay-credit-pair bdi{white-space:nowrap;color:var(--ink);font-size:clamp(15px,4.4vw,20px);font-weight:800}
+.pay-credit-pair small{color:var(--ink-soft);font-size:var(--f-micro)}
+.pay-credit-slash{color:var(--ink-soft);font-size:17px}
+.pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pay-credit-warning{margin:6px 0 0;color:var(--ink);font-weight:700}
-#pay-history-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-#pay-history-filter .chip{width:100%;justify-content:center;gap:7px;min-height:44px;padding-inline:8px;white-space:nowrap;backdrop-filter:none}
+#pay-history-filter{display:flex;justify-content:left;gap:8px;margin-bottom:12px}
+#pay-history-filter .chip{width:auto;justify-content:center;gap:6px;min-height:36px;padding:5px 12px;white-space:nowrap;backdrop-filter:none}
 #pay-history-filter .chip:not(.on){background:var(--glass);color:var(--ink-soft)}
 #pay-history-filter .chip.on{font-weight:800}
 #pay-history-filter .chip svg{width:16px;height:16px;flex:none}
@@ -3136,7 +3144,6 @@ document.addEventListener("pointerdown",function(e){
       <div class="view-results-scroll">
         <div class="card" id="pay-pending" hidden style="padding:14px 16px;margin-bottom:12px"><p id="pay-pending-text" style="margin:0 0 10px"></p><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="pay-pending-topup" type="button"></button><button class="linklike" id="pay-pending-dismiss" type="button"></button></div></div>
         <div class="card" id="pay-hero">
-          <img decoding="async" class="zm" alt="" width="56" height="56" id="pay-zmoji" style="margin:0 auto 4px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
           <p class="micro" data-k="amount">Amount</p>
           <p class="amt num"><span id="pay-amt">10,000</span> <span style="font-size:18px" data-k="syp">SYP</span></p>
           <div class="amtchips" id="amt-chips"></div>
@@ -3148,10 +3155,16 @@ document.addEventListener("pointerdown",function(e){
             <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span style="font-size:18px" data-k="syp">SYP</span></p>
             <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"></span></p>
             <div id="pay-credit-usage">
-              <div><span data-k="pay_credit_usage">Credit limit usage</span><strong><bdi id="pay-credit-values" class="num" dir="ltr"></bdi></strong></div>
-              <button class="pm-credit-info" id="pay-credit-info" type="button" aria-labelledby="pay-credit-info-label">
-                <span aria-hidden="true">!</span><span class="sr" id="pay-credit-info-label" data-k="pay_credit_info">What is the credit limit?</span>
-              </button>
+              <div id="pay-credit-values">
+                <div class="pay-credit-pair">
+                  <span><small data-k="pay_credit_current">Current balance</small><bdi class="num" id="pay-credit-current"></bdi></span>
+                  <span class="pay-credit-slash" aria-hidden="true">/</span>
+                  <span><small data-k="pay_credit_limit">Credit limit</small><bdi class="num" id="pay-credit-limit"></bdi></span>
+                </div>
+                <button class="pm-credit-info" id="pay-credit-info" type="button" aria-labelledby="pay-credit-info-label">
+                  <span aria-hidden="true">!</span><span class="sr" id="pay-credit-info-label" data-k="pay_credit_info">What is the credit limit?</span>
+                </button>
+              </div>
               <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
             </div>
             <div id="bill-details">
@@ -3196,7 +3209,7 @@ document.addEventListener("pointerdown",function(e){
         </section>
         <div class="home-sec" id="pay-method-sec">
           <div class="pay-method-heading">
-            <p class="micro" data-k="method">Payment method</p>
+            <p class="micro" data-k="pay_main_method">Main Payment method</p>
           </div>
           <div id="methods">
             <div class="pay-provider-actions" id="pay-provider-actions"></div>
@@ -3862,7 +3875,7 @@ activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can�
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
 pay_bundle_activated:"Bundle activated",pay_bundle_ready:"Your bundle is now active and ready to use.",pay_bundle_home:"Go back to home page",pay_saved_card:"Saved card",pay_saved_account:"Saved account",pay_save_account:"Save account",pay_sub_paymera:"Pay by card",pay_sub_shamcash:"Pay from your wallet",pay_save_account_sub:"Pay faster next time, no typing.",pay_sham_account:"Sham Cash account number",pay_sham_account_error:"Enter a 16-digit Sham Cash account number.",pay_otp_title:"Confirm with OTP",pay_otp_prompt:"Enter the verification code to confirm your payment.",pay_paymera_otp_demo:"Demo. Enter any 6-digit code.",pay_sham_five_demo:"Demo. Enter any 5-digit code.",pay_sham_five_invalid:"Enter the 5-digit code.",pay_next:"Continue",
 pay_copy_txn:"Copy transaction ID",pay_txn_copied:"Transaction ID copied.",pay_txn_copy_failed:"Couldn’t copy the transaction ID.",
-pay_credit_usage:"Current balance / Credit limit",pay_credit_info:"What is the credit limit?",pay_due_by:"Due by",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_number:"Invoice number",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Please pay the overdue invoice(s) as well. They’ve been selected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
+pay_credit_current:"Current balance",pay_credit_limit:"Credit limit",pay_main_method:"Main Payment method",pay_add_to_bill:"Add to my bill",pay_bundle_payment:"Bundle payment",pay_credit_info:"What is the credit limit?",pay_due_by:"Due by",pay_credit_warning:"Credit limit exceeded.",pay_bills:"Bills",pay_payments:"Payments",pay_paid:"Paid",pay_unpaid:"Unpaid",pay_no_bills:"No invoices for this line.",pay_invoice_export:"Export invoice PDF",pay_invoice_period:"Billed period",pay_invoice_number:"Invoice number",pay_invoice_total:"Invoice total",pay_invoice_status:"Status",pay_invoice_demo:"Demo invoice",pay_invoice_charges:"Billed charges",pay_bill_required_notice:"Overdue bills must be paid and can’t be deselected.",pay_manage_methods:"Manage",pay_manage_title:"Saved payment methods",pay_make_default:"Set as default",pay_default:"Default",pay_clear_default:"Clear default",pay_remove_method:"Remove",pay_method_limit:"You can save up to 8 methods. Manage your saved methods to make room.",pay_method_required:"Choose a payment method.",
 pay_debug_add_due:"Add due bill",pay_debug_add_overdue:"Add overdue bill",pay_debug_due_added:"Due bill added to this line.",pay_debug_overdue_added:"Overdue bill added to this line.",pay_no_saved_methods:"No saved payment methods.",pay_due_status:"Due",pay_required:"Required",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
 pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
 pay_latest_invoice:"Latest invoice",
@@ -3913,7 +3926,7 @@ activation_credit:"تم بلوغ الحد الائتماني",activation_credit_
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
 pay_bundle_activated:"تم تفعيل الباقة",pay_bundle_ready:"باقتك مفعّلة الآن وجاهزة للاستخدام.",pay_bundle_home:"العودة إلى الصفحة الرئيسية",pay_saved_card:"بطاقة محفوظة",pay_saved_account:"حساب محفوظ",pay_save_account:"حفظ الحساب",pay_sub_paymera:"الدفع بالبطاقة",pay_sub_shamcash:"الدفع من محفظتك",pay_save_account_sub:"ادفع أسرع في المرة القادمة دون كتابة.",pay_sham_account:"رقم حساب شام كاش",pay_sham_account_error:"أدخل رقم حساب شام كاش المكوّن من 16 خانة.",pay_otp_title:"التأكيد برمز التحقق",pay_otp_prompt:"أدخل رمز التحقق لتأكيد دفعتك.",pay_paymera_otp_demo:"تجريبي. أدخل أي رمز من 6 أرقام.",pay_sham_five_demo:"تجريبي. أدخل أي رمز من 5 أرقام.",pay_sham_five_invalid:"أدخل الرمز المكوّن من 5 أرقام.",pay_next:"متابعة",
 pay_copy_txn:"نسخ معرّف العملية",pay_txn_copied:"تم نسخ معرّف العملية.",pay_txn_copy_failed:"تعذّر نسخ معرّف العملية.",
-pay_credit_usage:"الرصيد الجاري / الحد الائتماني",pay_credit_info:"ما هو حد الائتمان؟",pay_due_by:"يستحق في",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_number:"رقم الفاتورة",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"عليك دفع الفواتير المتأخرة أيضاً. تم تحديدها تلقائياً.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
+pay_credit_current:"الرصيد الجاري",pay_credit_limit:"الحد الائتماني",pay_main_method:"طريقة الدفع الرئيسية",pay_add_to_bill:"أضف إلى فاتورتي",pay_bundle_payment:"دفع قيمة الباقة",pay_credit_info:"ما هو حد الائتمان؟",pay_due_by:"يستحق في",pay_credit_warning:"تم تجاوز الحد الائتماني.",pay_bills:"الفواتير",pay_payments:"الدفعات",pay_paid:"مدفوعة",pay_unpaid:"غير مدفوعة",pay_no_bills:"لا توجد فواتير لهذا الخط.",pay_invoice_export:"تصدير الفاتورة PDF",pay_invoice_period:"مدة الفاتورة",pay_invoice_number:"رقم الفاتورة",pay_invoice_total:"مجموع الفاتورة",pay_invoice_status:"الحالة",pay_invoice_demo:"فاتورة تجريبية",pay_invoice_charges:"الرسوم المفوترة",pay_bill_required_notice:"يجب دفع الفواتير المتأخرة، ولا يمكن إلغاء تحديدها.",pay_manage_methods:"إدارة",pay_manage_title:"وسائل الدفع المحفوظة",pay_make_default:"تعيين كافتراضية",pay_default:"الافتراضية",pay_clear_default:"إلغاء الوسيلة الافتراضية",pay_remove_method:"إزالة",pay_method_limit:"يمكن حفظ 8 وسائل دفع. احذف إحدى الوسائل المحفوظة لإضافة وسيلة جديدة.",pay_method_required:"اختر طريقة الدفع.",
 pay_debug_add_due:"إضافة فاتورة مستحقة",pay_debug_add_overdue:"إضافة فاتورة متأخرة",pay_debug_due_added:"أُضيفت فاتورة مستحقة لهذا الخط.",pay_debug_overdue_added:"أُضيفت فاتورة متأخرة لهذا الخط.",pay_no_saved_methods:"لا توجد وسائل دفع محفوظة.",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
 pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
 pay_latest_invoice:"آخر فاتورة",
@@ -7471,7 +7484,7 @@ function ZI(key) { return S.theme === 'light' ? Z(key, 'INK') : Z(key, 'WHITE');
 function syncZmojiTones() {
   const set = (id, key) => { const el = $(id); if (el) el.src = ZI(key); };
   set('ob-z0', 'planet'); set('ob-z1', 'rocket'); set('ob-z2', 'shooting_star');
-  set('pts-zmoji', 'gift'); set('pay-zmoji', 'wallet');
+  set('pts-zmoji', 'gift');
   if (window.__syncCornerTones) window.__syncCornerTones();
 }
 
@@ -9748,13 +9761,121 @@ function previewBundleActivationError(outcome) {
 }
 
 /* --- v4 bundle popup: the workbook sections in the usage-popup language --- */
+function bundlePaymentMarkup() {
+  return `<div style="position:relative">
+    <p class="micro" id="bundle-pay-label">${T('b_pay_method')}</p>
+    <button class="payfield" id="pay-field" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="pay-dd" aria-labelledby="bundle-pay-label bundle-pay-value">
+      <span class="pay-bundle-brand" aria-hidden="true"></span>
+      <span class="dt" id="bundle-pay-value"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="dd paydd" id="pay-dd" role="menu" aria-labelledby="bundle-pay-label"></div>
+  </div>`;
+}
+function bindBundlePayment() {
+  const prepaid = b4LineType() === 'Prepaid';
+  const base = prepaid
+    ? {id:'balance', label:T('h_bal'), detail:fmtN(S.balance) + ' ' + T('syp'), icon:ZI('wallet')}
+    : {id:'bill', label:T('pay_add_to_bill')};
+  const {items, defaultId} = savedPaymentMethods();
+  const saved = items.filter(item => activePaymentProvider(item.provider))
+    .sort((a,b) => Number(b.id === defaultId) - Number(a.id === defaultId) || b.savedAt - a.savedAt)
+    .map(item => {
+      const provider = activePaymentProvider(item.provider);
+      return {id:item.id, label:(paymentMethodName(item) || B(provider.n)) + ' •••• ' + item.suffix, icon:PAY_METHOD_ICONS[item.provider]};
+    });
+  const providers = activePaymentProviders().map(provider => ({
+    id:provider.id, label:B(provider.n), icon:PAY_METHOD_ICONS[provider.id]
+  }));
+  const options = [base, ...saved, ...providers];
+  const field = $('pay-field');
+  const menu = $('pay-dd');
+  let selected = base;
+  const setOpen = open => {
+    menu.classList.toggle('on', open);
+    field.setAttribute('aria-expanded', String(open));
+  };
+  const showIcon = (host, option) => {
+    if (!option.icon) { host.innerHTML = paymentHistoryIcon('bill'); return; }
+    const image = document.createElement('img');
+    image.src = option.icon;
+    image.alt = '';
+    image.width = image.height = 22;
+    host.replaceChildren(image);
+  };
+  const sync = () => {
+    showIcon(field.querySelector('.pay-bundle-brand'), selected);
+    $('bundle-pay-value').textContent = selected.label + (selected.detail ? ' · ' + selected.detail : '');
+    for (const button of menu.children) {
+      const active = button.dataset.method === selected.id;
+      button.classList.toggle('cur', active);
+      button.setAttribute('aria-checked', String(active));
+    }
+  };
+  const buttons = options.map(option => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.method = option.id;
+    button.setAttribute('role','menuitemradio');
+    const icon = document.createElement('span');
+    icon.className = 'pay-bundle-brand';
+    icon.setAttribute('aria-hidden', 'true');
+    showIcon(icon, option);
+    const label = document.createElement('span');
+    label.className = 'dt';
+    label.textContent = option.label;
+    button.append(icon, label);
+    button.onclick = () => {
+      selected = option;
+      sync();
+      setOpen(false);
+      field.focus();
+    };
+    return button;
+  });
+  menu.replaceChildren(...buttons);
+  field.onclick = () => {
+    const open = !menu.classList.contains('on');
+    setOpen(open);
+    if (open) menu.querySelector('.cur')?.focus({preventScroll:true});
+  };
+  menu.onkeydown = event => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      setOpen(false);
+      field.focus();
+      return;
+    }
+    const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+    if (!step) return;
+    event.preventDefault();
+    buttons[(buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length].focus();
+  };
+  $('bundle-body').onpointerdown = event => {
+    if (!field.contains(event.target) && !menu.contains(event.target)) setOpen(false);
+  };
+  sync();
+  return () => selected.id;
+}
+function payForBundle(button, method, price, onPaid) {
+  if (pendingPayment) return;
+  runBundleActivation(button, () => {
+    if (price > 0 && method === 'balance' && S.balance < price) { openInsuf(price); return; }
+    if (price > 0 && method !== 'balance' && method !== 'bill') {
+      startPayment(method, {amount:price, onPaid});
+      return;
+    }
+    if (method === 'balance') S.balance -= price;
+    onPaid(method);
+  });
+}
+
 function openBundle(bd, onActivated) {
   var ar = LANG === 'ar';
   var popHk = bHeroKind(bd);
   var popHeroIcon = popHk === 'all' ? bd.z : ucHeroZ(popHk);
   var popHeroBg = popHk === 'all' ? 'var(--bu-data)' : ucCornerBg(popHk);
   var popHeroTone = (popHk === 'minutes' || popHk === 'sms' || popHk === 'social' || popHk === 'tv' || popHk === 'night' || popHk === 'restricted') ? 'WHITE' : 'INK';
-  var lt = b4LineType();
   var elig = b4Elig(bd);
   var cta = b4Cta(bd);
   var price = b4PriceNum(bd);
@@ -9797,12 +9918,9 @@ function openBundle(bd, onActivated) {
       return '<div class="bpop-row"><span class="k"><button type="button" class="linklike" style="min-height:30px;text-align:start"' + open + '>' + (ar ? svc.ka : svc.k) + '</button></span></div>';
     }).join('');
   }
-  var showPay = !active && cta.enabled && cta.pay === 'balance' && price > 0;
-  var showBill = !active && cta.enabled && cta.pay === 'bill';
   var showRenew = (elig === 'Yes' || elig === 'Yes*' || elig === 'GATED');
   var pendingAuto = active ? !!active.autoRenew : true;
   if (bd.renew === 'once') pendingAuto = false;
-  S.payMethod = 'balance';
   $('bundle-body').innerHTML = ''
     + '<div class="bpop-head">'
     + '<div style="display:flex;gap:14px;align-items:center">'
@@ -9826,11 +9944,10 @@ function openBundle(bd, onActivated) {
     + offerRow
     + ussdRow
     + '</div>'
-    + (showBill ? '<p class="cap" style="color:var(--ink-soft)">' + (ar ? 'يُضاف إلى فاتورة دورة الفوترة' : 'Added to your postpaid bill') + '</p>' : '')
     + (svcRows ? '<p class="micro">' + (ar ? 'الخدمات المشمولة' : 'Included services') + '</p><div class="card" style="padding:6px 16px;background:var(--glass-deep)"><div class="bu-usage-wrap"><div class="bu-usage-scroll">' + svcRows + '</div><div class="bu-usage-fade" aria-hidden="true"></div></div></div>' : '')
     + '</div>'
     + '<div class="bpop-foot">'
-    + (showPay ? '<div style="position:relative"><p class="micro">' + T('b_pay_method') + '</p><button class="payfield" id="pay-field" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="' + T('b_pay_method') + '"><span class="pay-ic-w"><img decoding="async" src="' + ZI('wallet') + '" alt="" width="22" height="22"></span><span class="pay-ic-c" style="display:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><span class="dt">' + T('h_bal') + ' · ' + fmtN(S.balance) + ' ' + T('syp') + '</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="dd paydd" id="pay-dd" role="menu" aria-label="' + T('b_pay_method') + '"><button type="button" role="menuitemradio" aria-checked="true" data-method="balance" class="cur"><img decoding="async" src="' + ZI('wallet') + '" alt="" width="26" height="26"><span class="dt">' + T('h_bal') + '<span class="ds2" style="display:block">' + fmtN(S.balance) + ' ' + T('syp') + '</span></span></button><button type="button" role="menuitemradio" aria-checked="false" data-method="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span class="dt">' + T('h_card') + '</span></button></div></div>' : '')
+    + bundlePaymentMarkup()
     + (showRenew ? '<div style="display:flex;align-items:center;justify-content:space-between;gap:14px"><p style="font-weight:800">' + T('b_renew') + '</p><button class="bswitch" id="btn-renew" type="button" role="switch" aria-checked="' + ((pendingAuto && bd.renew === 'auto') ? 'true' : 'false') + '" ' + (bd.renew === 'once' || elig === 'GATED' ? 'disabled' : '') + ' aria-label="' + T('b_renew') + '"><span class="knob"></span></button></div>' : '')
     + '<div class="srow"><button class="btn" id="btn-sub"' + (cta.enabled ? '' : ' disabled') + '>' + cta.label + '</button></div>'
     + '<p class="cap" style="text-align:center;color:var(--ink-faint)">' + (cta.enabled ? T('b_terms') : cta.reason) + '</p>'
@@ -9859,66 +9976,16 @@ function openBundle(bd, onActivated) {
     }
     else { pendingAuto = !pendingAuto; syncSw(); }
   };
-  var payField = $('pay-field');
-  var payDd = $('pay-dd');
-  var syncPayField = function () {
-    if (!payField) return;
-    var card = S.payMethod === 'card';
-    payField.querySelector('.pay-ic-w').style.display = card ? 'none' : '';
-    payField.querySelector('.pay-ic-c').style.display = card ? '' : 'none';
-    payField.querySelector('.dt').textContent = card ? T('h_card') : T('h_bal') + ' · ' + fmtN(S.balance) + ' ' + T('syp');
-    payDd.querySelectorAll('button').forEach(function (b) {
-      var on = b.dataset.method === S.payMethod;
-      b.classList.toggle('cur', on);
-      b.setAttribute('aria-checked', on ? 'true' : 'false');
-    });
-  };
-  var closePayDd = function () {
-    if (!payDd) return;
-    payDd.classList.remove('on');
-    if (payField) payField.setAttribute('aria-expanded', 'false');
-  };
-  if (payField) {
-    payField.onclick = function () {
-      var open = payDd.classList.toggle('on');
-      payField.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) { var cur = payDd.querySelector('button.cur'); if (cur) cur.focus({ preventScroll: true }); payDd.scrollIntoView({ block: 'nearest' }); }
-    };
-    payDd.querySelectorAll('button').forEach(function (b) {
-      b.onclick = function () { S.payMethod = b.dataset.method; syncPayField(); closePayDd(); };
-    });
-    payDd.addEventListener('keydown', function (e) {
-      var btns = Array.prototype.slice.call(payDd.querySelectorAll('button'));
-      var i = btns.indexOf(document.activeElement);
-      if (e.key === 'ArrowDown') { btns[(i + 1) % btns.length].focus(); e.preventDefault(); }
-      if (e.key === 'ArrowUp') { btns[(i - 1 + btns.length) % btns.length].focus(); e.preventDefault(); }
-    });
-    var sh = $('sh-bundle');
-    if (sh && !sh._payOutside) {
-      sh._payOutside = true;
-      sh.addEventListener('pointerdown', function (e) {
-        var dd = $('pay-dd');
-        if (!dd || !dd.classList.contains('on')) return;
-        if (dd.contains(e.target) || e.target.closest('#pay-field')) return;
-        dd.classList.remove('on');
-        var f = $('pay-field');
-        if (f) f.setAttribute('aria-expanded', 'false');
-      });
-    }
-  }
+  const selectedPayment = bindBundlePayment();
   var subscribe = $('btn-sub');
   subscribe.onclick = function () {
     if (!cta.enabled) return;
     VIB(15);
-    var method = cta.pay === 'bill' ? 'bill' : (S.payMethod || 'balance');
-    var autoRenew = pendingAuto;
-    runBundleActivation(subscribe, () => {
-      if (activeCatalogBundle(bd)) { openBundleActivationError('active', B(bd.n)); return; }
-      if (cta.pay === 'balance' && method === 'balance' && S.balance < price) {
-        openInsuf(price, bd.n);
-        return;
-      }
-      if (cta.pay === 'balance' && method === 'balance') S.balance -= price;
+    const name = B(bd.n);
+    if (activeCatalogBundle(bd)) { openBundleActivationError('active', name); return; }
+    const autoRenew = pendingAuto;
+    payForBundle(subscribe, selectedPayment(), price, method => {
+      if (activeCatalogBundle(bd)) { openBundleActivationError('active', name); return; }
       hAppendPurchase(bd, price, bd.renew === 'auto' && autoRenew, method);
       renderUsageNums();
       onActivated?.();
@@ -9982,25 +10049,20 @@ function openService(svc) {
     + (svc.notes ? '<p class="cap" style="color:var(--ink-soft)">' + svc.notes + '</p>' : '')
     + '</div>'
     + '<div class="bpop-foot">'
+    + bundlePaymentMarkup()
     + '<div class="srow"><button class="btn" id="btn-sub"' + (ctaEnabled ? '' : ' disabled') + '>' + ctaLabel + '</button></div>'
     + '<p class="cap" style="text-align:center;color:var(--ink-faint)">' + (ctaEnabled ? T('b_terms') : ctaReason) + '</p>'
     + '</div>';
   openSheet($('sh-bundle'));
   var uc = $('b-ussd-copy');
   if (uc) uc.onclick = function () { var code = svc.ussd; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function () { toast(T('b_link_copied')); }, function () { toast(T('b_link_copied')); }); else toast(T('b_link_copied')); };
+  const selectedPayment = bindBundlePayment();
   var subscribe = $('btn-sub');
   subscribe.onclick = function () {
     if (!ctaEnabled) return;
     if (isLink && svc.link) { window.open(svc.link, '_blank'); closeOverlays(); return; }
     VIB(15);
-    runBundleActivation(subscribe, () => {
-      if (lt !== 'Postpaid' && S.balance < price) {
-        openInsuf(price);
-        return;
-      }
-      if (lt !== 'Postpaid') S.balance -= price;
-      openBundleActivationSuccess();
-    });
+    payForBundle(subscribe, selectedPayment(), price, openBundleActivationSuccess);
   };
 }
 /* ================= end v137 bundle popup ================= */
@@ -10347,7 +10409,12 @@ function hDate(iso) { const p = iso.split('-'); const m = parseInt(p[1], 10); co
 function hMonthTitle(key) { const p = key.split('-'); const m = parseInt(p[1], 10); const y = parseInt(p[0], 10); return LANG === 'ar' ? H_MON_AR[m - 1] + ' ' + hYear(y) : H_MON_L[m - 1] + ' ' + hYear(y); }
 function hExpiring(e) { if (e.status !== 'active' || !e.vt) return false; const t2 = new Date(e.vt + 'T00:00:00'); const n = new Date(); n.setHours(0,0,0,0); const diff = Math.round((t2 - n) / 864e5); return diff >= 0 && diff <= 3; }
 function hPill(e) { if (e.status === 'failed') return ['failed', T('h_failed')]; if (e.status === 'refunded') return ['refunded', T('h_refunded')]; if (e.status === 'expired') return ['expired', T('h_expired')]; if (hExpiring(e)) return ['expiring', T('h_expiring')]; return ['active', T('h_active')]; }
-function hMethod(e) { return e.method === 'card' ? T('h_card') : T('h_bal'); }
+function hMethod(e) {
+  if (e.method === 'bill') return T('pay_add_to_bill');
+  if (e.method === 'card') return T('h_card');
+  const provider = METHODS.find(method => method.id === e.method);
+  return provider ? B(provider.n) : T('h_bal');
+}
 function hRemainLine(e, bd) { if (e.status !== 'active' || !e.rem) return null; if (e.rem.gb != null && bd.dataGB) return T('h_left').replace('{x}', fmtN(e.rem.gb) + ' ' + (LANG === 'ar' ? 'غيغا' : 'GB')); if (e.rem.min != null && bd.m) return T('h_left').replace('{x}', fmtN(e.rem.min) + ' ' + (LANG === 'ar' ? 'دقيقة' : 'min')); return null; }
 function hThirdLine(e, bd) {
   if (e.status === 'failed') return (e.fail ? (LANG === 'ar' ? e.fail.ar : e.fail.en) + ' · ' : '') + T('h_no_charge');
@@ -11478,8 +11545,8 @@ function renderBillLines() {
   const balance = currentCycleBalance(type, now);
   const creditLimit = DEMO_CREDIT_LIMITS[type];
   const creditNumber = new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en', {useGrouping:false});
-  const creditValues = creditNumber.format(balance) + '/' + creditNumber.format(creditLimit || 0);
-  $('pay-credit-values').textContent = creditValues;
+  $('pay-credit-current').textContent = creditNumber.format(balance);
+  $('pay-credit-limit').textContent = creditNumber.format(creditLimit || 0);
   $('pay-credit-warning').hidden = !creditLimit || balance <= creditLimit;
   $('pay-bill-cycle-text').textContent = T('pay_due_by') + ' · ' + hDate(nextCycle);
   const host = $('bill-lines');
@@ -11495,10 +11562,17 @@ function renderBillLines() {
     input.type = 'checkbox';
     input.value = bill.id;
     input.checked = required || !excludedInvoices.has(bill.id);
-    input.disabled = required;
+    if (required) {
+      input.setAttribute('aria-disabled', 'true');
+      input.onclick = event => {
+        event.preventDefault();
+        if ($('toast').textContent !== T('pay_bill_required_notice') || !$('toast').classList.contains('on')) {
+          toast(T('pay_bill_required_notice'));
+        }
+      };
+    }
     input.addEventListener('change', () => {
       if (required) return;
-      if (input.checked && bills.some(invoice => isOverdueBill(invoice))) toast(T('pay_bill_required_notice'));
       if (input.checked) excludedInvoices.delete(bill.id);
       else excludedInvoices.add(bill.id);
       syncBillPayment(bills);
@@ -11518,7 +11592,7 @@ function paymentDate(entry, includeTime = false) {
   return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', options).format(entry.paidAt);
 }
 function paymentKindLabel(kind) {
-  return T({bill:'pay_invoice_payment', account:'pay_account_payment', recharge:'pay_seg_re'}[kind]);
+  return T({bill:'pay_invoice_payment', account:'pay_account_payment', recharge:'pay_seg_re', bundle:'pay_bundle_payment'}[kind]);
 }
 function paymentTransactionNumber(id) {
   const value = String(id || '');
@@ -11535,13 +11609,13 @@ function paymentReceipt(entry, number) {
   const rows = [
     [T(Number.isFinite(entry.paidAt) ? 'rcpt_date' : 'pay_receipt_date'), paymentDate(entry, true)]
   ];
-  if (entry.kind !== 'recharge' && b4LineType(number) !== 'Prepaid') {
+  if ((entry.kind === 'bill' || entry.kind === 'account') && b4LineType(number) !== 'Prepaid') {
     rows.push([T('pay_billing_cycles'), cycles.join(LANG === 'ar' ? '، ' : ', ') || '—']);
   }
   const reference = paymentTransactionNumber(entry.id);
   rows.push(
     [T('rcpt_txn'), reference || '—', Boolean(reference)],
-    [T('method'), B(METHODS.find(method => method.id === entry.method)?.n)],
+    [T('pay_main_method'), B(METHODS.find(method => method.id === entry.method)?.n)],
     [T('pay_receipt_line'), number]
   );
   return {id:reference, title:T('rcpt_t'), amount:fmtN(entry.amount) + ' ' + T('syp'), rows};
@@ -11714,7 +11788,6 @@ function openPayInvoice(bill) {
       if (invoice.id !== bill.id && !isOverdueBill(invoice)) excludedInvoices.add(invoice.id);
     }
     payTab('bill');
-    if (!isOverdueBill(bill) && unpaid.some(invoice => isOverdueBill(invoice))) toast(T('pay_bill_required_notice'));
   };
   openSheet($('sh-pay-invoice'));
 }
@@ -11988,16 +12061,18 @@ function openDemoProviderCheckout(transaction,provider) {
 const PAYMENT_CHECKOUT_ADAPTERS=Object.freeze({
   paymera:openPaymeraCheckout,shamcash:openShamCashCheckout,demo:openDemoProviderCheckout
 });
-function startPayment(optionId) {
-  if (!S.authed || pendingPayment || S.tab !== 'pay' || S.paySeg === 'history') return;
+function startPayment(optionId, bundlePayment) {
+  const isPaymentOpen = () => bundlePayment ? openEl === $('sh-bundle') : S.tab === 'pay' && S.paySeg !== 'history';
+  if (!S.authed || pendingPayment || !isPaymentOpen()) return;
   const method = activePaymentProvider(optionId) || savedPaymentMethods().items.find(item => item.id === optionId);
   const provider = method && activePaymentProvider(method.provider || method.id);
   const openCheckout = provider && PAYMENT_CHECKOUT_ADAPTERS[provider.checkout];
   if (!method || !provider || typeof openCheckout !== 'function') { toast(T('pay_debug_unavailable')); return; }
   const segment = paymentSegment();
-  const quote = segment === 'bill' ? billPaymentQuote(outstandingInvoices()) : {advance:0,invoices:[],amount:S.payAmt};
+  const quote = bundlePayment ? {advance:0,invoices:[],amount:bundlePayment.amount}
+    : segment === 'bill' ? billPaymentQuote(outstandingInvoices()) : {advance:0,invoices:[],amount:S.payAmt};
   const {advance, invoices, amount} = quote;
-  const kind = segment === 'bill' && advance > 0 ? 'account' : segment;
+  const kind = bundlePayment ? 'bundle' : segment === 'bill' && advance > 0 ? 'account' : segment;
   if (!Number.isSafeInteger(amount) || amount <= 0) {
     toast(LANG === 'ar' ? 'يرجى تحديد مبلغ دفع صالح.' : 'Enter a valid payment amount.');
     return;
@@ -12012,10 +12087,11 @@ function startPayment(optionId) {
     invoices:invoices.map(bill => bill.id), loginAt:mvpSessionLoginAt, date:new Date().toISOString().slice(0,10)
   };
   transaction.optionId = optionId;
+  transaction.onBundlePaid = bundlePayment?.onPaid;
   pendingPayment = transaction;
   syncPaymentMethodActions();
   paymentConfirmTimer = setTimeout(() => {
-    if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt || S.tab !== 'pay' || S.paySeg === 'history' || transaction.line !== currentLineKey()) {
+    if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt || !isPaymentOpen() || transaction.line !== currentLineKey()) {
       if (pendingPayment === transaction) cancelPayment();
       return;
     }
@@ -12044,12 +12120,12 @@ window.addEventListener('message', event => {
   }
 });
 function completePayment(transaction, methodId, suffix) {
-  if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt) return;
+  if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt || transaction.line !== currentLineKey()) return;
   closeOverlays();
   // Ignore a stale confirmation if any selected invoice was already paid.
   const paid = new Set(paymentHistory.filter(entry => entry.line === transaction.line).flatMap(entry => entry.invoices));
   if (transaction.invoices.some(id => paid.has(id))) { impRenderPaySeg(); return; }
-  const {loginAt,number,owner,savedSuffix:usedSavedMethod,shamSuffix,shamSaveId,optionId,methodName,...entry} = transaction;
+  const {loginAt,number,owner,savedSuffix:usedSavedMethod,shamSuffix,shamSaveId,optionId,methodName,onBundlePaid,...entry} = transaction;
   const receiptEntry = {...entry, paidAt:Date.now()};
   paymentHistory.unshift(receiptEntry);
   if (methodId && /^\d{4}$/.test(suffix || '')) {
@@ -12064,6 +12140,7 @@ function completePayment(transaction, methodId, suffix) {
     } else toast(T('pay_method_limit'));
   }
   savePayments();
+  if (onBundlePaid) { onBundlePaid(transaction.method); return; }
   if (transaction.line === currentLineKey() && transaction.kind === 'recharge') S.balance += transaction.amount;
   if (transaction.line === currentLineKey()) {
     excludedInvoices.clear();
@@ -14409,72 +14486,6 @@ group();
 })();
 </script>
 
-<script>
-/* Bundle popup payment methods (2026-12-20): Balance + every saved
-   Paymera/Sham Cash method + new Paymera / new Sham Cash. Card removed. */
-(function(){
-  function options(){
-    const opts=[{id:'balance',label:T('h_bal'),sub:fmtN(S.balance)+' '+T('syp'),icon:ZI('wallet')}];
-    try{
-      const {items,defaultId}=savedPaymentMethods();
-      items.filter(i=>activePaymentProvider(i.provider))
-        .sort((a,b)=>Number(b.id===defaultId)-Number(a.id===defaultId)||b.savedAt-a.savedAt)
-        .forEach(i=>{
-          const m=activePaymentProvider(i.provider);
-          opts.push({id:i.id,label:(paymentMethodName(i)||B(m.n))+' \u2022\u2022\u2022\u2022 '+i.suffix,
-            sub:(i.id===defaultId?(LANG==='ar'?'الافتراضية':'Default'):''),
-            icon:PAY_METHOD_ICONS[i.provider]});
-        });
-      activePaymentProviders().forEach(m=>{
-        opts.push({id:m.id,label:B(m.n),
-          sub:(LANG==='ar'?(m.id==='paymera'?'بطاقة جديدة':'حساب جديد'):(m.id==='paymera'?'New card':'New account')),
-          icon:PAY_METHOD_ICONS[m.id]});
-      });
-    }catch(e){}
-    return opts;
-  }
-  function rebuild(){
-    const dd=document.getElementById('pay-dd'),field=document.getElementById('pay-field');
-    if(!dd||!field)return;
-    const opts=options();
-    if(!opts.some(o=>o.id===S.payMethod))S.payMethod='balance';
-    dd.replaceChildren(...opts.map(o=>{
-      const b=document.createElement('button');
-      b.type='button';b.setAttribute('role','menuitemradio');
-      b.dataset.method=o.id;
-      const on=o.id===S.payMethod;
-      b.className=on?'cur':'';b.setAttribute('aria-checked',on?'true':'false');
-      const img=document.createElement('img');img.src=o.icon;img.alt='';img.width=img.height=26;
-      img.style.borderRadius='7px';
-      const dt=document.createElement('span');dt.className='dt';dt.textContent=o.label;
-      if(o.sub){const ds=document.createElement('span');ds.className='ds2';
-        ds.style.display='block';ds.textContent=o.sub;dt.append(ds);}
-      b.append(img,dt);
-      b.onclick=()=>{S.payMethod=o.id;syncField();dd.classList.remove('on');
-        field.setAttribute('aria-expanded','false');};
-      return b;
-    }));
-    syncField();
-  }
-  function syncField(){
-    const field=document.getElementById('pay-field');if(!field)return;
-    const o=options().find(x=>x.id===S.payMethod)||options()[0];
-    const w=field.querySelector('.pay-ic-w'),c=field.querySelector('.pay-ic-c');
-    if(w){w.style.display='';w.innerHTML='<img decoding="async" src="'+o.icon+'" alt="" width="22" height="22" style="border-radius:6px">';}
-    if(c)c.style.display='none';
-    const dt=field.querySelector('.dt');
-    if(dt)dt.textContent=o.id==='balance'?o.label+' \u00b7 '+o.sub:o.label;
-    const dd=document.getElementById('pay-dd');
-    if(dd)dd.querySelectorAll('button').forEach(b=>{
-      const on=b.dataset.method===S.payMethod;
-      b.classList.toggle('cur',on);b.setAttribute('aria-checked',on?'true':'false');});
-  }
-  const sh=document.getElementById('sh-bundle');
-  if(sh)new MutationObserver(()=>{if(sh.classList.contains('on'))rebuild();})
-    .observe(sh,{attributes:true,attributeFilter:['class']});
-})();
-</script>
-
 <style>
 .pay-name-field{margin-top:10px}
 .pm-name-input{width:100%;box-sizing:border-box;margin-top:10px;padding:13px 16px;border-radius:16px;
@@ -14503,7 +14514,7 @@ group();
 </style>
 
 <style>
-.pm-credit-info{position:absolute;inset-inline-end:10px;top:10px;width:19px;height:19px;
+.pm-credit-info{flex:none;width:24px;height:24px;
  border:1px solid #23AEB7;background:#FFFFFF;border-radius:50%;display:grid;place-items:center;
  color:#281F51;font-size:12px;font-weight:900;cursor:pointer;padding:0}
 </style>
