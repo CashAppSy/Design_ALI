@@ -2008,6 +2008,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   .bill-payment-options label{transition:background-color .2s ease,color .2s ease}
 }
 #bill-details-toggle{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:152px;max-width:100%;height:62px;padding:0;margin:6px auto 0;border:none;border-radius:0;background:transparent;box-shadow:none;appearance:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:600;font-size:13px;-webkit-tap-highlight-color:transparent}
+#bill-details-toggle[aria-expanded="true"]{gap:8px}
 #bill-details-toggle .bill-more{position:relative;top:3px}
 #bill-details-toggle .bill-word{line-height:19px;white-space:nowrap;opacity:.82}
 #bill-details-toggle[aria-expanded="true"] .bill-more,#bill-details-toggle[aria-expanded="false"] .bill-less{display:none}
@@ -3240,8 +3241,8 @@ document.addEventListener("pointerdown",function(e){
             </div>
             <button type="button" id="bill-details-toggle" aria-expanded="false" aria-controls="bill-details">
              <span class="bill-word bill-more" data-k="pay_show_details">Show details</span>
-             <span class="bill-word bill-less" data-k="pay_hide_details">Hide details</span>
              <span class="bill-ring" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+             <span class="bill-word bill-less" data-k="pay_hide_details">Hide details</span>
             </button>
           </div>
         </div>
