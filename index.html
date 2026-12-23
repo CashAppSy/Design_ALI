@@ -1962,11 +1962,9 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #sh-credit-faq dd{margin:3px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.45}
 #sh-credit-faq dd+dt{margin-top:11px;padding-top:11px;border-top:1px solid var(--glass-brd)}
 #sh-credit-faq bdi{font-weight:800;font-variant-numeric:tabular-nums}
-.pay-credit-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:9px;min-width:0}
-.pay-credit-pair>span:not(.pay-credit-slash){display:flex;flex-direction:column;align-items:center;line-height:1.15}
-.pay-credit-pair bdi{white-space:nowrap;color:var(--ink);font-size:clamp(15px,4.2vw,17px);font-weight:800}
-.pay-credit-pair small{color:var(--ink-soft);font-size:var(--f-micro)}
-.pay-credit-slash{color:var(--ink-soft);font-size:17px}
+#pay-credit-values{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:3px 4px;font-weight:700}
+.pay-credit-pair{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:clamp(15px,4.2vw,17px);font-weight:800;font-variant-numeric:tabular-nums}
+.pay-credit-slash{color:var(--ink-soft);font-weight:500}
 .pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pay-credit-warning{margin:6px 0 0;color:var(--ink);font-weight:700}
 #pay-history-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(224px,100%);margin:0 auto 12px 0;gap:8px}
@@ -2052,12 +2050,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-lines input:checked::after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 #bill-lines input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #pay-invoices-pane h2{margin-bottom:10px}
-#bill-lines .bill-required{cursor:default}
 #bill-lines .bill-overdue{margin-top:5px;padding:2px 8px;border-radius:var(--r-pill);background:#281f51;color:#e6efbd;font-weight:800}
 @media (max-width:340px){
   #bill-lines .pay-invoice{padding-inline:10px;gap:8px}
 }
-#pay-bill-count{font-size:var(--f-cap);text-align:center;color:var(--ink-soft);margin:0 0 18px}
 #pay-account-amount{width:100%;min-height:52px;margin-top:8px;text-align:center;font-size:22px;font-weight:800}
 #sh-provider-checkout{height:min(610px,calc(100dvh - 70px));max-height:calc(100% - 60px);padding:0;background:#0d133b;border-color:#353d5d;overflow:hidden}
 #sh-provider-checkout.is-otp{height:min(460px,calc(100dvh - 70px))}
@@ -3195,31 +3191,31 @@ document.addEventListener("pointerdown",function(e){
                 <span data-k="custom_ph">Custom amount</span>
               </label>
             </fieldset>
-            <div id="bill-details" hidden>
-              <div id="pay-credit-usage">
-                <div id="pay-credit-values">
-                  <div class="pay-credit-pair">
-                    <span><small data-k="pay_credit_current">Current balance</small><bdi class="num" id="pay-credit-current" dir="ltr"></bdi></span>
-                    <span class="pay-credit-slash" aria-hidden="true">/</span>
-                    <span><small data-k="pay_credit_limit">Credit limit</small><bdi class="num" id="pay-credit-limit" dir="ltr"></bdi></span>
-                  </div>
-                </div>
-                <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
-              </div>
-            </div>
             <div id="pay-account-pane" inert>
               <div>
                 <label for="pay-account-amount" class="micro" data-k="custom_ph">Custom amount</label>
                 <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="pay_enter_amount" placeholder="Enter amount">
               </div>
             </div>
-            <div id="pay-invoices-pane" hidden>
+            <div id="bill-details" hidden>
+              <div id="pay-invoices-pane">
                 <h2 class="micro" data-k="pay_billing_cycles">Billing cycles due</h2>
                 <div id="bill-lines" class="pay-invoices"></div>
-                <p id="pay-bill-count" aria-live="polite"></p>
                 <p id="pay-no-outstanding" class="sd" data-k="pay_no_invoices" hidden>No outstanding invoices.</p>
+              </div>
+              <div id="pay-credit-usage">
+                <div id="pay-credit-values">
+                  <span data-k="pay_credit_limit">Credit limit</span>
+                  <span class="pay-credit-pair" dir="ltr">
+                    <bdi class="num" id="pay-credit-current"></bdi>
+                    <span class="pay-credit-slash">/</span>
+                    <bdi class="num" id="pay-credit-limit"></bdi>
+                  </span>
+                </div>
+                <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
+              </div>
             </div>
-            <button type="button" id="bill-details-toggle" aria-controls="bill-details pay-invoices-pane" aria-expanded="false">
+            <button type="button" id="bill-details-toggle" aria-controls="bill-details" aria-expanded="false">
               <span data-k="pay_show_details">Show details</span>
               <span data-k="pay_hide_details">Hide details</span>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
@@ -3242,11 +3238,7 @@ document.addEventListener("pointerdown",function(e){
           <div id="pay-history-invoices" class="pay-invoices" hidden></div>
         </section>
         <div class="home-sec" id="pay-method-sec">
-          <div class="pay-method-heading">
-            <p class="micro" data-k="pay_main_method">Main Payment method</p>
-          </div>
           <div id="methods">
-            <div class="pay-provider-actions" id="pay-provider-actions"></div>
             <section class="pay-saved-panel" id="pay-saved-panel" hidden aria-labelledby="pay-saved-heading">
               <div class="pay-saved-header">
                 <h3 class="pay-saved-heading" id="pay-saved-heading" data-k="pay_manage_title">Saved payment methods</h3>
@@ -3254,6 +3246,12 @@ document.addEventListener("pointerdown",function(e){
               </div>
               <div class="pay-saved-actions" id="pay-saved-actions"></div>
             </section>
+            <div>
+              <div class="pay-method-heading">
+                <p class="micro" data-k="pay_main_method">Main Payment method</p>
+              </div>
+              <div class="pay-provider-actions" id="pay-provider-actions"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -10723,11 +10721,11 @@ function bindPay() {
   $('pay-manage-methods').onclick = () => { renderManagedPaymentMethods(); openSheet($('sh-pay-methods')); };
   $('bill-details-toggle').onclick = () => setBillDetails($('bill-details').hidden);
   $('pay-mode-due').onchange = $('pay-mode-custom').onchange = () => {
-    excludedInvoices.clear();
+    selectedBillCount = null;
     syncBillPayment();
   };
   $('pay-account-amount').oninput = event => {
-    excludedInvoices.clear();
+    selectedBillCount = null;
     event.target.value = arToLatin(event.target.value).replace(/\D/g,'').slice(0,7);
     syncBillPayment();
   };
@@ -11468,7 +11466,8 @@ const MAX_SAVED_METHODS = 8;
 let paymentMethodsByOwner = {};
 let invoiceLedger = {};
 let payHistoryView = 'bills';
-const excludedInvoices = new Set();
+// A count selects the oldest invoices. Null uses the explicit payment mode.
+let selectedBillCount = null;
 let pendingPayment = null;
 let paymentConfirmTimer;
 let shamResendTimer;
@@ -11546,6 +11545,7 @@ function addDebugInvoice(overdue) {
   const id = 'INV-' + date.slice(0,7).replace('-','') + '-' + line.slice(-4) + '-D' + crypto.randomUUID().slice(0,8).toUpperCase();
   invoiceLedger[line].push({id,date,dueDate,amount:DEMO_INVOICE_AMOUNTS[type][overdue ? 1 : 0]});
   savePayments();
+  selectedBillCount = null;
   $('pay-mode-due').checked = true;
   closeOverlays().then(() => {
     payTab('bill');
@@ -11553,7 +11553,8 @@ function addDebugInvoice(overdue) {
   });
 }
 function outstandingInvoices() {
-  return issuedInvoices().filter(invoice => !invoice.paid);
+  return issuedInvoices().filter(invoice => !invoice.paid)
+    .sort((a,b) => a.date.localeCompare(b.date) || billDueDate(a).localeCompare(billDueDate(b)));
 }
 function billCycleLabel(date) {
   return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', {month:'long',year:'numeric',timeZone:'UTC'})
@@ -11569,13 +11570,18 @@ function isOverdueBill(bill, now = new Date()) {
   const [year, month, day] = end.split('-').map(Number);
   return now >= new Date(year, month - 1, day + 1);
 }
+function selectBillPrefix(count, total) {
+  const full = count === total;
+  selectedBillCount = full ? null : count;
+  $(full ? 'pay-mode-due' : 'pay-mode-custom').checked = true;
+}
 function billPaymentQuote(bills) {
   // A partial selection still pays the checked invoices until the amount is edited.
-  if ($('pay-mode-custom').checked && !excludedInvoices.size) {
+  if ($('pay-mode-custom').checked && selectedBillCount === null) {
     const advance = Number($('pay-account-amount').value);
     return {advance, invoices:[], amount:advance};
   }
-  const invoices = bills.filter(bill => isOverdueBill(bill) || !excludedInvoices.has(bill.id));
+  const invoices = bills.slice(0, selectedBillCount ?? bills.length);
   return {advance:0, invoices, amount:invoices.reduce((sum,bill) => sum + bill.amount, 0)};
 }
 // The demo accrues the recurring charge across the current billing month.
@@ -11586,15 +11592,13 @@ function currentCycleBalance(type, now) {
 }
 function setBillDetails(expanded) {
   $('bill-details').hidden = !expanded;
-  $('pay-invoices-pane').hidden = !expanded;
   $('bill-details-toggle').setAttribute('aria-expanded', String(expanded));
 }
 function syncBillPayment(bills = outstandingInvoices()) {
   const custom = $('pay-mode-custom').checked;
   $('pay-account-pane').inert = !custom;
   const {invoices, amount} = billPaymentQuote(bills);
-  if (custom && excludedInvoices.size) $('pay-account-amount').value = amount || '';
-  $('pay-bill-count').textContent = T('pay_cycle_count').replace('{selected}', fmtN(invoices.length)).replace('{total}', fmtN(bills.length));
+  if (custom && selectedBillCount !== null) $('pay-account-amount').value = amount || '';
   const selected = new Set(invoices.map(bill => bill.id));
   $('bill-lines').querySelectorAll('input').forEach(input => { input.checked = selected.has(input.value); });
   syncPaymentMethodActions();
@@ -11629,14 +11633,15 @@ $('pay-credit-info').onclick = () => {
   const bills = outstandingInvoices();
   const overdue = bills.filter(bill => isOverdueBill(bill));
   add('pay_billing_cycles', fmtN(bills.length),
-    'Number of billing periods with an unpaid invoice.',
-    'عدد دورات الفوترة التي لم تُسدّد فواتيرها بعد.');
+    'Select an invoice to include all earlier ones. Deselect it to clear it and all later ones.',
+    'اختيار فاتورة يحدّد كل الفواتير السابقة لها. إلغاء تحديدها يلغي تحديدها وتحديد كل الفواتير اللاحقة.');
   if (overdue.length) add('pay_overdue', money(fmtN(overdue.reduce((sum,bill) => sum + bill.amount, 0))),
-    'Included in the amount due. These invoices are past their due dates and must be paid first.',
-    'جزء من المبلغ المستحق يشمل الفواتير التي تجاوزت موعد سدادها ويجب دفعها أولاً.');
+    'These invoices are past their due dates and included in the amount due.',
+    'فواتير تجاوزت موعد سدادها وتدخل قيمتها ضمن المبلغ المستحق.');
+  const manual = $('pay-mode-custom').checked && selectedBillCount === null;
   add($('pay-mode-custom').checked ? 'custom_ph' : 'pay_due_amount', money(fmtN(billPaymentQuote(bills).amount || 0)),
-    $('pay-mode-custom').checked ? 'The amount you entered to pay toward your account.' : 'Total of the invoices you selected for payment.',
-    $('pay-mode-custom').checked ? 'المبلغ الذي أدخلته للدفع على حسابك.' : 'مجموع الفواتير التي حدّدتها للدفع.');
+    manual ? 'The amount you entered to pay toward your account.' : 'Total of the invoices you selected for payment.',
+    manual ? 'المبلغ الذي أدخلته للدفع على حسابك.' : 'مجموع الفواتير التي حدّدتها للدفع.');
   sheet.scrollTop = 0;
   openSheet(sheet);
 };
@@ -11656,38 +11661,19 @@ function renderBillLines() {
   const host = $('bill-lines');
   host.replaceChildren();
   host.hidden = !bills.length;
-  $('pay-bill-count').hidden = !bills.length;
   $('pay-no-outstanding').hidden = Boolean(bills.length);
-  for (const bill of bills.slice().reverse()) {
-    const required = isOverdueBill(bill, now);
+  for (const [index, bill] of bills.entries()) {
     const row = document.createElement('label');
-    row.className = required ? 'card pay-invoice bill-required' : 'card pay-invoice';
+    row.className = 'card pay-invoice';
     const input = document.createElement('input');
     input.type = 'checkbox';
     input.value = bill.id;
-    input.checked = required || !excludedInvoices.has(bill.id);
-    if (required) {
-      input.setAttribute('aria-disabled', 'true');
-      input.onclick = event => {
-        event.preventDefault();
-        if ($('toast').textContent !== T('pay_bill_required_notice') || !$('toast').classList.contains('on')) {
-          toast(T('pay_bill_required_notice'));
-        }
-      };
-    }
     input.addEventListener('change', () => {
-      if (required) return;
-      if ($('pay-mode-custom').checked && !excludedInvoices.size) {
-        // Starting from a manually entered amount, only add the tapped and required invoices.
-        for (const other of bills) if (!isOverdueBill(other)) excludedInvoices.add(other.id);
-      }
-      if (input.checked) excludedInvoices.delete(bill.id);
-      else excludedInvoices.add(bill.id);
-      $(excludedInvoices.size ? 'pay-mode-custom' : 'pay-mode-due').checked = true;
+      selectBillPrefix(input.checked ? index + 1 : index, bills.length);
       syncBillPayment(bills);
     });
     const due = billDueDate(bill);
-    const badge = required ? `<small class="bill-overdue">${T('pay_overdue')}<span class="sr"> · ${T('pay_required')}</span></small>` : '';
+    const badge = isOverdueBill(bill, now) ? `<small class="bill-overdue">${T('pay_overdue')}</small>` : '';
     row.append(input);
     row.insertAdjacentHTML('beforeend', `<span class="bill-copy"><strong>${billCycleLabel(bill.date)}</strong>${badge}<small>${T('pay_due')} ${hDate(due)}</small></span><strong>${fmtN(bill.amount)} ${T('syp')}</strong>`);
     host.append(row);
@@ -11890,12 +11876,10 @@ function openPayInvoice(bill) {
   pay.onclick = () => {
     closeOverlays();
     $('pay-account-amount').value = '';
-    $('pay-mode-due').checked = true;
     const unpaid = outstandingInvoices();
-    excludedInvoices.clear();
-    for (const invoice of unpaid) {
-      if (invoice.id !== bill.id && !isOverdueBill(invoice)) excludedInvoices.add(invoice.id);
-    }
+    const index = unpaid.findIndex(invoice => invoice.id === bill.id);
+    selectBillPrefix(index + 1, unpaid.length);
+    setBillDetails(true);
     payTab('bill');
   };
   openSheet($('sh-pay-invoice'));
@@ -12253,7 +12237,7 @@ function completePayment(transaction, methodId, suffix) {
   if (onBundlePaid) { onBundlePaid(transaction.method, transaction.amount); return; }
   if (transaction.line === currentLineKey() && transaction.kind === 'recharge') S.balance += transaction.amount;
   if (transaction.line === currentLineKey()) {
-    excludedInvoices.clear();
+    selectedBillCount = null;
     $('pay-mode-due').checked = true;
     $('pay-account-amount').value = '';
   }
@@ -12640,7 +12624,7 @@ function selectCurrentLine(index) {
   S.curLine = index;
   setBillDetails(false);
   payHistoryView = 'bills';
-  excludedInvoices.clear();
+  selectedBillCount = null;
   $('pay-mode-due').checked = true;
   $('pay-account-amount').value = '';
   saveState();
