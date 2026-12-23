@@ -2045,9 +2045,16 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-lines .pay-invoice{min-height:76px;padding:14px;gap:12px;background:color-mix(in srgb,var(--glass) 65%,transparent);border:1px solid var(--glass-brd);border-radius:16px;box-shadow:none;cursor:pointer}
 #bill-lines .bill-copy{display:grid;justify-items:start;gap:3px}
 #bill-lines .bill-copy strong{line-height:1.3}
-#bill-lines input{appearance:none;display:grid;place-items:center;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink-faint);border-radius:50%}
-#bill-lines input:checked{background:var(--btn-bg);border-color:var(--btn-bg)}
-#bill-lines input:checked::after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+@property --bill-fill{syntax:"<percentage>";inherits:false;initial-value:0%}
+#bill-lines input{appearance:none;display:grid;place-items:center;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink-faint);border-radius:50%;cursor:pointer;
+  background:linear-gradient(to top,var(--btn-bg) var(--bill-fill),transparent var(--bill-fill))}
+#bill-lines input:is(:checked,:indeterminate){border-color:var(--btn-bg)}
+#bill-lines input::after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;opacity:0;transform:translateY(-1px) rotate(-45deg) scale(.6)}
+#bill-lines input:checked::after{opacity:1;transform:translateY(-1px) rotate(-45deg)}
+@media (prefers-reduced-motion:no-preference){
+  #bill-lines input{transition:--bill-fill .28s ease-out,border-color .2s ease}
+  #bill-lines input:checked::after{transition:opacity .12s .16s,transform .16s .16s ease-out}
+}
 #bill-lines input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #pay-invoices-pane h2{margin-bottom:10px}
 #bill-lines .bill-overdue{margin-top:5px;padding:2px 8px;border-radius:var(--r-pill);background:#281f51;color:#e6efbd;font-weight:800}
@@ -11597,10 +11604,22 @@ function setBillDetails(expanded) {
 function syncBillPayment(bills = outstandingInvoices()) {
   const custom = $('pay-mode-custom').checked;
   $('pay-account-pane').inert = !custom;
-  const {invoices, amount} = billPaymentQuote(bills);
+  const {amount} = billPaymentQuote(bills);
   if (custom && selectedBillCount !== null) $('pay-account-amount').value = amount || '';
-  const selected = new Set(invoices.map(bill => bill.id));
-  $('bill-lines').querySelectorAll('input').forEach(input => { input.checked = selected.has(input.value); });
+  // Preview coverage oldest first without changing the amount or posting an invoice payment.
+  let remaining = amount;
+  $('bill-lines').querySelectorAll('input').forEach((input, index) => {
+    const bill = bills[index];
+    const covered = Math.min(remaining, bill.amount);
+    remaining -= covered;
+    input.checked = covered === bill.amount;
+    input.indeterminate = covered > 0 && !input.checked;
+    const percent = input.checked ? 100 : 100 * covered / bill.amount;
+    input.style.setProperty('--bill-fill', percent + '%');
+    if (input.indeterminate) {
+      input.setAttribute('aria-description', fmtN(covered) + ' / ' + fmtN(bill.amount) + ' ' + T('syp'));
+    } else input.removeAttribute('aria-description');
+  });
   syncPaymentMethodActions();
 }
 $('pay-credit-info').onclick = () => {
