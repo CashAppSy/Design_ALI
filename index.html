@@ -2049,11 +2049,13 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-lines input{appearance:none;display:grid;place-items:center;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink-faint);border-radius:50%;cursor:pointer;
   background:linear-gradient(to top,var(--btn-bg) var(--bill-fill),transparent var(--bill-fill))}
 #bill-lines input:is(:checked,:indeterminate){border-color:var(--btn-bg)}
-#bill-lines input::after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;opacity:0;transform:translateY(-1px) rotate(-45deg) scale(.6)}
-#bill-lines input:checked::after{opacity:1;transform:translateY(-1px) rotate(-45deg)}
+#bill-lines input::after{
+  content:"";width:100%;height:100%;--bill-fill:inherit;
+  clip-path:polygon(18% 49%,25% 42%,42% 59%,75% 26%,82% 33%,42% 73%);
+  background:linear-gradient(to top,white var(--bill-fill),transparent var(--bill-fill))
+}
 @media (prefers-reduced-motion:no-preference){
   #bill-lines input{transition:--bill-fill .28s ease-out,border-color .2s ease}
-  #bill-lines input:checked::after{transition:opacity .12s .16s,transform .16s .16s ease-out}
 }
 #bill-lines input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #pay-invoices-pane h2{margin-bottom:10px}
