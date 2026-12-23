@@ -2008,6 +2008,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   .bill-payment-options label{transition:background-color .2s ease,color .2s ease}
 }
 #bill-details-toggle{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:152px;max-width:100%;height:62px;padding:0;margin:6px auto 0;border:none;border-radius:0;background:transparent;box-shadow:none;appearance:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:600;font-size:13px;-webkit-tap-highlight-color:transparent}
+#bill-details-toggle .bill-more{position:relative;top:3px}
 #bill-details-toggle .bill-word{line-height:19px;white-space:nowrap;opacity:.82}
 #bill-details-toggle[aria-expanded="true"] .bill-more,#bill-details-toggle[aria-expanded="false"] .bill-less{display:none}
 #bill-details-toggle .bill-ring{box-sizing:border-box;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;border:1px solid #ffffffcf;background:rgba(255,255,255,.32);color:#38716e}
@@ -2017,9 +2018,8 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-details-toggle svg{transition:transform .28s ease}
 #bill-details-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 @media(prefers-reduced-motion:no-preference){
-#bill-details-toggle[aria-expanded="false"] .bill-ring{animation:billDip 3.2s ease-in-out 2 both}
-#bill-details-toggle .bill-more{animation:billText 3.2s ease-in-out 2 both}
-#bill-details-toggle .bill-less{animation:billText 3.2s ease-in-out 1 both}
+#bill-details-toggle .bill-ring{animation:billDip 3.2s ease-in-out infinite}
+#bill-details-toggle .bill-word{animation:billText 3.2s ease-in-out infinite}
 @keyframes billDip{0%,8%,69%,100%{transform:translateY(0)}24%,51%{transform:translateY(4px)}}
 @keyframes billText{0%,8%,69%,100%{opacity:0;transform:translateY(-2px)}24%,51%{opacity:.86;transform:translateY(0)}}
 }
