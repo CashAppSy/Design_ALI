@@ -1998,7 +1998,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #uc-bill-scenarios{display:flex;flex-wrap:wrap;gap:8px}
 #uc-bill-scenarios[hidden]{display:none}
 #uc-bill-scenarios .chip{flex:1;justify-content:center}
-#bill-details{margin-top:16px;text-align:start}
+#bill-details{overflow:hidden;text-align:start}
 #pay-account-pane{display:grid;grid-template-rows:1fr;opacity:1;margin-top:16px;text-align:start}
 #pay-account-pane>div{min-height:0;overflow:clip;padding-inline:4px;margin-inline:-4px}
 #pay-account-pane[inert]{grid-template-rows:0fr;opacity:0;margin-top:0;visibility:hidden}
@@ -2007,10 +2007,23 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   #pay-account-pane{transition:grid-template-rows .24s ease,margin-top .24s ease,opacity .2s ease,visibility .24s}
   .bill-payment-options label{transition:background-color .2s ease,color .2s ease}
 }
-#bill-details-toggle{display:inline-flex;align-items:center;gap:7px;min-height:42px;margin-top:16px;padding:0 18px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--glass-deep);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
-#bill-details-toggle[aria-expanded="false"] [data-k="pay_hide_details"],
-#bill-details-toggle[aria-expanded="true"] [data-k="pay_show_details"]{display:none}
+#bill-details-toggle{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:152px;max-width:100%;height:62px;padding:0;margin:6px auto 0;border:none;border-radius:0;background:transparent;box-shadow:none;appearance:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:600;font-size:13px;-webkit-tap-highlight-color:transparent}
+#bill-details-toggle .bill-word{line-height:19px;white-space:nowrap;opacity:.82}
+#bill-details-toggle[aria-expanded="true"] .bill-more,#bill-details-toggle[aria-expanded="false"] .bill-less{display:none}
+#bill-details-toggle .bill-ring{box-sizing:border-box;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;border:1px solid #ffffffcf;background:rgba(255,255,255,.32);color:#38716e}
+#stage[data-theme="dark"] #bill-details-toggle .bill-ring{background:#ffffff16;border-color:#ffffff75;color:#dcf7ee}
+#bill-details-toggle:focus-visible{outline:none}
+#bill-details-toggle:focus-visible .bill-ring{outline:2px solid currentColor;outline-offset:3px}
+#bill-details-toggle svg{transition:transform .28s ease}
 #bill-details-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+@media(prefers-reduced-motion:no-preference){
+#bill-details-toggle[aria-expanded="false"] .bill-ring{animation:billDip 3.2s ease-in-out 2 both}
+#bill-details-toggle .bill-more{animation:billText 3.2s ease-in-out 2 both}
+#bill-details-toggle .bill-less{animation:billText 3.2s ease-in-out 1 both}
+@keyframes billDip{0%,8%,69%,100%{transform:translateY(0)}24%,51%{transform:translateY(4px)}}
+@keyframes billText{0%,8%,69%,100%{opacity:0;transform:translateY(-2px)}24%,51%{opacity:.86;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){#bill-details-toggle,#bill-details-toggle svg{transition:none!important}}
 #pay-invoices-pane{margin-top:16px;text-align:start}
 .bill-payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:16px 0 0;padding:0;min-width:0}
 .bill-payment-options label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:1px solid var(--glass-brd);border-radius:var(--r-pill);background:var(--glass-deep);color:var(--ink);font-weight:800;text-align:center;cursor:pointer}
@@ -3225,10 +3238,10 @@ document.addEventListener("pointerdown",function(e){
                 <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
               </div>
             </div>
-            <button type="button" id="bill-details-toggle" aria-controls="bill-details" aria-expanded="false">
-              <span data-k="pay_show_details">Show details</span>
-              <span data-k="pay_hide_details">Hide details</span>
-              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
+            <button type="button" id="bill-details-toggle" aria-expanded="false" aria-controls="bill-details">
+             <span class="bill-word bill-more" data-k="pay_show_details">Show details</span>
+             <span class="bill-word bill-less" data-k="pay_hide_details">Hide details</span>
+             <span class="bill-ring" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
             </button>
           </div>
         </div>
@@ -10729,7 +10742,7 @@ function bindPay() {
   $('pay-history-payments').onclick = () => { payHistoryView = 'payments'; renderPaymentHistoryTab(); };
   $('pay-history-bills').onclick = () => { payHistoryView = 'bills'; renderPaymentHistoryTab(); };
   $('pay-manage-methods').onclick = () => { renderManagedPaymentMethods(); openSheet($('sh-pay-methods')); };
-  $('bill-details-toggle').onclick = () => setBillDetails($('bill-details').hidden);
+  $('bill-details-toggle').onclick = event => setBillDetails(event.currentTarget.getAttribute('aria-expanded') !== 'true', true);
   $('pay-mode-due').onchange = $('pay-mode-custom').onchange = () => {
     selectedBillCount = null;
     syncBillPayment();
@@ -11600,9 +11613,33 @@ function currentCycleBalance(type, now) {
   const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   return Math.round(monthlyRate * now.getDate() / days);
 }
-function setBillDetails(expanded) {
-  $('bill-details').hidden = !expanded;
-  $('bill-details-toggle').setAttribute('aria-expanded', String(expanded));
+let billDrawerMotion;
+function setBillDetails(expanded, animate = false) {
+  const panel = $('bill-details');
+  const button = $('bill-details-toggle');
+  // Reverse a running transition from its current size and opacity.
+  const height = panel.hidden ? 0 : panel.getBoundingClientRect().height;
+  const opacity = panel.hidden ? 0 : Number(getComputedStyle(panel).opacity);
+  if (billDrawerMotion) {
+    billDrawerMotion.onfinish = null;
+    billDrawerMotion.cancel();
+    billDrawerMotion = null;
+  }
+  button.setAttribute('aria-expanded', String(expanded));
+  panel.inert = !expanded;
+  if (!animate || !panel.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    panel.hidden = !expanded;
+    return;
+  }
+  panel.hidden = false;
+  billDrawerMotion = panel.animate([
+    {height:height + 'px', opacity},
+    {height:(expanded ? panel.scrollHeight : 0) + 'px', opacity:expanded ? 1 : 0}
+  ], {duration:expanded ? 360 : 280, easing:'cubic-bezier(.32,.72,.24,1)'});
+  billDrawerMotion.onfinish = () => {
+    panel.hidden = !expanded;
+    billDrawerMotion = null;
+  };
 }
 function syncBillPayment(bills = outstandingInvoices()) {
   const custom = $('pay-mode-custom').checked;
