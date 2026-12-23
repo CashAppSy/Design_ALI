@@ -1953,7 +1953,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #bill-hero{position:relative;padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
 #bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 #pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
-#pay-credit-usage{width:min(100%,254px);margin:10px auto 0;padding:5px 8px;border:1px solid var(--glass-brd);border-radius:12px;background:color-mix(in srgb,var(--glass) 65%,transparent);text-align:start;font-size:var(--f-cap)}
+#pay-credit-usage{margin-top:12px;text-align:center;font-size:var(--f-cap)}
 #pay-credit-info{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
 #pay-credit-info svg{background:var(--glass);border-radius:50%}
 #pay-credit-info:active{transform:scale(.94)}
@@ -1962,9 +1962,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #sh-credit-faq dd{margin:3px 0 0;color:var(--ink-soft);font-size:14px;line-height:1.45}
 #sh-credit-faq dd+dt{margin-top:11px;padding-top:11px;border-top:1px solid var(--glass-brd)}
 #sh-credit-faq bdi{font-weight:800;font-variant-numeric:tabular-nums}
-#pay-credit-values{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;padding:3px 4px;font-weight:700}
-.pay-credit-pair{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:clamp(15px,4.2vw,17px);font-weight:800;font-variant-numeric:tabular-nums}
-.pay-credit-slash{color:var(--ink-soft);font-weight:500}
+#pay-credit-values{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding-block:4px;font-weight:700}
+.pay-credit-pair{display:inline-flex;align-items:baseline;gap:5px;font-variant-numeric:tabular-nums;line-height:1.2}
+#pay-credit-current{color:var(--ink);font-size:20px;font-weight:800}
+#pay-credit-limit,.pay-credit-slash{color:var(--ink-soft);font-size:15px;font-weight:600}
 .pay-method-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pay-credit-warning{margin:6px 0 0;color:var(--ink);font-weight:700}
 #pay-history-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(224px,100%);margin:0 auto 12px 0;gap:8px}
