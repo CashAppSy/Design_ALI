@@ -10722,7 +10722,6 @@ function bindPay() {
   $('pay-history-bills').onclick = () => { payHistoryView = 'bills'; renderPaymentHistoryTab(); };
   $('pay-manage-methods').onclick = () => { renderManagedPaymentMethods(); openSheet($('sh-pay-methods')); };
   $('bill-details-toggle').onclick = () => setBillDetails($('bill-details').hidden);
-  $('pay-mode-due').onclick = () => setBillDetails(true);
   $('pay-mode-due').onchange = $('pay-mode-custom').onchange = () => {
     excludedInvoices.clear();
     syncBillPayment();
