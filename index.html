@@ -1951,17 +1951,8 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #pay-hero #custom-amt{min-height:52px}
 #stage:has(#tab-pay:not([hidden])){max-width:100vw;max-height:100dvh}
 #bill-hero{position:relative;padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
-#bill-hero .bill-total{container-type:inline-size;display:grid;grid-template-columns:max-content max-content;align-items:center;justify-content:center;gap:10px 8px;white-space:nowrap;margin:0 12px}
-#bill-hero .bill-total .micro{margin:0;font-size:clamp(11px,4.4cqi,13px)}
-#bill-hero .amt{display:inline-flex;align-items:baseline;gap:5px;margin:0;font-size:clamp(16px,11.5cqi,36px);transition:none;font-weight:800;letter-spacing:-.02em}
-#bill-due-amt{transition:none!important}
-#bill-hero .amt span{font-size:clamp(11px,5cqi,16px)}
-@container (max-width:245px){
-  #bill-hero .bill-total .micro{letter-spacing:0;font-size:10px}
-  #bill-hero .amt span{font-size:11px}
-}
-#pay-bill-cycle svg{position:absolute;inset-inline-start:-19px;top:50%;transform:translateY(-50%)}
-#pay-bill-cycle{grid-column:1/-1;position:relative;text-align:start;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
+#bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
+#pay-bill-cycle{display:flex;justify-content:center;border-top:1px solid color-mix(in srgb,var(--ink) 16%,transparent);padding-top:12px;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
 #pay-credit-usage{margin-top:12px;text-align:center;font-size:var(--f-cap)}
 #pay-credit-info{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
 #pay-credit-info svg{background:var(--glass);border-radius:50%}
@@ -3210,11 +3201,9 @@ document.addEventListener("pointerdown",function(e){
                 <circle cx="12" cy="12" r="10.5"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor" stroke="none"/>
               </svg>
             </button>
-            <div class="bill-total">
-              <p class="micro" data-k="pay_amount_due">Amount due</p>
-              <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span data-k="syp">SYP</span></p>
-              <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"><span data-k="pay_due_by">Due by</span> · <span id="pay-bill-cycle-date"></span></span></p>
-            </div>
+            <p class="micro" data-k="pay_amount_due">Amount due</p>
+            <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span style="font-size:18px" data-k="syp">SYP</span></p>
+            <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"><span data-k="pay_due_by">Due by</span> · <span id="pay-bill-cycle-date"></span></span></p>
             <fieldset class="bill-payment-options">
               <legend class="sr" data-k="pay_bill_mode">Payment type</legend>
               <label>
@@ -11718,10 +11707,7 @@ $('pay-credit-info').onclick = () => {
 };
 function renderBillLines() {
   const bills = outstandingInvoices();
-  const dueAmount = fmtN(bills.reduce((sum,bill) => sum + bill.amount, 0));
-  $('bill-due-amt').textContent = dueAmount;
-  const amountSize = 46 / Math.max(4, dueAmount.length * 0.62);
-  $('bill-due-amt').parentElement.style.fontSize = 'clamp(16px,' + amountSize + 'cqi,36px)';
+  $('bill-due-amt').textContent = fmtN(bills.reduce((sum,bill) => sum + bill.amount, 0));
   const now = new Date();
   const nextCycle = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 1)).toISOString().slice(0, 10);
   const type = b4LineType();
