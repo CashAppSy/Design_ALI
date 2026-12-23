@@ -1999,12 +1999,20 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #uc-bill-scenarios{display:flex;flex-wrap:wrap;gap:8px}
 #uc-bill-scenarios[hidden]{display:none}
 #uc-bill-scenarios .chip{flex:1;justify-content:center}
-#bill-details,#pay-account-pane{margin-top:16px;text-align:start}
+#bill-details{margin-top:16px;text-align:start}
+#pay-account-pane{display:grid;grid-template-rows:1fr;opacity:1;margin-top:16px;text-align:start}
+#pay-account-pane>div{min-height:0;overflow:clip;padding-inline:4px;margin-inline:-4px}
+#pay-account-pane[inert]{grid-template-rows:0fr;opacity:0;margin-top:0;visibility:hidden}
+#pay-account-pane:focus-within>div{overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  #pay-account-pane{transition:grid-template-rows .24s ease,margin-top .24s ease,opacity .2s ease,visibility .24s}
+  .bill-payment-options label{transition:background-color .2s ease,color .2s ease}
+}
 #bill-details-toggle{display:inline-flex;align-items:center;gap:7px;min-height:42px;margin-top:16px;padding:0 18px;border-radius:var(--r-pill);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:var(--glass-deep);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
 #bill-details-toggle[aria-expanded="false"] [data-k="pay_hide_details"],
 #bill-details-toggle[aria-expanded="true"] [data-k="pay_show_details"]{display:none}
 #bill-details-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
-#pay-invoices-pane{margin-top:16px}
+#pay-invoices-pane{margin-top:16px;text-align:start}
 .bill-payment-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0;margin:16px 0 0;padding:0;min-width:0}
 .bill-payment-options label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:1px solid var(--glass-brd);border-radius:var(--r-pill);background:var(--glass-deep);color:var(--ink);font-weight:800;text-align:center;cursor:pointer}
 .bill-payment-options label:has(input:checked){background:var(--btn-bg);color:var(--btn-fg);border-color:transparent}
@@ -3187,10 +3195,6 @@ document.addEventListener("pointerdown",function(e){
                 <span data-k="custom_ph">Custom amount</span>
               </label>
             </fieldset>
-            <div id="pay-account-pane" hidden>
-              <label for="pay-account-amount" class="micro" data-k="custom_ph">Custom amount</label>
-              <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="pay_enter_amount" placeholder="Enter amount">
-            </div>
             <div id="bill-details" hidden>
               <div id="pay-credit-usage">
                 <div id="pay-credit-values">
@@ -3202,14 +3206,20 @@ document.addEventListener("pointerdown",function(e){
                 </div>
                 <p id="pay-credit-warning" hidden data-k="pay_credit_warning">Credit limit exceeded.</p>
               </div>
-              <div id="pay-invoices-pane">
+            </div>
+            <div id="pay-account-pane" inert>
+              <div>
+                <label for="pay-account-amount" class="micro" data-k="custom_ph">Custom amount</label>
+                <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="pay_enter_amount" placeholder="Enter amount">
+              </div>
+            </div>
+            <div id="pay-invoices-pane" hidden>
                 <h2 class="micro" data-k="pay_billing_cycles">Billing cycles due</h2>
                 <div id="bill-lines" class="pay-invoices"></div>
                 <p id="pay-bill-count" aria-live="polite"></p>
                 <p id="pay-no-outstanding" class="sd" data-k="pay_no_invoices" hidden>No outstanding invoices.</p>
-              </div>
             </div>
-            <button type="button" id="bill-details-toggle" aria-controls="bill-details" aria-expanded="false">
+            <button type="button" id="bill-details-toggle" aria-controls="bill-details pay-invoices-pane" aria-expanded="false">
               <span data-k="pay_show_details">Show details</span>
               <span data-k="pay_hide_details">Hide details</span>
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>
@@ -10713,8 +10723,12 @@ function bindPay() {
   $('pay-manage-methods').onclick = () => { renderManagedPaymentMethods(); openSheet($('sh-pay-methods')); };
   $('bill-details-toggle').onclick = () => setBillDetails($('bill-details').hidden);
   $('pay-mode-due').onclick = () => setBillDetails(true);
-  $('pay-mode-due').onchange = $('pay-mode-custom').onchange = () => syncBillPayment();
+  $('pay-mode-due').onchange = $('pay-mode-custom').onchange = () => {
+    excludedInvoices.clear();
+    syncBillPayment();
+  };
   $('pay-account-amount').oninput = event => {
+    excludedInvoices.clear();
     event.target.value = arToLatin(event.target.value).replace(/\D/g,'').slice(0,7);
     syncBillPayment();
   };
@@ -11557,7 +11571,8 @@ function isOverdueBill(bill, now = new Date()) {
   return now >= new Date(year, month - 1, day + 1);
 }
 function billPaymentQuote(bills) {
-  if ($('pay-mode-custom').checked) {
+  // A partial selection still pays the checked invoices until the amount is edited.
+  if ($('pay-mode-custom').checked && !excludedInvoices.size) {
     const advance = Number($('pay-account-amount').value);
     return {advance, invoices:[], amount:advance};
   }
@@ -11572,13 +11587,14 @@ function currentCycleBalance(type, now) {
 }
 function setBillDetails(expanded) {
   $('bill-details').hidden = !expanded;
+  $('pay-invoices-pane').hidden = !expanded;
   $('bill-details-toggle').setAttribute('aria-expanded', String(expanded));
 }
 function syncBillPayment(bills = outstandingInvoices()) {
   const custom = $('pay-mode-custom').checked;
-  $('pay-invoices-pane').hidden = custom;
-  $('pay-account-pane').hidden = !custom;
-  const {invoices} = billPaymentQuote(bills);
+  $('pay-account-pane').inert = !custom;
+  const {invoices, amount} = billPaymentQuote(bills);
+  if (custom && excludedInvoices.size) $('pay-account-amount').value = amount || '';
   $('pay-bill-count').textContent = T('pay_cycle_count').replace('{selected}', fmtN(invoices.length)).replace('{total}', fmtN(bills.length));
   const selected = new Set(invoices.map(bill => bill.id));
   $('bill-lines').querySelectorAll('input').forEach(input => { input.checked = selected.has(input.value); });
@@ -11662,16 +11678,14 @@ function renderBillLines() {
     }
     input.addEventListener('change', () => {
       if (required) return;
-      if (input.checked) excludedInvoices.delete(bill.id);
-      else {
-        excludedInvoices.add(bill.id);
-        const remaining = billPaymentQuote(bills).amount;
-        excludedInvoices.clear();
-        $('pay-account-amount').value = remaining || '';
-        $('pay-mode-custom').checked = true;
+      if ($('pay-mode-custom').checked && !excludedInvoices.size) {
+        // Starting from a manually entered amount, only add the tapped and required invoices.
+        for (const other of bills) if (!isOverdueBill(other)) excludedInvoices.add(other.id);
       }
+      if (input.checked) excludedInvoices.delete(bill.id);
+      else excludedInvoices.add(bill.id);
+      $(excludedInvoices.size ? 'pay-mode-custom' : 'pay-mode-due').checked = true;
       syncBillPayment(bills);
-      if ($('pay-mode-custom').checked) $('pay-account-amount').focus();
     });
     const due = billDueDate(bill);
     const badge = required ? `<small class="bill-overdue">${T('pay_overdue')}<span class="sr"> · ${T('pay_required')}</span></small>` : '';
